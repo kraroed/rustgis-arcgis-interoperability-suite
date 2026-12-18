@@ -270,10 +270,11 @@ After every completed feature, bug fix, milestone, or approved scope adjustment:
 ## 14. Next steps
 
 1. Complete the RustGIS v0.11.0 native API/schema and process-plugin packaging audit; preliminary findings are in [NATIVE_CAPABILITY_AUDIT.md](NATIVE_CAPABILITY_AUDIT.md).
-2. Inventory release tags, CI status, and test evidence for the three source repositories.
-3. Compare Rust and Python process-plugin entry-point options and select one cross-platform packaging strategy.
-4. Define the unified manifest: one plugin identity, one ArcGIS Import tab, and grouped tools.
-5. Define regression fixtures and shared report/progress/error contracts before moving code.
+2. Finish source-repository release/CI evidence inventory and pin the exact converter revisions used for consolidation.
+3. Validate the selected Python-host/Rust-helper strategy in [the unified plugin repository](https://github.com/kraroed/rustgis-arcgis-import); its cross-platform actual-binary protocol CI is currently running.
+4. Resolve Windows cancellation/child-process cleanup and validate successful native output files before creating the plugin skeleton.
+5. Define the unified manifest: one plugin identity, one ArcGIS Import tab, and grouped tools.
+6. Define regression fixtures and shared report/progress/error contracts before moving converter code.
 
 ## 15. Future development
 
