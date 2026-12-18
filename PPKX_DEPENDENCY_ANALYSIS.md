@@ -1,0 +1,99 @@
+# PPKX Dependency Analysis Plan
+
+**Status:** Design and parser-selection guidance; no project dependency parser is approved or implemented yet.  
+**Applies to:** The package-aware `.ppkx` workflow in ArcGIS Import.
+
+## 1. Verified package behavior
+
+Esri documents a project package as containing the project file, referenced data, item connections, toolboxes, geoprocessing history, and attachments. Project packages can contain two `.aprx` variants: a `p20` project compatible with ArcGIS Pro 2.x and a `p30` project compatible with ArcGIS Pro 3.x. ArcGIS Pro selects the compatible project when opening the package.
+
+Sources:
+- [Esri: Terminology for working with projects](https://doc.esri.com/en/arcgis-pro/latest/help/projects/terminology-for-working-with-projects.html)
+- [Esri: A guide to ArcGIS Pro project packages](https://www.esri.com/arcgis-blog/products/arcgis-pro/sharing-collaboration/project-packages-ppkx-files)
+
+Esri also documents that enterprise database data, UNC-path data, styles, and connections may be referenced rather than copied into a package when sharing within an organization. A `.ppkx` therefore must not be assumed to be fully self-contained.
+
+Source:
+- [Esri: Share a project package](https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/project-package.html)
+
+## 2. Parser strategy by resource
+
+### `.aprx` project databases
+
+- Treat `.aprx` as an opaque project container until a supported parser/API is selected.
+- The current importer may identify the `p20` / `p30` compatibility folder and inspect only the fixed SQLite file signature. This is container identification, not project parsing.
+- Do not query undocumented internal SQLite tables or infer project dependencies from private database implementation details.
+- Investigate a supported ArcGIS Pro API such as `arcpy.mp.ArcGISProject` as an optional, separately detected bridge only if the user's environment has a compatible ArcGIS Pro installation and the workflow can run without silently introducing an ArcGIS runtime requirement.
+- Without a validated project API, mark project-level dependencies as not inspected and preserve the original `.aprx` files.
+
+### `.lyrx` layer documents
+
+Esri documents that `.lyrx` stores CIM content in JSON, with layer definitions under `layerDefinitions`. Esri's documented CIM examples include a `dataConnection` object with fields such as `workspaceConnectionString`, `workspaceFactory`, and `dataset`.
+
+Sources:
+- [Esri: Output symbology in scripts](https://doc.esri.com/en/arcgis-pro/latest/arcpy/geoprocessing_and_python/setting-output-symbology-in-scripts.html)
+- [Esri: Updating and fixing data sources](https://doc.esri.com/en/arcgis-pro/latest/arcpy/mapping/updatingandfixingdatasources.html)
+
+A first dependency parser can read bounded-size JSON documents and traverse known CIM layer-definition structures. It must preserve the original file and report unsupported or unrecognized connection shapes instead of guessing.
+
+### `.mapx` map documents
+
+- Inspect representative real-world fixtures and current Esri documentation before treating any JSON paths as stable.
+- Reuse only connection fields verified against actual map-document samples and supported CIM documentation.
+- Keep the parser separate from the `.lyrx` adapter even if both use JSON/CIM structures.
+
+## 3. Dependency classification rules
+
+Classify each extracted connection independently and retain the original resource and layer identity.
+
+| Classification | Required evidence |
+|---|---|
+| **Packaged** | A normalized relative reference resolves to a specific file or geodatabase root present in the package inventory/extraction. Record the matched package path. |
+| **External** | A service URL, UNC path, enterprise database connection, or absolute filesystem path points outside the extracted package. Redact secrets before reporting. |
+| **Unresolved** | A relative or otherwise interpretable reference cannot be matched to a packaged resource, or the path cannot be normalized confidently. |
+| **Unsupported** | The connection type or data-source structure is recognized but the importer has no safe resolver/converter for it. |
+| **Not inspected** | The containing resource is opaque or no validated parser is available. Do not represent this as an empty dependency set. |
+
+Important rules:
+
+- Resolve relative paths against the documented package/project home context, not the process working directory.
+- Normalize separators and case for matching Windows paths, while preserving the original source string in a protected diagnostic field only if it contains no credentials.
+- Do not classify a path as packaged merely because a filename or basename happens to match; require a defensible normalized path or geodatabase-root match.
+- Treat service endpoints, UNC shares, and enterprise geodatabase references as external unless the package inventory proves a matching packaged copy is actually referenced.
+- Never claim a package is portable simply because it contains local data. External references may coexist with packaged resources.
+
+## 4. Credential and privacy handling
+
+Connection strings can contain usernames, passwords, tokens, keys, or authentication data. The dependency report must:
+
+- redact password, token, API-key, authorization, secret, and credential values before storing or logging connection strings;
+- avoid logging raw connection strings in errors;
+- avoid exposing full usernames or connection-file contents unless they are demonstrably non-sensitive and required;
+- keep source files unchanged;
+- use sanitized connection summaries in user-visible reports.
+
+## 5. Implementation sequence
+
+1. **Current inventory foundation:** archive safety, resource groups, geodatabase roots, and p20/p30 project-variant identification. Do not overstate dependency resolution.
+2. **Fixture-driven `.lyrx` adapter:** bounded JSON parsing; extract layer identity and documented data-connection fields; add redaction and packaged/external/unresolved/unsupported classification.
+3. **`.mapx` adapter:** proceed only after representative fixtures and verified structure are available.
+4. **Project-level `.aprx` access:** evaluate a supported API/bridge; otherwise report `not_inspected` and preserve source.
+5. **Package dependency graph:** connect project/map/layer references to package resources; report missing, external, unsupported, and matched packaged resources with evidence.
+6. **Conversion routing:** send only validated, supported resources to the relevant data/style/layout converters. Keep package extraction separate from project reconstruction.
+
+## 6. Required test fixtures
+
+- A package with both `p20` and `p30` project files.
+- A layer referencing a packaged file geodatabase and a known feature class.
+- A layer referencing a packaged raster or shapefile.
+- A layer referencing an external UNC path.
+- A layer referencing an enterprise geodatabase/service URL.
+- A relative reference that is not present in the package.
+- Connection strings containing fake credentials to verify redaction.
+- An unknown or unsupported connection type.
+- Malformed and oversized JSON resources to verify bounded, failure-safe parsing.
+- A package containing multiple similar basenames in different folders to prevent false packaged matches.
+
+## 7. Acceptance boundary
+
+Dependency extraction is not accepted until the parser is tested against representative real-world `.ppkx` files and its classifications are compared with the source project in ArcGIS Pro or another authoritative view. A successful ZIP extraction or resource inventory is not proof of project reconstruction or dependency completeness.
