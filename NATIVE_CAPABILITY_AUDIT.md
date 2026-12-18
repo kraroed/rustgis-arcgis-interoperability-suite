@@ -1,6 +1,6 @@
 # Native Capability and Existing Converter Audit
 
-**Audit date:** 2026-12-17  
+**Audit date:** 2026-12-18  
 **RustGIS target baseline:** 0.11.0  
 **Status:** Preliminary source audit; M1 is not complete.  
 **Evidence policy:** Source inspection is distinct from runtime installation, conversion, and visual-fidelity testing.
@@ -16,6 +16,16 @@
 | Native layout | RustGIS uses .rgislayout; native layout.import accepts a path or JSON text. RustGIS has a full layout model and editing/export commands. | Target this schema and validate converted layouts through the native import workflow. |
 | Project package | RustGIS's own package format is .rgispkg; that is not an ArcGIS .ppkx reader. | .ppkx needs a dedicated ArcGIS package parser and conversion orchestrator. |
 | Plugin model | RustGIS supports .rgplugin packages, manifest-declared tools, optional plugin tabs, process plugins, and Python process plugins. Tool groups can be nested using toolbox. | One manifest can provide the single ArcGIS Import tab and group tools under the requested sections. |
+
+### 1.1 Saved-style symbol-layer limitation (confirmed)
+
+A real RustGIS 0.11.0 application test exposed a gap not captured by the initial style-library audit. The unified ArcGIS Import plugin converted 87 items from the user's Watercolor `.stylx` library, and point symbols rendered correctly. Line symbols lost their layered/picture appearance and rendered as solid strokes; polygon symbols lost picture fills/strokes and rendered with thick black outlines.
+
+Source inspection confirms that v0.11.0's `crates/engine/src/project.rs` `StyleItem` stores name, geometry, renderer, labels, transparency, and read bookkeeping, but does not store the layer's `fill_layers`, `line_strokes`, `stroke_levels`, or `fill_outline_level`. The native style save/apply/import workflow therefore cannot round-trip those properties through `.rgisstyle`.
+
+**Approved response (2026-12-18):** the user approved a narrowly scoped change in the existing fork [kraroed/RustGIS](https://github.com/kraroed/RustGIS), with upstream contribution preferred. No new fork is to be created, and unrelated RustGIS development remains out of scope. See [RUSTGIS_STYLE_CAPABILITY_PLAN.md](RUSTGIS_STYLE_CAPABILITY_PLAN.md).
+
+An existing branch `feature/saved-style-symbol-layers` at `c7fc76eb243945aa98a56422db5e610eac7fbe29` already contains promising work: StyleItem stack fields, save/apply/import wiring, `style-symbol-layers` capability declaration, picture-marker capability handling, and polygon-boundary stacked-stroke rendering/tests. It is not yet validated. It is 28 commits ahead and 65 commits behind current upstream main (`5fbd7d7ec2b456a68af888643369ce0bf116f7ef`) as of this audit. The branch must be reconciled with current upstream and pass CI and real Watercolor round-trip tests before this capability is considered implemented.
 
 ### Primary RustGIS source references
 
