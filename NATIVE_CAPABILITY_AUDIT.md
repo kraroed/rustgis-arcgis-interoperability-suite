@@ -14,7 +14,7 @@
 | FileGDB limitations | Native reader is 2D; multipatches become footprints with Z summary fields; curves are straightened; compressed tables, standalone raster fields, and newer sparse row layouts are unsupported natively. GDAL vector fallback is described for unsupported tables. FileGDB raster datasets use GDAL 3.7+ raster reading. | The .gdb workflow is primarily an audit/coordination/fidelity layer until a concrete missing workflow is proven. Reports must expose limitations and whether GDAL fallback was used. |
 | Native style library | RustGIS uses .rgisstyle; native commands include style import and style file add/open workflows. | Target the native schema and use the documented import workflow where safe and supported. |
 | Native layout | RustGIS uses .rgislayout; native layout.import accepts a path or JSON text. RustGIS has a full layout model and editing/export commands. | Target this schema and validate converted layouts through the native import workflow. |
-| Project package | RustGIS's own package format is .rgispkg; that is not an ArcGIS .ppkx reader. | .ppkx needs a dedicated ArcGIS package parser and conversion orchestrator. |
+| Project package | Published v0.11.0 has no native ArcGIS package reader; it recognizes .ppkx as unsupported. Upstream main (reviewed at `8e0353a6476ba085878a02d79cd91a6091cbac33`) now includes native Add Data support for .ppkx/.mpkx/.lpkx/.mpk/.lpk, but this is not in the v0.11.0 release. | For the v0.11.0 target, retain the plugin's safe package inspection/extraction. For a later release containing the native feature, reuse native unpack/data-add behavior rather than duplicating it; project/APRX, map/layer definitions, styles, layouts, and external dependency interpretation remain plugin work. |
 | Plugin model | RustGIS supports .rgplugin packages, manifest-declared tools, optional plugin tabs, process plugins, and Python process plugins. Tool groups can be nested using toolbox. | One manifest can provide the single ArcGIS Import tab and group tools under the requested sections. |
 
 ### 1.1 Saved-style symbol-layer limitation (confirmed)
@@ -26,6 +26,30 @@ Source inspection confirms that v0.11.0's `crates/engine/src/project.rs` `StyleI
 **Approved response (2026-12-18):** the user approved a narrowly scoped change in the existing fork [kraroed/RustGIS](https://github.com/kraroed/RustGIS), with upstream contribution preferred. No new fork is to be created, and unrelated RustGIS development remains out of scope. See [RUSTGIS_STYLE_CAPABILITY_PLAN.md](RUSTGIS_STYLE_CAPABILITY_PLAN.md).
 
 An existing branch `feature/saved-style-symbol-layers` at `c7fc76eb243945aa98a56422db5e610eac7fbe29` already contains promising work: StyleItem stack fields, save/apply/import wiring, `style-symbol-layers` capability declaration, picture-marker capability handling, and polygon-boundary stacked-stroke rendering/tests. It is not yet validated. It was 28 commits ahead and 65 commits behind current upstream main (`5fbd7d7ec2b456a68af888643369ce0bf116f7ef`). Its changes have now been ported as six focused commits across 15 files to `feature/saved-style-symbol-layers-upstream` at `15d754aabbf5c7254320e93cbf1bbb4136880c6f`, based exactly on that upstream main commit. Draft upstream PR [#4910](https://github.com/opengeos/RustGIS/pull/4910) is open. The port includes the generated project schema update and a `style.apply` regression test that checks picture fills, picture strokes, and level settings are restored. Its CI workflow is currently `action_required`; no Rust test jobs have run. The capability remains unvalidated until CI and real Watercolor round-trip tests pass.
+
+### 1.2 ArcGIS package support in current upstream main (not in the published baseline)
+
+**Compatibility review date:** 2026-12-18  
+**Published RustGIS release:** `v0.11.0`, published 2026-12-14, tag commit `277d8b3f0a659a79931e0eb1a58276c92b3691a7`.  
+**Upstream source reviewed:** `opengeos/RustGIS` `main` at `8e0353a6476ba085878a02d79cd91a6091cbac33` (2026-12-18), 250 commits ahead of the v0.11.0 tag. This is source-head evidence, not a published release or proof of the user's installed build.
+
+Upstream main includes native ArcGIS package support introduced by commit [1cc17f86](https://github.com/opengeos/RustGIS/commit/1cc17f86c0a61be33a49fd99f837f063463b3039) on 2026-12-15. Source reviewed:
+- [Native package reader and safe unpacker](https://github.com/opengeos/RustGIS/blob/main/crates/data/src/package.rs)
+- [Native Add Data package workflow](https://github.com/opengeos/RustGIS/blob/main/crates/engine/src/cmd/packages.rs)
+- [ArcGIS package regression tests](https://github.com/opengeos/RustGIS/blob/main/crates/engine/src/tests/esri_packages.rs)
+- [RustGIS data-format guide](https://github.com/opengeos/RustGIS/blob/main/docs/user-guide/data.md)
+
+Observed current-main behavior:
+- Recognizes `.ppkx`, `.mpkx`, `.lpkx`, `.mpk`, and `.lpk` as 7-Zip/ArcGIS packages.
+- Uses native `sevenz-rust2` decoding and a bounded, staged unpack into a per-package folder; validates paths, duplicate/case/Unicode collisions, special files/links, entry count, expanded size, memory planning, available disk space, and cancellation. Failed/cancelled staging is cleaned up; completed folders can be reused.
+- Native Add Data adds datasets in `commondata/` and the newest version folder. Package datasets can be listed and selected by their path inside the package.
+- The native workflow explicitly reports project/map/layer documents, toolboxes, and styles as left out; it does not reconstruct the embedded `.aprx` project or resolve all project-level external references.
+- This package path is native/desktop-only; the browser cannot unpack to a local package folder.
+- The package support is not present at the published `v0.11.0` tag. The user's documented target baseline remains `0.11.0` until a newer release is published and compatibility is checked.
+
+**Implementation consequence:** do not remove the plugin's v0.11.0-compatible safe inspection/extraction path on the basis of unreleased upstream source. Before targeting a later RustGIS release, verify the feature is in that release and assess an integration path that reuses native Add Data for contained datasets. Do not duplicate the native unpacker once the released runtime provides it. The ArcGIS Import plugin still needs to preserve and interpret APRX project definitions, maps/layers, styles, layouts, toolboxes, and external dependencies through supported routes; native package Add Data is not full project import.
+
+This is a source-level capability finding only. No RustGIS build from current upstream main was installed or exercised in this review.
 
 ### Primary RustGIS source references
 
