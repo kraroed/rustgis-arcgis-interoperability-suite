@@ -2,7 +2,7 @@
 # RustGIS ArcGIS Interoperability Suite
 
 **Status:** Approved baseline scope  
-**Last updated:** 2026-12-17  
+**Last updated:** 2026-12-18  
 **Authority:** This file is the single source of truth for suite-wide scope, milestones, acceptance gates, and compatibility governance.
 
 ## 1. Mission
@@ -271,8 +271,8 @@ After every completed feature, bug fix, milestone, or approved scope adjustment:
 
 1. Complete the RustGIS v0.11.0 native API/schema and process-plugin packaging audit; preliminary findings are in [NATIVE_CAPABILITY_AUDIT.md](NATIVE_CAPABILITY_AUDIT.md).
 2. Finish source-repository release/CI evidence inventory and pin the exact converter revisions used for consolidation.
-3. Validate the selected Python-host/Rust-helper strategy in [the unified plugin repository](https://github.com/kraroed/rustgis-arcgis-import); its cross-platform actual-binary protocol CI is currently running.
-4. Resolve Windows cancellation/child-process cleanup and validate successful native output files before creating the plugin skeleton.
+3. The Python-host/Rust-helper protocol harness has passed actual-binary CI on Ubuntu 24.04, Windows, and macOS (run [50211210930](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50211210930)); current real-binary cases validate structured error handling, not successful conversion output.
+4. Add successful style/layout conversion tests through the adapter and validate native output files; resolve Windows cancellation/child-process cleanup and the response-capture memory bound before creating the plugin skeleton.
 5. Define the unified manifest: one plugin identity, one ArcGIS Import tab, and grouped tools.
 6. Define regression fixtures and shared report/progress/error contracts before moving converter code.
 
