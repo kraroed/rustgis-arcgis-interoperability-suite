@@ -219,9 +219,15 @@ For each review:
 | RustGIS version | 0.11.0 |
 | Release date | 2026-12-14 |
 | Baseline recorded | 2026-12-17 |
-| Compatibility status | Baseline recorded; formal audit and suite validation pending |
-| Review cadence | Weekly |
+| Compatibility status | v0.11.0 remains the published target baseline; current upstream main has unreleased native ArcGIS package support. Relevant source-level compatibility review recorded 2026-12-18; full suite validation pending |
+| Latest upstream source reviewed | `opengeos/RustGIS` main `8e0353a6476ba085878a02d79cd91a6091cbac33` (2026-12-18); 250 commits ahead of v0.11.0 tag |\n| Native ArcGIS package capability | Present in upstream main via `1cc17f86`, not in published v0.11.0; see `NATIVE_CAPABILITY_AUDIT.md` |\n| Review cadence | Weekly |
 | Deadline policy | No fixed deadlines; quality and phase gates govern progress |
+
+
+
+### Compatibility review update (2026-12-18)
+
+The latest published upstream release remains `v0.11.0` (2026-12-14; tag `277d8b3f0a659a79931e0eb1a58276c92b3691a7`). Current upstream `main` is `8e0353a6476ba085878a02d79cd91a6091cbac33` (2026-12-18), 250 commits ahead of that tag. Relevant current-main change: [commit 1cc17f86](https://github.com/opengeos/RustGIS/commit/1cc17f86c0a61be33a49fd99f837f063463b3039) adds native desktop Add Data support for ArcGIS packages (`.ppkx`, `.mpkx`, `.lpkx`, `.mpk`, `.lpk`), including safe 7-Zip unpacking and contained dataset addition. This capability is not present in published v0.11.0. It does not reconstruct APRX projects or convert the package's project/map/layer documents, styles, layouts, or toolboxes. The unified plugin therefore retains its own safe package inspection/extraction for the v0.11.0 target, while future release compatibility work must avoid duplicating the native package unpack/data-add path once a released RustGIS version includes it. Full plugin compatibility and Windows desktop acceptance remain pending.
 
 ### Per-plugin/module compatibility record
 
