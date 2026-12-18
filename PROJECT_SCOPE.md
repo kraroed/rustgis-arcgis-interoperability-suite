@@ -1,0 +1,280 @@
+# PROJECT_SCOPE.md
+# RustGIS ArcGIS Interoperability Suite
+
+**Status:** Approved baseline scope  
+**Last updated:** 2026-12-17  
+**Authority:** This file is the single source of truth for suite-wide scope, milestones, acceptance gates, and compatibility governance.
+
+## 1. Mission
+
+Build a high-fidelity ArcGIS-to-RustGIS interoperability suite that makes ArcGIS data, projects, styles, layouts, and packages usable as native RustGIS resources wherever technically supported.
+
+The long-term user-facing product is **ArcGIS Import**: one unified, installable RustGIS plugin with one user-facing tab and a collection of focused conversion tools.
+
+This is a plugin project for the RustGIS desktop application. It does **not** require a fork of RustGIS or modifications to the RustGIS application itself. Integrate through supported RustGIS plugin APIs and extension points.
+
+## 2. Product structure: one plugin, multiple modules
+
+### 2.1 User experience
+
+The only user-facing plugin tab is **ArcGIS Import**. Organize its workflows into these sections:
+
+#### Projects & Data
+- **Import ArcGIS Project Package** — import `.ppkx` packages.
+- Treat package import as a dedicated workflow: packages may contain multiple resource types, data sources, styles, layouts, metadata, and dependencies.
+- Inspect package contents before conversion; identify supported, unsupported, missing, and external dependencies.
+- Convert supported contents into RustGIS resources and produce a package-level report.
+
+#### Layouts
+- **Import ArcGIS Layout** — import `.pagx` layouts.
+- Import layouts contained in `.aprx` projects.
+- Support appropriate `.mxd` layout migrations where source structure and RustGIS capabilities permit.
+- Preserve page dimensions, map frames, extents, map surrounds, text, graphics, symbols, and placement to the extent supported by RustGIS.
+- Report every unsupported or approximated element.
+
+#### Styles & Symbols
+- **Import ArcGIS Style Library** — convert `.stylx` style libraries.
+- Preserve point, line, polygon, picture-marker, fill, stroke, color, size, rotation, and other supported symbol properties.
+- Convert to native RustGIS styles where possible; document any fidelity loss or approximation.
+
+#### Conversion Utilities
+- Conversion reports.
+- Unsupported-content and approximation warnings.
+- Import history.
+- Source and destination summaries.
+- Validation and preflight results.
+- Progress, cancellation, and actionable error details.
+
+### 2.2 Internal architecture
+
+- One plugin package, one plugin registration/entry point, and one user-facing ArcGIS Import tab.
+- Separate, independently testable conversion modules for package, layout, style, and future import workflows.
+- Shared services for source inspection, validation, path handling, progress, cancellation, diagnostics, logging, and report generation.
+- Each tool retains an appropriate workflow, source selection, conversion options, and destination handling.
+- Avoid duplicate UI and conversion infrastructure across modules.
+- Keep module boundaries clear so that one workflow's special handling does not make unrelated workflows fragile.
+
+### 2.3 Consolidation strategy
+
+Preserve existing converter repositories as development histories and source references. Consolidate their working implementations into the unified plugin through controlled extraction, adaptation, and integration.
+
+Do not rewrite a functioning converter from scratch merely to achieve a unified package. First inventory its code, dependencies, tests, user-visible behavior, and known limitations. Preserve functionality and regression-test it during consolidation.
+
+The unified plugin becomes the installable product. The individual repositories are not to be presented as three separate user-installed tabs or packages once consolidation is complete. Their archival/reference status and any future maintenance policy must be documented before changing or archiving them.
+
+## 3. Accepted format scope
+
+| Format | Scope and intended handling |
+|---|---|
+| `.gdb` | ArcGIS File Geodatabase data inspection and import/conversion, subject to RustGIS/GDAL capability audit and format limitations. |
+| `.shp` | Compatibility only. RustGIS already accepts Shapefile input; do not create a duplicate base Shapefile importer. Audit whether any missing ArcGIS-specific metadata or fidelity enhancement is justified. |
+| `.lyr` | ArcGIS layer-file migration where the source version/content can be parsed; convert supported data references and renderer/symbology properties. |
+| `.lyrx` | ArcGIS Pro layer-file migration, including supported renderers, labeling, symbol layers, and data references. |
+| `.mxd` | Supported ArcMap map-document migration; preserve supported maps, layers, data sources, symbology, and layouts, with explicit warnings for unsupported content. |
+| `.aprx` | ArcGIS Pro project migration, including supported maps, layers, layouts, styles, and data references. |
+| `.pagx` | ArcGIS Pro layout import and conversion. |
+| `.stylx` | ArcGIS style-library conversion to native RustGIS styles. |
+| `.ppkx` | ArcGIS Pro project-package extraction and conversion of supported contained resources and dependencies. |
+
+Format support is not a blanket promise of complete fidelity. Exact support is determined by source version, content type, RustGIS APIs, dependencies, and successful test evidence. The plugin must state the actual support level and limitations.
+
+## 4. Native RustGIS capability audit — mandatory
+
+Before implementing any format reader, writer, renderer, project feature, or UI workflow:
+
+1. Inspect the current RustGIS source, public APIs, plugin SDK/registry, existing readers/writers, project model, style model, layout model, and UI extension points.
+2. Record which required capabilities already exist, which are partial, and which are missing.
+3. Reuse existing RustGIS functionality wherever possible.
+4. Do not duplicate a native reader/writer or recreate application functionality in the plugin.
+5. Implement only the missing ArcGIS-specific parsing, mapping, conversion, metadata preservation, or fidelity enhancement.
+6. Distinguish an existing format reader from complete ArcGIS workflow support. For example, accepting Shapefile input does not by itself prove support for ArcGIS layer definitions, renderers, or metadata.
+7. Record source references and test evidence for every capability conclusion.
+
+**Audit status:** Pending. Do not treat dependency declarations or unverified assumptions as proof of working application capability.
+
+## 5. Conversion fidelity and safe degradation
+
+The suite must maximize preservation of:
+
+- Coordinate reference systems, authority identifiers, and original WKT when available.
+- Geometry types and dimensionality, including Z/M and complex/curved geometries where supported.
+- Feature attributes, field types, nullability, aliases, constraints, and relevant metadata.
+- Attribute domains, coded/range values, subtypes, relationship classes, and other geodatabase structures where feasible.
+- Layer order, visibility, grouping, scale ranges, definition queries, renderers, labels, and symbol properties.
+- Project maps, map extents, layouts, page properties, map frames, text, graphics, map surrounds, and resource dependencies.
+- Package manifests, internal paths, relative references, and dependency relationships.
+
+When exact preservation is not possible:
+
+- Use the closest safe native RustGIS representation only when semantics remain understandable.
+- Never silently discard data, styling, layout elements, metadata, or dependencies.
+- Emit a specific warning identifying the source item, unsupported property, chosen fallback (if any), and likely impact.
+- Distinguish preserved, converted, approximated, skipped, missing, and failed content in reports.
+- Keep original source files unchanged.
+- Avoid destructive overwrite by default; require explicit confirmation and provide a recoverable backup when replacement is supported.
+
+## 6. Shared architecture and engineering standards
+
+- Idiomatic, modular, documented Rust compatible with the supported RustGIS plugin API.
+- One stable plugin entry point and unified tab; modular tool pages/panels or sections within that tab.
+- Separate source adapters/parsers from normalized intermediate representations and RustGIS output adapters.
+- Prefer a shared intermediate representation for reusable ArcGIS concepts, but do not force unrelated resource types into an unsuitable abstraction.
+- Shared validation, preflight, progress reporting, cancellation, structured diagnostics, logging, and conversion reports.
+- Deterministic conversion behavior where possible.
+- Clear errors with source path, resource identity, failure stage, and practical next action.
+- No silent data loss and no unverified success claims.
+- Avoid unnecessary dependencies; document external libraries, GDAL requirements, licensing, and platform constraints.
+- Keep user workflows integrated and familiar to RustGIS. Avoid disconnected or confusing popups when a coherent in-plugin workflow is feasible.
+- Do not modify or fork RustGIS itself as a shortcut; use its supported extension architecture.
+
+## 7. Milestones and phase gates
+
+Milestones are quality-driven, not deadline-driven. A phase is not complete merely because code compiles or a plugin installs.
+
+### M1 — Shared interoperability foundation
+- [ ] Audit RustGIS plugin APIs, native capabilities, data/project/style/layout models, and UI extension points.
+- [ ] Establish unified plugin skeleton and ArcGIS Import tab.
+- [ ] Define module boundaries, shared services, normalized conversion/report model, and error taxonomy.
+- [ ] Define test fixtures, representative source files, and fidelity acceptance criteria.
+- [ ] Record capability matrix with source references and confidence/evidence.
+
+### M2 — Geodatabase and vector data
+- [ ] Audit and implement only missing `.gdb` import/conversion functionality.
+- [ ] Validate schema, CRS, geometry, dimensionality, attributes, and supported geodatabase semantics.
+- [ ] Document Shapefile compatibility and any justified ArcGIS-specific enhancements without duplicating the native reader.
+- [ ] Test representative real-world datasets, including unsupported/edge cases.
+
+### M3 — Layer files and symbology
+- [ ] Integrate `.lyr` and `.lyrx` migration workflows where feasible.
+- [ ] Preserve supported renderers, labels, symbol layers, picture markers, and data references.
+- [ ] Reuse and consolidate the existing Style Converter implementation.
+- [ ] Regression-test point, line, and polygon symbol fidelity, including picture-marker imagery and color behavior.
+
+### M4 — Map documents and ArcGIS Pro projects
+- [ ] Assess and implement supported `.mxd` and `.aprx` migration workflows.
+- [ ] Map supported maps, layers, data sources, renderers, labels, and project settings.
+- [ ] Report unsupported or approximated content explicitly.
+- [ ] Test representative real-world documents and projects.
+
+### M5 — Layout conversion
+- [ ] Integrate the existing Layout Converter implementation.
+- [ ] Support `.pagx` and layouts extracted from supported `.aprx`/ `.mxd` sources.
+- [ ] Preserve supported page, map-frame, text, graphic, legend, scale, north-arrow, and placement properties.
+- [ ] Test real-world layouts and document fidelity limits.
+
+### M6 — Project packages and dependency extraction
+- [ ] Integrate the `.ppkx` importer as its own package-aware workflow.
+- [ ] Inspect package manifest and contents before conversion.
+- [ ] Resolve internal paths and identify missing/external dependencies.
+- [ ] Convert supported contained data, maps, layers, styles, and layouts through the appropriate modules.
+- [ ] Produce package-level summaries and item-level conversion reports.
+- [ ] Test real-world packages with mixed resource types and missing dependencies.
+
+### M7 — Consolidation, fidelity, and production readiness
+- [ ] Complete consolidation of all approved modules into the single ArcGIS Import plugin package.
+- [ ] Verify one user-facing tab and coherent workflows for each tool.
+- [ ] Preserve converter functionality and pass regression tests against pre-consolidation behavior.
+- [ ] Run cross-platform/build/CI checks supported by RustGIS.
+- [ ] Complete representative real-world conversion and fidelity tests.
+- [ ] Publish clear support matrix, known limitations, installation guidance, and release notes.
+- [ ] Establish archival/reference policy for individual converter repositories.
+
+## 8. Mandatory phase acceptance gate
+
+Every milestone/phase must pass all applicable checks before the next phase is treated as underway:
+
+1. Build and automated tests pass.
+2. Plugin installs successfully into the target RustGIS version.
+3. User launches and exercises the workflow in the actual RustGIS application.
+4. At least one representative real-world source is converted.
+5. Output is opened/inspected in RustGIS and checked against the source.
+6. Unsupported content and warnings are verified.
+7. Regression tests pass for previously working workflows.
+8. Documentation, support status, and this scope file are updated.
+
+Record actual results. Never claim installation, conversion, fidelity, or compatibility testing unless performed and confirmed.
+
+## 9. RustGIS release compatibility policy
+
+RustGIS releases frequently (approximately weekly). Review new releases on a weekly development cadence and whenever a release affects plugin APIs, data models, dependencies, or behavior.
+
+For each review:
+
+- Record RustGIS version, release date, and source/release reference.
+- Review relevant code/API/dependency changes.
+- Identify impact on the unified plugin and each affected module.
+- Decide whether no action, compatibility updates, or regression testing is required.
+- Do not modify a plugin solely because RustGIS has a new version; first assess actual impact.
+- Re-test every affected workflow after a relevant change.
+
+### Baseline record
+
+| Field | Baseline |
+|---|---|
+| RustGIS version | 0.11.0 |
+| Release date | 2026-12-14 |
+| Baseline recorded | 2026-12-17 |
+| Compatibility status | Baseline recorded; formal audit and suite validation pending |
+| Review cadence | Weekly |
+| Deadline policy | No fixed deadlines; quality and phase gates govern progress |
+
+### Per-plugin/module compatibility record
+
+For each tested release, record: plugin version/commit, RustGIS version, operating system, build/install result, workflows tested, real-world fixtures, output inspection results, known regressions, and final compatibility status.
+
+Weekly reviews are a documented process only. Do not imply background monitoring or automatic checks unless a real scheduled automation is separately configured.
+
+## 10. Source repositories and implementation lineage
+
+Initial implementation sources:
+
+- Style converter: https://github.com/kraroed/rustgis-arcgis-style-importer
+- Layout converter: https://github.com/kraroed/rustgis-arcgis-layout-importer
+- Package importer: repository created by the project owner; confirm its canonical URL and contents before recording it as an implementation source.
+
+These repositories are preserved as development histories and source references. The unified plugin is the intended installable product. No source repository is to be deleted or archived as part of consolidation without an explicit documented decision.
+
+## 11. Scope boundaries
+
+Included: the formats listed in Section 3, their supported contained resources/dependencies, the unified ArcGIS Import plugin, shared conversion infrastructure, fidelity reporting, testing, documentation, and compatibility maintenance.
+
+Not included unless formally approved:
+- Modifying or forking the RustGIS application itself.
+- Building duplicate importers for formats already adequately supported natively.
+- Replacing functioning converter implementations with unnecessary rewrites.
+- Claiming full ArcGIS compatibility where only partial parsing or approximation exists.
+- Unrelated GIS editing, analysis, rendering, or project-management features that do not directly support the approved import/conversion workflows.
+
+## 12. Scope change control
+
+This file is authoritative. Before proposing or implementing a change that expands, removes, or materially alters approved scope:
+
+1. Stop work on the proposed change.
+2. Issue a clear **⚠️ SCOPE CHANGE ALERT**.
+3. Explain the rationale, affected modules/milestones, technical and testing impacts, and alternatives.
+4. Ask for explicit approval using the word **“Approved”**.
+5. Do not change this file or implement the scope change until approval is received.
+
+Clarifications and implementation details that remain within the approved scope do not require a scope-change approval.
+
+## 13. Documentation and progress maintenance
+
+After every completed feature, bug fix, milestone, or approved scope adjustment:
+
+- Update this file's milestone checkboxes and status.
+- Update compatibility/test records with evidence.
+- Update Next Steps and Future Development below.
+- Provide the user with the updated document link or exact Git diff summary.
+- Keep claims aligned with actual repository state and test evidence.
+
+## 14. Next steps
+
+1. Audit the RustGIS v0.11.0 source and plugin extension architecture.
+2. Inspect the three converter repositories and record their current implementations, dependencies, tests, and known behavior.
+3. Build the native capability matrix and identify what should be reused versus implemented.
+4. Design the unified plugin skeleton and ArcGIS Import tab around the existing implementations.
+5. Define the consolidation sequence and regression fixtures before moving code.
+
+## 15. Future development
+
+Potential future ArcGIS formats or resource types may be evaluated after the approved baseline is stable. They are not automatically in scope. Each addition requires the scope-change process in Section 12.
