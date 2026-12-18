@@ -270,12 +270,12 @@ After every completed feature, bug fix, milestone, or approved scope adjustment:
 
 ## 14. Next steps
 
-1. Reconcile the existing `feature/saved-style-symbol-layers` branch in [the RustGIS fork](https://github.com/kraroed/RustGIS) with the current upstream RustGIS mainline; the branch contains 28 commits of saved-style preservation work but is based on an older common ancestor and is 65 upstream commits behind as of 2026-12-18.
-2. Review and run the RustGIS tests for style serialization, capability declarations, style add/apply, picture fills/strokes, polygon boundary strokes, and rendering. Resolve integration conflicts and add any missing regression coverage.
-3. Build a testable RustGIS fork revision and verify that Watercolor's line and polygon picture elements survive `.rgisstyle` save, reopen, and application in the UI.
-4. Update the ArcGIS Style Converter to target the verified RustGIS capability without dropping or flattening symbol layers; rerun the 87-item Watercolor real-world test.
-5. Continue the unified plugin acceptance sequence with real `.pagx` and `.ppkx` files after style fidelity is accepted.
-6. Keep standalone plugins installed until the unified suite and all relevant RustGIS workflows pass their acceptance gates.
+1. The original `feature/saved-style-symbol-layers` branch is preserved. Its implementation has been ported to current upstream main in `feature/saved-style-symbol-layers-upstream` (three focused commits, 13 files; head `131c9af3c8ea377678e827d23a4da1fdd3e8064c`), and a draft upstream PR is open: [PR #4910](https://github.com/opengeos/RustGIS/pull/4910).
+2. Obtain upstream approval for the fork-originated CI workflow; PR #4910 currently reports `action_required` and has no Rust test jobs yet. Then run formatting, compile, schema, focused and full CI checks.
+3. Review style serialization, capability declarations, style add/apply/import, picture fills/strokes, polygon boundary strokes, and rendering; resolve any test or review findings.
+4. Build a testable RustGIS fork revision and verify that Watercolor's line and polygon picture elements survive `.rgisstyle` save, reopen, and application in the Windows UI.
+5. Update the ArcGIS Style Converter to target the verified RustGIS capability without dropping or flattening symbol layers; rerun the 87-item Watercolor real-world test.
+6. Continue the unified plugin acceptance sequence with real `.pagx` and `.ppkx` files after style fidelity is accepted. Keep standalone plugins installed until all relevant workflows pass.
 
 ## 15. Future development
 
