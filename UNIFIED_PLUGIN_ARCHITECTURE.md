@@ -93,7 +93,7 @@ The helper adapter must:
 6. Apply a bounded execution policy and surface a clear error if the helper fails, exits early, or returns malformed JSON.
 7. Never mark a conversion successful merely because the helper process exited with code zero; validate its structured response and expected output file.
 
-The prototype now enforces a request cap before launch, streams stdout under a response cap, drains stderr separately, applies a timeout, and validates the returned JSON object. CI successfully exercised both real converter binaries and inspected generated native output files on Windows, macOS, and Linux. Windows host-cancellation/child-process cleanup remains unproven.
+The prototype now enforces a request cap before launch, streams stdout under a response cap, drains stderr separately, applies a timeout, and validates the returned JSON object. CI successfully exercised both real converter binaries and inspected generated native output files on Windows, macOS, and Linux. Pipe cleanup was subsequently verified without ResourceWarnings in CI run [50212560295](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50212560295). Windows host-cancellation/child-process cleanup remains unproven.
 
 Current helpers do not make host requests. If that changes, the adapter must support bidirectional host-call forwarding or the converter must be changed to avoid such calls.
 
