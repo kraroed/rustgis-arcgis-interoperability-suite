@@ -23,8 +23,16 @@ Source:
 - Treat `.aprx` as an opaque project container until a supported parser/API is selected.
 - The current importer may identify the `p20` / `p30` compatibility folder and inspect only the fixed SQLite file signature. This is container identification, not project parsing.
 - Do not query undocumented internal SQLite tables or infer project dependencies from private database implementation details.
-- Investigate a supported ArcGIS Pro API such as `arcpy.mp.ArcGISProject` as an optional, separately detected bridge only if the user's environment has a compatible ArcGIS Pro installation and the workflow can run without silently introducing an ArcGIS runtime requirement.
-- Without a validated project API, mark project-level dependencies as not inspected and preserve the original `.aprx` files.
+- Esri's documented `arcpy.mp.ArcGISProject` API can open an `.aprx` by disk path and inspect/manage project items, including maps, layouts, layers, and data sources, without requiring the ArcGIS Pro application window to be open. However, `arcpy.mp` is part of the ArcPy site package installed with ArcGIS Pro; it is not a standalone parser that can be bundled independently with RustGIS. This makes it a possible opt-in bridge on machines that already have a compatible ArcGIS Pro installation, not a suitable mandatory dependency.
+- Esri's ArcGIS Pro SDK also exposes a documented project object model (including `Project.OpenAsync` for projects and project packages), but it is an ArcGIS Pro SDK integration route rather than a documented vendor-neutral APRX file parser. Do not treat it as a runtime-independent alternative for RustGIS.
+- No documented, standalone, vendor-neutral APRX reader has been identified in this research pass. Do not implement an APRX parser by reverse-engineering or querying undocumented SQLite tables.
+- If an optional `arcpy.mp` bridge is ever pursued, it must be separately detected, explicitly enabled, version-checked, run out-of-process with bounded execution, and return a sanitized interchange report. Its absence must not block native package inspection/extraction. This is a design option only; no bridge or ArcGIS Pro runtime dependency is approved or implemented by this finding.
+- Without a validated project API, mark project-level dependencies as `not_inspected` and preserve the original `.aprx` files.
+
+Research references:
+- [Esri: What is the Mapping module (`arcpy.mp`)](https://doc.esri.com/en/arcgis-pro/latest/arcpy/mapping/introduction-to-arcpy-mp.html) — describes `arcpy.mp` as part of ArcPy, installed with ArcGIS Pro, and documents project-file inspection/management workflows.
+- [Esri: ArcGISProject](https://doc.esri.com/en/arcgis-pro/latest/arcpy/mapping/arcgisproject.html) — documents opening an `.aprx` by full path outside an ArcGIS Pro session.
+- [Esri: ArcGIS Pro SDK `Project.OpenAsync`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9199.html) — documents the SDK project/package object model.
 
 ### `.lyrx` layer documents
 
