@@ -173,4 +173,24 @@ Regression tests cover both ZIP and 7-Zip archives and verify that an existing s
 
 Implementation commits: `fca02f2e6251a538af0120accf88f41eec5557b1` and `1031a2407d3629a02d983ece84cefed081d7a0d8`. Latest branch head: `1031a2407d3629a02d983ece84cefed081d7a0d8`.
 
-**Validation state:** the prior archive-support head passed cross-platform CI in [run 50231586962](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50231586962). No workflow run has yet been returned for the destination-isolation head, so the new code and regression tests are pending CI. The PR remains draft. Do not proceed to real-world fixture acceptance using this head until the required checks pass.
+**Validation state:** the destination-isolation head passed cross-platform CI in [run 50233914503](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50233914503). Windows, Linux, and macOS jobs all passed, including the ZIP/7-Zip package regression tests. The PR remains draft pending real-world fixture and RustGIS UI acceptance.
+
+
+## 2E. Supported APRX inspection route: optional ArcGIS Pro bridge
+
+A documented, supported project-inspection route has now been identified: Esri's `arcpy.mp` API. Esri documents that `arcpy.mp` is installed with ArcGIS Pro, is available to all ArcGIS Pro license levels, and can open an `.aprx` by full path from a Python process running outside the ArcGIS Pro application. It exposes project items through `ArcGISProject.listMaps()`, `listLayouts()`, `listReports()`, and related methods; each map exposes `listLayers()` and `listTables()`. The API also reports broken data sources. This is materially better than inspecting undocumented SQLite internals.
+
+For deeper project fidelity, the documented Python CIM access API provides `getDefinition('V2')` or `getDefinition('V3')` on maps, layers, layouts, tables, and other supported objects. Esri explicitly versions CIM definitions by major release; the bridge must choose the matching CIM version deliberately and record ArcGIS Pro/CIM version in its output. Esri cautions against editing CIM files directly; the bridge should treat returned definitions as read-only source data for analysis/export.
+
+### Recommended staged architecture (design recommendation; no bridge code yet)
+
+1. **Baseline path remains ArcGIS-Pro-independent.** The RustGIS plugin must continue to inspect and safely extract PPKX files without ArcGIS Pro installed. It preserves every original APRX and resource and reports project interpretation as unavailable/not inspected when no supported reader is available.
+2. **Optional project-inspection bridge.** If a compatible ArcGIS Pro Python environment is present and the user explicitly enables it, invoke a separately packaged/located bridge against an extracted APRX by full path. It should return a versioned, neutral JSON manifest containing project identity, maps, nested layers/groups, tables, layouts, reports, broken-source state, and normalized data-source references.
+3. **CIM-backed detail is capability-gated.** Include CIM V2/V3 detail only when supported by the detected ArcGIS Pro version. Preserve source object identity/order and record unsupported object types rather than silently dropping them.
+4. **Security and privacy.** Do not persist raw connection strings, tokens, passwords, or credential-bearing URLs. Normalize paths relative to the package extraction root where possible, classify external/packaged/unresolved references, and redact secrets before writing the manifest or logs.
+5. **Conversion remains downstream.** Feed only validated manifest items/resources into RustGIS-native data/style/layout converters. Bridge inspection is not itself project reconstruction; RustGIS still needs an explicit project model and mapping for supported map/layer/layout properties.
+6. **No silent dependency or forced install.** Do not bundle, redistribute, or install ArcGIS Pro/ArcPy. If ArcGIS Pro is absent or incompatible, the base package workflow remains fully functional and clearly reports the reduced inspection level.
+
+This is a supported candidate route, not yet a committed implementation decision. Before coding, validate it against both supplied real-world packages and compare maps, layer nesting/order, tables, layouts, and source references with ArcGIS Pro's own UI. Also test Pro 2.x/CIM V2 and Pro 3.x/CIM V3 where available.
+
+Esri references: [arcpy.mp overview](https://doc.esri.com/en/arcgis-pro/latest/arcpy/mapping/introduction-to-arcpy-mp.html), [ArcGISProject API](https://doc.esri.com/en/arcgis-pro/latest/arcpy/mapping/arcgisproject.html), [Map API](https://doc.esri.com/en/arcgis-pro/latest/arcpy/mapping/map-class.html), [Python CIM access and versioning](https://doc.esri.com/en/arcgis-pro/latest/arcpy/mapping/python-cim-access.html).
