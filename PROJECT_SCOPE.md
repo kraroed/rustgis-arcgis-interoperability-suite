@@ -303,3 +303,8 @@ Potential future ArcGIS formats or resource types may be evaluated after the app
 ### PPKX project-definition model clarification (2026-12-18)
 
 A .ppkx is an APRX-centered project package. Maps and their layer definitions are stored as project items in the embedded .aprx compatibility project(s); standalone .lyrx and .mapx files are optional independent resources/attachments, not required members for every map/layer. Esri documents two compatibility variants (2.x and 3.x) in the standard package structure, while current-version-only packages may have a single variant. The importer must inventory all APRX variants, not require exactly two, and must not flag absent .lyrx/.mapx resources as missing project content. Full project dependency discovery and reconstruction must target the APRX structure through a supported documented route; no undocumented SQLite-table parsing. The standalone .lyrx adapter remains an optional path for actual .lyrx resources.
+
+
+### 13.2 Mandatory AI-assisted development governance
+
+The repository-root [AGENTS.md](AGENTS.md) contains mandatory instructions for every AI-assisted task across the suite. [TASK_CHECKLIST.md](TASK_CHECKLIST.md) is the required pre-work, implementation, post-work, and acceptance checklist. These files operationalize—not replace or override—this document. If a local repository instruction or prior conversation conflicts with this file, stop and resolve the conflict against this authoritative scope. The governance CI workflow validates that the required files and critical controls remain present. CI validation of the documents does not prove that a human or agent followed them; each task must still record evidence using the checklist.
