@@ -1,6 +1,6 @@
 # PPKX Dependency Analysis Plan
 
-**Status:** ZIP/7-Zip archive support and destination-isolation checks passed cross-platform CI. Both real-world PPKX acceptance fixtures are now verified in the private fixture repository; importer-driven inventory/extraction and ArcGIS Pro comparison remain outstanding.  
+**Status:** ZIP/7-Zip archive support, destination isolation, extraction hardening, and inspection-coverage reporting passed cross-platform CI on unified PR #4 (run [50239657442](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50239657442)). A Windows `.rgplugin` test artifact was built and its ZIP structure/manifest verified. Both real-world PPKX fixtures are verified in the private repository, but importer-driven member inventory/extraction and ArcGIS Pro comparison remain outstanding.  
 **Applies to:** The package-aware `.ppkx` workflow in ArcGIS Import.
 
 ## 1. Verified package behavior
@@ -207,3 +207,12 @@ The current-main implementation supports `.ppkx`, `.mpkx`, `.lpkx`, `.mpk`, and 
 The current unified PPKX workflow is a process-plugin tool; do not assume it can invoke a native command from a tool callback. Any future native handoff must be designed against the released process-plugin contract and tested, not inferred from the existence of the core command.
 
 Sources: [native package reader](https://github.com/opengeos/RustGIS/blob/main/crates/data/src/package.rs), [native package Add Data workflow](https://github.com/opengeos/RustGIS/blob/main/crates/engine/src/cmd/packages.rs), [package tests](https://github.com/opengeos/RustGIS/blob/main/crates/engine/src/tests/esri_packages.rs), [v0.11.0 release](https://github.com/opengeos/RustGIS/releases/tag/v0.11.0).
+
+
+## 2G. Unified Windows test package built (2026-12-18)
+
+The unified ArcGIS Import Windows package was produced by PR #4 head `fef882baa0adb62f48a5a0f754da63fbb0b348b6` in [CI run 50239657442](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50239657442), artifact `arcgis-import-windows` (artifact ID `17201098438`). The Windows, Linux, and macOS helper-protocol jobs all completed successfully; each passed converter build/tests, actual helper protocol tests, preserved package importer tests, unified plugin tests, and platform packaging.
+
+The Windows artifact was downloaded and inspected: `arcgis-import-windows.rgplugin`, 1,635,063 bytes, SHA-256 `bbdc535d7bda3b13fb5ca6ffe207977a585b851b009a8bce596c2394ce102ad3`. The package archive integrity test passed; its manifest identifies plugin `arcgis-import` version `0.1.0`, RustGIS minimum `0.11.0`, Python 3.12, and includes the Windows style/layout helper binaries plus the package and LYRX inspection modules. This is a CI test artifact, not a published release.
+
+**Still outstanding:** the artifact has not yet been installed or exercised in RustGIS. Neither private PPKX fixture has yet been inventoried/extracted by this unified package, and no project reconstruction or output-fidelity acceptance is claimed. Keep PR #4 draft until the real-world fixture and Windows desktop gates pass.
