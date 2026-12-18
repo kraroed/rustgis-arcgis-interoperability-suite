@@ -157,3 +157,20 @@ Standalone .lyrx and .mapx files may still appear as explicitly added package re
 6. **Validate with real projects.** Compare the APRX-derived map/layer list and data-source links against ArcGIS Pro's Contents/Catalog views for the supplied packages. If ArcGIS Pro's supported arcpy.mp API is considered as an optional inspection bridge, it must be explicitly optional, version-gated, and must not become a silent runtime dependency for RustGIS users.
 
 Esri references: [Project package structure and compatibility variants](https://doc.esri.com/en/arcgis-pro/latest/help/projects/terminology-for-working-with-projects.html); [Package Project contents and additional files](https://doc.esri.com/en/arcgis-pro/latest/tool-reference/data-management/package-project.html); [Esri guide to PPKX contents and attachments](https://www.esri.com/arcgis-blog/products/arcgis-pro/sharing-collaboration/project-packages-ppkx-files).
+
+
+## 2D. Extraction destination isolation regression fix
+
+A source review found that the documented requirement to extract only into a new or empty destination was not enforced by the implementation. ZIP extraction opened target files for writing, and 7-Zip extraction used `extractall`, so an existing destination could receive overwritten or mixed content.
+
+The current PPKX branch now checks the destination before inspecting/extracting resources:
+- reject a symbolic-link destination;
+- reject an existing path that is not a directory;
+- reject an existing directory containing any entries;
+- create the destination only when it does not already exist.
+
+Regression tests cover both ZIP and 7-Zip archives and verify that an existing sentinel file remains unchanged and no package file is written when the destination is non-empty.
+
+Implementation commits: `fca02f2e6251a538af0120accf88f41eec5557b1` and `1031a2407d3629a02d983ece84cefed081d7a0d8`. Latest branch head: `1031a2407d3629a02d983ece84cefed081d7a0d8`.
+
+**Validation state:** the prior archive-support head passed cross-platform CI in [run 50231586962](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50231586962). No workflow run has yet been returned for the destination-isolation head, so the new code and regression tests are pending CI. The PR remains draft. Do not proceed to real-world fixture acceptance using this head until the required checks pass.
