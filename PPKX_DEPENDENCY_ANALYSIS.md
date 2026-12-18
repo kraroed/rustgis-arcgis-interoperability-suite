@@ -1,6 +1,6 @@
 # PPKX Dependency Analysis Plan
 
-**Status:** Initial bounded `.lyrx` dependency inventory passed cross-platform CI. ZIP and 7-Zip archive support is implemented on the current PPKX branch; latest-head cross-platform CI is queued. Real-world ArcGIS Pro fixture validation remains outstanding.  
+**Status:** ZIP/7-Zip archive support and destination-isolation checks passed cross-platform CI. Both real-world PPKX acceptance fixtures are now verified in the private fixture repository; importer-driven inventory/extraction and ArcGIS Pro comparison remain outstanding.  
 **Applies to:** The package-aware `.ppkx` workflow in ArcGIS Import.
 
 ## 1. Verified package behavior
@@ -70,9 +70,9 @@ Two user-supplied packages are available for acceptance testing:
 | `Stormwater_Utility_Network.ppkx` | 7,912,361 bytes | 7-Zip signature verified | Not yet independently inspected |
 | `Make_a_layout.ppkx` | 1,532,063 bytes | 7-Zip signature verified | Not yet independently inspected |
 
-The current execution environment has no installed 7-Zip reader and cannot reach PyPI to install one. Therefore, the signature and file sizes are verified, but the archive member counts and resource lists have not yet been independently confirmed. Earlier conversational descriptions of their contents should be treated as provisional until the package importer or another verified 7-Zip reader produces an inventory.
+The fixtures are stored in the private repository [kraroed/rustgis-arcgis-test-fixtures](https://github.com/kraroed/rustgis-arcgis-test-fixtures), on `main` at repository root: [Stormwater_Utility_Network.ppkx](https://github.com/kraroed/rustgis-arcgis-test-fixtures/blob/main/Stormwater_Utility_Network.ppkx) (7,912,361 bytes) and [Make_a_layout.ppkx](https://github.com/kraroed/rustgis-arcgis-test-fixtures/blob/main/Make_a_layout.ppkx) (1,532,063 bytes). GitHub's repository contents API confirmed both exact paths and sizes. Their 7-Zip signature was verified in the earlier file review, but archive member counts/resource lists have not yet been independently confirmed. Earlier descriptions of their contents remain provisional until importer-driven inventory is produced.
 
-The latest cross-platform CI run uses synthetic 7z archives only; it does not contain these private samples. The next real-world acceptance pass must use the Windows plugin artifact from [CI run 50231586962](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50231586962) or a subsequent test build:
+The latest cross-platform CI run uses synthetic 7z archives only; it does not contain these private samples. The next real-world acceptance pass must use the Windows plugin artifact from [CI run 50233914503](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50233914503) or a subsequent test build:
 
 1. Inspect each package without extracting it; save the JSON inventory report.
 2. Compare archive entry counts, project variants, geodatabase roots, and resource groups against an authoritative ArcGIS Pro view or a separately verified archive listing.
