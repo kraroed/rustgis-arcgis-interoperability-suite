@@ -139,7 +139,9 @@ Package import reports include package-level inventory and item-level results. T
 
 ## 9. Open decisions before skeleton implementation
 
-- Confirm helper forwarding behavior with an integration harness.
+- Complete cross-platform CI against the actual Rust helper binaries and preserve the tested source revisions.
+- Confirm helper cancellation and child-process cleanup in the Windows RustGIS desktop runtime.
+- Validate expected output files and native RustGIS importability, not just helper exit status.
 - Determine the correct persistent location and retention policy for import history; do not store durable history in a directory that plugin updates replace.
 - Determine whether a conversion report is saved beside each output, shown in RustGIS, or both.
 - Confirm whether package inspection and extraction should be separate user actions or stages within one Import Package workflow.
