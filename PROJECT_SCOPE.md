@@ -268,6 +268,11 @@ After every completed feature, bug fix, milestone, or approved scope adjustment:
 - Provide the user with the updated document link or exact Git diff summary.
 - Keep claims aligned with actual repository state and test evidence.
 
+
+### 13.1 CI-first parallel development workflow
+
+Follow the standard process in [DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md) at every meaningful milestone: inspect existing CI, trigger required checks without duplicating valid runs, record exact commits and run links, and work on independent tasks while checks are pending. Revisit outstanding runs at natural checkpoints, resolve failures with focused fixes and reruns, and resume dependent work only after required checks pass. Treat `action_required`/approval-required, queued, skipped-required, partial, and failed states as incomplete—not as success. Keep pending work isolated so parallel changes do not invalidate the commit under test. CI success does not replace RustGIS desktop installation, real-world conversion, output inspection, or user acceptance. This is an active-development practice, not background monitoring; never imply continuous checks between sessions.
+
 ## 14. Next steps
 
 1. The original `feature/saved-style-symbol-layers` branch is preserved. Its implementation has been ported to current upstream main in `feature/saved-style-symbol-layers-upstream` (six focused commits, 15 files (including schema and style-application regression tests); head `15d754aabbf5c7254320e93cbf1bbb4136880c6f`), and a draft upstream PR is open: [PR #4910](https://github.com/opengeos/RustGIS/pull/4910).
