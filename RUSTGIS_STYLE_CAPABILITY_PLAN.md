@@ -56,3 +56,11 @@ This is promising existing work, not yet accepted as complete. The original bran
 - Prefer a focused upstream pull request once the branch is current and tests pass.
 - Do not ship a RustGIS build or ArcGIS plugin claiming the capability until the full save/reopen/apply/render round trip is verified.
 - Keep the standalone style importer installed until the unified workflow passes acceptance.
+
+## 6. Companion converter correction
+
+Source inspection of the pinned ArcGIS Style Converter found a second independent gap: it emitted picture strokes only for `Polyline` styles, explicitly omitted `CIMPictureStroke` layers from polygon styles, and did not put `style-symbol-layers` in the `.rgisstyle` header. The RustGIS core change alone would therefore not restore polygon picture outlines or protect old readers from silently dropping stack fields.
+
+A companion fix is in draft [Style Importer PR #1](https://github.com/kraroed/rustgis-arcgis-style-importer/pull/1). It converts picture strokes for both line and polygon symbols, reports polygon stroke preservation, and declares `style-symbol-layers` and `picture-markers` (plus SVG requirements where applicable). The PR adds polygon picture-fill/stroke tests and updates the README. CI run [50220081385](https://github.com/kraroed/rustgis-arcgis-style-importer/actions/runs/50220081385) has passed Linux tests and release build; macOS and Windows jobs remain in progress.
+
+Do not update the unified plugin's pinned source revision or publish a converter release until the RustGIS capability and converter PRs pass their required checks and the Watercolor UI round trip is verified.
