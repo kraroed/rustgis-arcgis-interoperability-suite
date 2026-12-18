@@ -1,0 +1,87 @@
+name: Validate project governance
+
+on:
+  pull_request:
+    paths:
+      - "AGENTS.md"
+      - "TASK_CHECKLIST.md"
+      - "PROJECT_SCOPE.md"
+      - "DEVELOPMENT_WORKFLOW.md"
+      - ".github/workflows/validate-governance.yml"
+  push:
+    branches: [main]
+    paths:
+      - "AGENTS.md"
+      - "TASK_CHECKLIST.md"
+      - "PROJECT_SCOPE.md"
+      - "DEVELOPMENT_WORKFLOW.md"
+      - ".github/workflows/validate-governance.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  governance:
+    name: Required governance files and rules
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate required governance files and controls
+        shell: python
+        run: |
+          from pathlib import Path
+          import sys
+
+          required_files = [
+              "AGENTS.md",
+              "TASK_CHECKLIST.md",
+              "PROJECT_SCOPE.md",
+              "DEVELOPMENT_WORKFLOW.md",
+          ]
+          missing = [name for name in required_files if not Path(name).is_file()]
+          if missing:
+              print("Missing required governance files:", ", ".join(missing))
+              sys.exit(1)
+
+          agents = Path("AGENTS.md").read_text(encoding="utf-8")
+          checklist = Path("TASK_CHECKLIST.md").read_text(encoding="utf-8")
+          scope = Path("PROJECT_SCOPE.md").read_text(encoding="utf-8")
+          workflow = Path("DEVELOPMENT_WORKFLOW.md").read_text(encoding="utf-8")
+
+          required_rules = {
+              "authoritative scope": "PROJECT_SCOPE.md",
+              "scope-change alert": "⚠️ SCOPE CHANGE ALERT",
+              "explicit approval": "Approved",
+              "native capability audit": "NATIVE_CAPABILITY_AUDIT.md",
+              "RustGIS compatibility review": "latest RustGIS release",
+              "unified installable product": "rustgis-arcgis-import",
+              "CI-first workflow": "DEVELOPMENT_WORKFLOW.md",
+              "post-work documentation": "Mandatory post-work documentation",
+              "verification honesty": "Never claim",
+          }
+          missing_rules = [label for label, phrase in required_rules.items() if phrase not in agents]
+          if missing_rules:
+              print("AGENTS.md is missing required controls:", ", ".join(missing_rules))
+              sys.exit(1)
+
+          for label, content in {
+              "pre-work gate": checklist,
+              "post-work gate": checklist,
+              "acceptance evidence": checklist,
+          }.items():
+              if label not in content.lower():
+                  print("TASK_CHECKLIST.md is missing:", label)
+                  sys.exit(1)
+
+          if "AGENTS.md" not in scope or "TASK_CHECKLIST.md" not in scope:
+              print("PROJECT_SCOPE.md must reference AGENTS.md and TASK_CHECKLIST.md")
+              sys.exit(1)
+
+          if "AGENTS.md" not in workflow or "TASK_CHECKLIST.md" not in workflow:
+              print("DEVELOPMENT_WORKFLOW.md must reference AGENTS.md and TASK_CHECKLIST.md")
+              sys.exit(1)
+
+          print("Governance files and required controls are present.")
