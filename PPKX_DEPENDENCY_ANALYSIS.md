@@ -53,6 +53,28 @@ The first 7-Zip CI attempt [50231264128](https://github.com/kraroed/rustgis-arcg
 
 Sources: [py7zr API](https://py7zr.readthedocs.io/en/latest/api.html), [py7zr 1.1.4 release and security notes](https://pypi.org/project/py7zr/).
 
+## 2B. Supplied real-world package acceptance fixtures
+
+Two user-supplied packages are available for acceptance testing:
+
+| Fixture | Size | Container signature | Member inventory |
+|---|---:|---|---|
+| `Stormwater_Utility_Network.ppkx` | 7,912,361 bytes | 7-Zip signature verified | Not yet independently inspected |
+| `Make_a_layout.ppkx` | 1,532,063 bytes | 7-Zip signature verified | Not yet independently inspected |
+
+The current execution environment has no installed 7-Zip reader and cannot reach PyPI to install one. Therefore, the signature and file sizes are verified, but the archive member counts and resource lists have not yet been independently confirmed. Earlier conversational descriptions of their contents should be treated as provisional until the package importer or another verified 7-Zip reader produces an inventory.
+
+The latest cross-platform CI run uses synthetic 7z archives only; it does not contain these private samples. The next real-world acceptance pass must use the Windows plugin artifact from [CI run 50231586962](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50231586962) or a subsequent test build:
+
+1. Inspect each package without extracting it; save the JSON inventory report.
+2. Compare archive entry counts, project variants, geodatabase roots, and resource groups against an authoritative ArcGIS Pro view or a separately verified archive listing.
+3. Extract each package into a new, empty destination folder.
+4. Verify all extracted paths remain inside the destination, original resources are retained, the report is present, and no pre-existing destination content was overwritten.
+5. Open representative extracted geodatabases in RustGIS and record any unsupported content as a warning rather than implying project reconstruction.
+6. Keep the package importer marked draft until both packages pass.
+
+The Windows artifact is a CI test build, not a published Marketplace release. No private package content is committed to the public repository.
+
 ## 3. Dependency classification rules
 
 Classify each extracted connection independently and retain the original resource and layer identity.
