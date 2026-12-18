@@ -1,6 +1,6 @@
 # ArcGIS Import — Unified Plugin Architecture
 
-**Status:** Approved M1 architecture; helper protocol and successful conversion prototype validated in cross-platform CI; installable plugin integration pending.  
+**Status:** Unified plugin skeleton and manifest created; all source/helper tests pass cross-platform; integrated .rgplugin build and RustGIS installation validation are in progress.  
 **Target RustGIS baseline:** 0.11.0  
 **Product:** One installable process plugin, one plugin identity, one user-facing ArcGIS Import tab.
 
@@ -16,7 +16,7 @@ Why this approach:
 - RustGIS process-plugin manifests support platform-specific executable paths and Python-managed environments.
 - This avoids rewriting the tested CIM symbol/layout conversion algorithms and avoids porting the package ZIP safety logic before it is necessary.
 
-This recommendation must pass a small request-forwarding harness before the unified plugin skeleton is treated as ready.
+This recommendation passed the actual-binary request-forwarding, successful-output, response-bound, pipe-cleanup, and process-tree tests on Windows, macOS, and Linux. The unified plugin skeleton has now been created on that validated foundation.
 
 ## 2. Proposed package layout
 
@@ -54,7 +54,7 @@ arcgis-import/
     └── small synthetic fixtures only
 ```
 
-Actual names and directory boundaries may change during implementation, but the separation of orchestration, converters, and reports should remain.
+The current implementation uses the same separation with a compact package adapter: arcgis_import/helpers.py, reports.py, validation.py, and package_import.py; the preserved package source remains under source/package/plugin/main.py. The platform helper binaries are staged under bin/ and assembled into platform-specific .rgplugin archives by CI. Persistent history is intentionally deferred until its durable storage location is defined.
 
 ## 3. Single-tab manifest design
 
@@ -71,7 +71,7 @@ Proposed tool groups:
 | Projects & Data | Inspect ArcGIS Project Package; Import ArcGIS Project Package |
 | Layouts | Import ArcGIS Layout |
 | Styles & Symbols | Import ArcGIS Style Library |
-| Conversion Utilities | View/Export Conversion Report; Import History |
+| Conversion Utilities | Conversion Support Summary (current); persistent report browser and import history (planned) |
 
 The initial implementation may expose inspection and extraction as stages within the dedicated package workflow. It must not present extraction alone as successful project import.
 
@@ -139,7 +139,7 @@ Package import reports include package-level inventory and item-level results. T
 - Do not delete, archive, or repurpose source repositories as part of initial consolidation.
 - Keep .ppkx as a distinct package-aware workflow even though its contents may call the layout, style, and data modules.
 
-## 9. Open decisions before skeleton implementation
+## 9. Current validation and remaining product decisions
 
 - The actual-binary helper protocol, successful output-file validation, streamed response cap, and pipe cleanup passed cross-platform CI.
 - Windows helper timeout and simulated host termination both killed spawned descendants; Unix helper process-group inheritance was verified. Repeat cancellation checks in the actual RustGIS desktop app after packaging.
@@ -148,4 +148,4 @@ Package import reports include package-level inventory and item-level results. T
 - Determine the correct persistent location and retention policy for import history; do not store durable history in a directory that plugin updates replace.
 - Determine whether a conversion report is saved beside each output, shown in RustGIS, or both.
 - Confirm whether package inspection and extraction should be separate user actions or stages within one Import Package workflow.
-- Inventory all source repository test/release evidence and lock source commits before copying.
+- Source revisions are pinned and recorded; the package importer snapshot is vendored and its tests pass on all three platforms.
