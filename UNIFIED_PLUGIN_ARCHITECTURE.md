@@ -1,6 +1,6 @@
 # ArcGIS Import — Unified Plugin Architecture
 
-**Status:** Proposed M1 architecture; implementation prototype pending.  
+**Status:** Approved M1 architecture; helper protocol and successful conversion prototype validated in cross-platform CI; installable plugin integration pending.  
 **Target RustGIS baseline:** 0.11.0  
 **Product:** One installable process plugin, one plugin identity, one user-facing ArcGIS Import tab.
 
@@ -93,6 +93,8 @@ The helper adapter must:
 6. Apply a bounded execution policy and surface a clear error if the helper fails, exits early, or returns malformed JSON.
 7. Never mark a conversion successful merely because the helper process exited with code zero; validate its structured response and expected output file.
 
+The prototype now enforces a request cap before launch, streams stdout under a response cap, drains stderr separately, applies a timeout, and validates the returned JSON object. CI successfully exercised both real converter binaries and inspected generated native output files on Windows, macOS, and Linux. Windows host-cancellation/child-process cleanup remains unproven.
+
 Current helpers do not make host requests. If that changes, the adapter must support bidirectional host-call forwarding or the converter must be changed to avoid such calls.
 
 ## 5. Shared conversion report
@@ -139,9 +141,9 @@ Package import reports include package-level inventory and item-level results. T
 
 ## 9. Open decisions before skeleton implementation
 
-- Complete cross-platform CI against the actual Rust helper binaries and preserve the tested source revisions.
+- The actual-binary helper protocol and successful output-file validation passed cross-platform CI; style/layout source revisions are pinned.
 - Confirm helper cancellation and child-process cleanup in the Windows RustGIS desktop runtime.
-- Validate expected output files and native RustGIS importability, not just helper exit status.
+- Validate native RustGIS importability and visual rendering in the application, not just file structure.
 - Determine the correct persistent location and retention policy for import history; do not store durable history in a directory that plugin updates replace.
 - Determine whether a conversion report is saved beside each output, shown in RustGIS, or both.
 - Confirm whether package inspection and extraction should be separate user actions or stages within one Import Package workflow.
