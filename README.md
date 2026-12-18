@@ -1,0 +1,28 @@
+# RustGIS ArcGIS Interoperability Suite
+
+A coordinated set of ArcGIS-to-RustGIS import and conversion capabilities, delivered to users through one unified RustGIS plugin: **ArcGIS Import**.
+
+## Product direction
+
+**ArcGIS Import** is the single installable plugin and the only user-facing plugin tab. It groups focused conversion workflows into separate modules while sharing validation, progress, diagnostics, and reporting infrastructure.
+
+Initial tool areas:
+
+- **Projects & Data** — Import ArcGIS Project Package (`.ppkx`), with package-aware extraction and conversion of supported contents.
+- **Layouts** — Import ArcGIS Layout resources (`.pagx`), layouts from `.aprx`, and supported `.mxd` migrations.
+- **Styles & Symbols** — Import ArcGIS Style Libraries (`.stylx`) and convert supported symbols to native RustGIS styles.
+- **Conversion Utilities** — Conversion reports, unsupported-content warnings, import history, and source/destination summaries.
+
+The package importer remains a distinct workflow because a `.ppkx` can contain multiple resource types and dependencies.
+
+## Repository purpose
+
+This repository is the suite-wide governance and architecture home. Individual converter repositories remain preserved as development histories and source references. Consolidation should reuse and adapt their working implementations; it must not casually replace them with rewrites.
+
+See [PROJECT_SCOPE.md](PROJECT_SCOPE.md) for the authoritative scope, requirements, milestones, compatibility policy, and change-control process.
+
+## Current baseline
+
+- RustGIS baseline: **v0.11.0** (released 2026-12-14).
+- Compatibility status: baseline recorded; formal native-capability audit and per-plugin validation are pending.
+- No claim is made here that every target format or converter has passed production validation.
