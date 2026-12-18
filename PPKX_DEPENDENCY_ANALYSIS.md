@@ -194,3 +194,16 @@ For deeper project fidelity, the documented Python CIM access API provides `getD
 This is a supported candidate route, not yet a committed implementation decision. Before coding, validate it against both supplied real-world packages and compare maps, layer nesting/order, tables, layouts, and source references with ArcGIS Pro's own UI. Also test Pro 2.x/CIM V2 and Pro 3.x/CIM V3 where available.
 
 Esri references: [arcpy.mp overview](https://doc.esri.com/en/arcgis-pro/latest/arcpy/mapping/introduction-to-arcpy-mp.html), [ArcGISProject API](https://doc.esri.com/en/arcgis-pro/latest/arcpy/mapping/arcgisproject.html), [Map API](https://doc.esri.com/en/arcgis-pro/latest/arcpy/mapping/map-class.html), [Python CIM access and versioning](https://doc.esri.com/en/arcgis-pro/latest/arcpy/mapping/python-cim-access.html).
+
+
+## 2F. RustGIS native ArcGIS package support (upstream main; not in v0.11.0)
+
+The 2026-12-18 compatibility review found that current upstream RustGIS main has moved beyond the published v0.11.0 baseline. Upstream main at `8e0353a6476ba085878a02d79cd91a6091cbac33` is 250 commits ahead of the v0.11.0 tag (`277d8b3f0a659a79931e0eb1a58276c92b3691a7`). Commit [1cc17f86](https://github.com/opengeos/RustGIS/commit/1cc17f86c0a61be33a49fd99f837f063463b3039) adds native opening of ArcGIS packages through Add Data.
+
+The current-main implementation supports `.ppkx`, `.mpkx`, `.lpkx`, `.mpk`, and `.lpk`; it validates and safely unpacks the 7-Zip archive to a per-package folder, reuses completed extraction folders, and adds datasets from `commondata/` and the newest version folder. It reports project/map/layer documents, toolboxes, styles, and other unsupported content as left out. It does not parse/reconstruct APRX project maps/layers/layouts, resolve the complete dependency graph, or make the browser package path available. The core implementation is desktop/native only.
+
+**Version gate:** this feature is not in the published `v0.11.0` release (published 2026-12-14). The current project target is still v0.11.0, so the unified plugin must retain its own safe ZIP/7-Zip inspection/extraction path for that baseline. Do not rely on upstream-main source as a released API. When a later RustGIS release contains this capability, re-evaluate the plugin's package-data path and reuse native Add Data/unpacking rather than maintaining a competing general-purpose extractor. The plugin's project-level APRX interpretation, standalone style/layout conversion, external dependency classification, and project reconstruction remain separate responsibilities.
+
+The current unified PPKX workflow is a process-plugin tool; do not assume it can invoke a native command from a tool callback. Any future native handoff must be designed against the released process-plugin contract and tested, not inferred from the existence of the core command.
+
+Sources: [native package reader](https://github.com/opengeos/RustGIS/blob/main/crates/data/src/package.rs), [native package Add Data workflow](https://github.com/opengeos/RustGIS/blob/main/crates/engine/src/cmd/packages.rs), [package tests](https://github.com/opengeos/RustGIS/blob/main/crates/engine/src/tests/esri_packages.rs), [v0.11.0 release](https://github.com/opengeos/RustGIS/releases/tag/v0.11.0).
