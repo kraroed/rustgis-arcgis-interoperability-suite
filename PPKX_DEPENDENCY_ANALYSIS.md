@@ -1,6 +1,6 @@
 # PPKX Dependency Analysis Plan
 
-**Status:** Design and parser-selection guidance; no project dependency parser is approved or implemented yet.  
+**Status:** Initial bounded `.lyrx` dependency inventory implemented in the unified importer; current-head cross-platform CI is pending, and real-world ArcGIS Pro fixture validation remains outstanding.  
 **Applies to:** The package-aware `.ppkx` workflow in ArcGIS Import.
 
 ## 1. Verified package behavior
@@ -34,7 +34,7 @@ Sources:
 - [Esri: Output symbology in scripts](https://doc.esri.com/en/arcgis-pro/latest/arcpy/geoprocessing_and_python/setting-output-symbology-in-scripts.html)
 - [Esri: Updating and fixing data sources](https://doc.esri.com/en/arcgis-pro/latest/arcpy/mapping/updatingandfixingdatasources.html)
 
-A first dependency parser can read bounded-size JSON documents and traverse known CIM layer-definition structures. It must preserve the original file and report unsupported or unrecognized connection shapes instead of guessing.
+The first adapter is implemented in `arcgis_import/lyrx_dependencies.py` and integrated into PPKX inspection. It requires a `layerDefinitions` array, traverses nested CIM objects for `dataConnection` objects, and inspects only documented `workspaceConnectionString`, `workspaceFactory`, and `dataset` fields. It enforces an 8 MiB document limit, 100,000-node traversal limit, and 64-level depth limit. It classifies references as packaged, external, unresolved, or unsupported; packaged matches require an exact normalized package path or geodatabase root, never a basename-only match. Raw connection strings are not persisted, and source `.lyrx` files remain unchanged. This is dependency inventory only, not a layer converter or complete CIM/project dependency parser. Synthetic and PPKX integration tests have been added; real ArcGIS Pro fixtures remain required.
 
 ### `.mapx` map documents
 
@@ -66,7 +66,7 @@ Important rules:
 
 Connection strings can contain usernames, passwords, tokens, keys, or authentication data. The dependency report must:
 
-- redact password, token, API-key, authorization, secret, and credential values before storing or logging connection strings;
+- avoid persisting or logging raw connection strings; extract only the database locator needed for local path matching;
 - avoid logging raw connection strings in errors;
 - avoid exposing full usernames or connection-file contents unless they are demonstrably non-sensitive and required;
 - keep source files unchanged;
@@ -75,7 +75,7 @@ Connection strings can contain usernames, passwords, tokens, keys, or authentica
 ## 5. Implementation sequence
 
 1. **Current inventory foundation:** archive safety, resource groups, geodatabase roots, and p20/p30 project-variant identification. Do not overstate dependency resolution.
-2. **Fixture-driven `.lyrx` adapter:** bounded JSON parsing; extract layer identity and documented data-connection fields; add redaction and packaged/external/unresolved/unsupported classification.
+2. **Initial `.lyrx` adapter:** implemented with bounded JSON traversal, documented connection fields, credential-safe summaries, exact package-path matching, and synthetic/integration tests. Current-head CI is running in [run 50229373442](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50229373442); do not treat it as passed yet. Real-world fixture validation remains open.
 3. **`.mapx` adapter:** proceed only after representative fixtures and verified structure are available.
 4. **Project-level `.aprx` access:** evaluate a supported API/bridge; otherwise report `not_inspected` and preserve source.
 5. **Package dependency graph:** connect project/map/layer references to package resources; report missing, external, unsupported, and matched packaged resources with evidence.
@@ -96,4 +96,4 @@ Connection strings can contain usernames, passwords, tokens, keys, or authentica
 
 ## 7. Acceptance boundary
 
-Dependency extraction is not accepted until the parser is tested against representative real-world `.ppkx` files and its classifications are compared with the source project in ArcGIS Pro or another authoritative view. A successful ZIP extraction or resource inventory is not proof of project reconstruction or dependency completeness.
+Dependency extraction is not accepted until the parser is tested against representative real-world `.ppkx` files and its classifications are compared with the source project in ArcGIS Pro or another authoritative view. Synthetic fixtures and successful CI are necessary but do not replace this acceptance. A successful ZIP extraction or resource inventory is not proof of project reconstruction or dependency completeness.
