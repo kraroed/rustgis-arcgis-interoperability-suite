@@ -127,11 +127,13 @@ The unified manifest should declare one plugin id, one ArcGIS Import tab, and ne
 - Real-world .ppkx mixed-resource conversion is not demonstrated.
 - Current release/tag/CI/test results for all three source repositories still need inventory.
 - Cross-platform process-plugin packaging and Python dependency management need validation through a prototype wrapper/harness.
-- The recommended Python-host/Rust-helper arrangement has not yet been prototyped.
+- The Python-host/Rust-helper arrangement now has an isolated protocol adapter and a cross-platform CI workflow in https://github.com/kraroed/rustgis-arcgis-import. Its actual-binary tests are pending; this is not yet a passed integration gate.
+- The style and layout source repositories currently expose no published GitHub releases. The unified build therefore needs to compile pinned source revisions per platform rather than download release binaries.
+- The inspected style repository has multi-platform build and release workflows; the layout repository has a multi-platform build workflow but no release workflow in its current default-branch tree. The package repository has Python 3.12 compile/test/manifest CI.
 
 ## 5. Next audit actions
 
-1. Prototype the Python host forwarding a request to each existing Rust helper and relaying its JSON-line response.
+1. Complete the cross-platform helper protocol CI in the unified repository using pinned source revisions, then validate successful output-file creation with representative fixtures.
 2. Complete native .rgisstyle and .rgislayout schema/validation inspection and define acceptance tests.
 3. Inventory release tags, CI status, and test evidence for all three source repositories.
 4. Define the unified manifest, one ArcGIS Import tab, and grouped tools.
