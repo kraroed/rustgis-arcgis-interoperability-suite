@@ -130,3 +130,22 @@ Connection strings can contain usernames, passwords, tokens, keys, or authentica
 ## 7. Acceptance boundary
 
 Dependency extraction is not accepted until the parser is tested against representative real-world `.ppkx` files and its classifications are compared with the source project in ArcGIS Pro or another authoritative view. Synthetic fixtures and successful CI are necessary but do not replace this acceptance. A successful ZIP extraction or resource inventory is not proof of project reconstruction or dependency completeness.
+
+## 2C. Correct interpretation of project and layer definitions inside PPKX
+
+The standard project package is centered on its embedded .aprx project file(s). ArcGIS Pro stores maps, layouts, reports, and other project items in the project file; layer objects and their data-source connections are part of those maps. A normal package should therefore not be expected to contain a separate .lyrx for every map layer or a separate .mapx for every map. The standalone formats are independent export/share artifacts, not the canonical internal representation of a packaged project.
+
+Esri documents the PPKX home-folder structure as containing two .aprx compatibility variants: one for ArcGIS Pro 2.x and one for 3.x. The exact folder labels evolve with major versions (for example, p20 and p30); package creation can also be configured for current-version-only output, so the importer must not require exactly two project files. The current inventory already lists every embedded .aprx, records its container signature and size, and classifies known compatibility folders. That is a useful inventory only; it does not parse maps, layers, renderers, layouts, or data connections stored inside the APRX.
+
+Standalone .lyrx and .mapx files may still appear as explicitly added package resources/attachments or as independent project resources. Their absence is normal and must not be reported as missing project content. The Package Project tool supports additional files; attachments are not the authoritative representation of the project's maps and layers.
+
+### Consequences for importer design
+
+1. **Treat embedded APRX as the primary project definition.** Inventory every embedded APRX compatibility variant when present, select/label them by compatibility, and do not double-count a pair of variants as two different projects.
+2. **Do not require .lyrx or .mapx members.** Keep their standalone adapters as optional paths for actual members only. An empty group is informational, not a warning.
+3. **Move project dependency discovery to APRX.** The existing .lyrx JSON adapter remains useful for standalone .lyrx members, but it cannot discover the package's complete map/layer graph. APRX inspection needs a supported, documented route. Do not query undocumented SQLite tables or infer layer definitions from file names.
+4. **Separate project structure from datasets.** Once a supported APRX reader exists, report maps, layers, tables, layouts, renderer/symbol references, and data connections as project objects linked to package resources or external sources. Do not mistake a dataset being present in the archive for proof that a particular project layer references it.
+5. **Keep extraction and reconstruction claims distinct.** Safely extracting the package preserves the APRX, but it does not import the APRX's map/layer definitions into RustGIS. Until reconstruction is implemented, report the project definition as preserved but not interpreted/reconstructed.
+6. **Validate with real projects.** Compare the APRX-derived map/layer list and data-source links against ArcGIS Pro's Contents/Catalog views for the supplied packages. If ArcGIS Pro's supported arcpy.mp API is considered as an optional inspection bridge, it must be explicitly optional, version-gated, and must not become a silent runtime dependency for RustGIS users.
+
+Esri references: [Project package structure and compatibility variants](https://doc.esri.com/en/arcgis-pro/latest/help/projects/terminology-for-working-with-projects.html); [Package Project contents and additional files](https://doc.esri.com/en/arcgis-pro/latest/tool-reference/data-management/package-project.html); [Esri guide to PPKX contents and attachments](https://www.esri.com/arcgis-blog/products/arcgis-pro/sharing-collaboration/project-packages-ppkx-files).

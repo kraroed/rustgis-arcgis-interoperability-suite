@@ -290,3 +290,7 @@ The package importer now has an initial resource inventory and p20/p30 project-v
 ## 15. Future development
 
 Potential future ArcGIS formats or resource types may be evaluated after the approved baseline is stable. They are not automatically in scope. Each addition requires the scope-change process in Section 12.
+
+### PPKX project-definition model clarification (2026-12-18)
+
+A .ppkx is an APRX-centered project package. Maps and their layer definitions are stored as project items in the embedded .aprx compatibility project(s); standalone .lyrx and .mapx files are optional independent resources/attachments, not required members for every map/layer. Esri documents two compatibility variants (2.x and 3.x) in the standard package structure, while current-version-only packages may have a single variant. The importer must inventory all APRX variants, not require exactly two, and must not flag absent .lyrx/.mapx resources as missing project content. Full project dependency discovery and reconstruction must target the APRX structure through a supported documented route; no undocumented SQLite-table parsing. The standalone .lyrx adapter remains an optional path for actual .lyrx resources.
