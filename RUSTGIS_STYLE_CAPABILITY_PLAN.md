@@ -1,6 +1,6 @@
 # RustGIS Saved-Style Symbol-Layer Capability Plan
 
-**Status:** Approved scope extension; ported to current upstream and submitted as a draft PR; validation pending  
+**Status:** Approved scope extension; six-commit current-upstream port submitted as a draft PR; validation pending  
 **Approval date:** 2026-12-18  
 **Target fork:** https://github.com/kraroed/RustGIS  
 **Upstream:** https://github.com/opengeos/RustGIS
@@ -36,7 +36,7 @@ The branch contains 28 commits and changes these areas:
 - `crates/render/src/lib.rs` and `crates/render/src/stroke_paths.rs`: draws stacked strokes on polygon boundaries and closes polygon rings for stroke-marker placement.
 - Tests cover style round trips, picture fill/stroke markers, capability declarations, and polygon boundary stroke paths.
 
-This is promising existing work, not yet accepted as complete. The original branch was based on `507819d5c7eface0b07ef919a7d20544ba0e15d8`, 28 commits ahead and 65 behind current upstream. Its 13-file implementation has been ported to a clean branch based on current upstream `5fbd7d7ec2b456a68af888643369ce0bf116f7ef`: `feature/saved-style-symbol-layers-upstream`, head `131c9af3c8ea377678e827d23a4da1fdd3e8064c`, in three focused commits. Draft upstream PR [#4910](https://github.com/opengeos/RustGIS/pull/4910) is open and mergeable. Its CI run is currently `action_required`; no Rust test jobs have run.
+This is promising existing work, not yet accepted as complete. The original branch was based on `507819d5c7eface0b07ef919a7d20544ba0e15d8`, 28 commits ahead and 65 behind current upstream. Its 13-file implementation has been ported to a clean branch based on current upstream `5fbd7d7ec2b456a68af888643369ce0bf116f7ef`: `feature/saved-style-symbol-layers-upstream`, head `15d754aabbf5c7254320e93cbf1bbb4136880c6f`, in six focused commits across 15 files. The port includes a project-schema update and a `style.apply` regression test. Draft upstream PR [#4910](https://github.com/opengeos/RustGIS/pull/4910) is open and mergeable. Its CI runs are currently `action_required`; no Rust test jobs have run.
 
 ## 4. Validation gates
 
