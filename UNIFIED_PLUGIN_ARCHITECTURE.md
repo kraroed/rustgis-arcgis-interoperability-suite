@@ -141,9 +141,10 @@ Package import reports include package-level inventory and item-level results. T
 
 ## 9. Open decisions before skeleton implementation
 
-- The actual-binary helper protocol and successful output-file validation passed cross-platform CI; style/layout source revisions are pinned.
-- Confirm helper cancellation and child-process cleanup in the Windows RustGIS desktop runtime.
-- Validate native RustGIS importability and visual rendering in the application, not just file structure.
+- The actual-binary helper protocol, successful output-file validation, streamed response cap, and pipe cleanup passed cross-platform CI.
+- Windows helper timeout and simulated host termination both killed spawned descendants; Unix helper process-group inheritance was verified. Repeat cancellation checks in the actual RustGIS desktop app after packaging.
+- The pinned `.ppkx` importer snapshot and its inventory/path-safety tests also pass in cross-platform CI.
+- Next: define and validate the unified manifest, shared report contract, platform helper bundle layout, and `.rgplugin` packaging; then test native RustGIS importability and visual rendering.
 - Determine the correct persistent location and retention policy for import history; do not store durable history in a directory that plugin updates replace.
 - Determine whether a conversion report is saved beside each output, shown in RustGIS, or both.
 - Confirm whether package inspection and extraction should be separate user actions or stages within one Import Package workflow.
