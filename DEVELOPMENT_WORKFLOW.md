@@ -52,7 +52,7 @@ Maintain a concise live register in progress updates and project notes. For ever
 |---|---|---|---|---|
 | RustGIS core PR #4910 | Latest head `88ce03319bab378ce58cb66e736b4f8d3cfa684a` | [50223255956](https://github.com/opengeos/RustGIS/actions/runs/50223255956) | Action required | The previous approved attempt exposed a stale generated schema and a rustfmt import-order change; both were corrected. The updated fork commit now needs maintainer approval before its new CI run executes. |
 | Style Importer PR #2 | `86589b8fca9e349f0978d663d995c6609427e201` | [50220467183](https://github.com/kraroed/rustgis-arcgis-style-importer/actions/runs/50220467183) | Passed | Linux, macOS, and Windows CI passed; PR remains draft pending RustGIS capability and real Windows Watercolor verification. |
-| Unified ArcGIS Import PR #1 | `112dcbc791e69d1a0ef5c9237f63f223f942e3a9` | [50223011538](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50223011538) | In progress | Three-platform CI is testing duplicate/colliding `.ppkx` paths, report-name protection, and Windows-safe archive paths. |
+| Unified ArcGIS Import PR #1 | `112dcbc791e69d1a0ef5c9237f63f223f942e3a9` | [50223011538](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50223011538) | Passed | Linux, macOS, and Windows CI passed, including package importer tests and .rgplugin packaging. PR remains draft pending review and representative real-world `.ppkx` extraction acceptance. |
 
 Update or remove entries when their status changes. A passed companion-repository run does not satisfy a separate core or end-to-end acceptance gate.
 
