@@ -75,7 +75,7 @@ Connection strings can contain usernames, passwords, tokens, keys, or authentica
 ## 5. Implementation sequence
 
 1. **Current inventory foundation:** archive safety, resource groups, geodatabase roots, and p20/p30 project-variant identification. Do not overstate dependency resolution.
-2. **Initial `.lyrx` adapter:** implemented with bounded JSON traversal, documented connection fields, credential-safe summaries, exact package-path matching, and synthetic/integration tests. Current-head CI is running in [run 50229373442](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50229373442); do not treat it as passed yet. Real-world fixture validation remains open.
+2. **Initial `.lyrx` adapter:** implemented with bounded JSON traversal, documented connection fields, credential-safe summaries, exact package-path matching, and synthetic/integration tests. Current-head cross-platform CI passed in [run 50229373442](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50229373442) on Windows, Linux, and macOS. Real-world ArcGIS Pro fixture validation remains open. Real-world fixture validation remains open.
 3. **`.mapx` adapter:** proceed only after representative fixtures and verified structure are available.
 4. **Project-level `.aprx` access:** evaluate a supported API/bridge; otherwise report `not_inspected` and preserve source.
 5. **Package dependency graph:** connect project/map/layer references to package resources; report missing, external, unsupported, and matched packaged resources with evidence.
