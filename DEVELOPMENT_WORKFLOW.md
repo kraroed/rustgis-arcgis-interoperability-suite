@@ -90,3 +90,8 @@ This is the agreed development practice, not an always-on monitoring service. Do
 
 
 | PPKX project model | Embedded .aprx file(s) are the authoritative project definitions; standalone .lyrx and .mapx files are optional extras and are not expected for every layer/map. Inventory every APRX compatibility variant; do not flag absent standalone files as missing. Full dependency parsing must target APRX via a supported route, not undocumented SQLite tables. |
+
+
+## Mandatory governance preflight
+
+Before every meaningful task, follow the suite-root [AGENTS.md](AGENTS.md) and complete the applicable [TASK_CHECKLIST.md](TASK_CHECKLIST.md) pre-work gate. These are required, not optional reminders. The master `PROJECT_SCOPE.md` remains authoritative. The preflight must include current RustGIS release/API review and a task-relevant native capability audit before implementation. After work, complete the checklist and update master/module records with evidence. The governance CI check only verifies that required documents and key controls remain present; it does not certify that task steps were actually followed.
