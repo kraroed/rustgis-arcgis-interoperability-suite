@@ -1,7 +1,7 @@
 # PROJECT_SCOPE.md
 # RustGIS ArcGIS Interoperability Suite
 
-**Status:** Approved baseline scope  
+**Status:** Approved baseline scope with an approved RustGIS core-capability extension  
 **Last updated:** 2026-12-18  
 **Authority:** This file is the single source of truth for suite-wide scope, milestones, acceptance gates, and compatibility governance.
 
@@ -11,7 +11,7 @@ Build a high-fidelity ArcGIS-to-RustGIS interoperability suite that makes ArcGIS
 
 The long-term user-facing product is **ArcGIS Import**: one unified, installable RustGIS plugin with one user-facing tab and a collection of focused conversion tools.
 
-This is a plugin project for the RustGIS desktop application. It does **not** require a fork of RustGIS or modifications to the RustGIS application itself. Integrate through supported RustGIS plugin APIs and extension points.
+This is primarily a plugin project for the RustGIS desktop application. An explicit exception was approved on 2026-12-18: when a verified native RustGIS limitation prevents faithful ArcGIS conversion, narrowly scoped changes may be developed in the user's existing fork at https://github.com/kraroed/RustGIS and proposed upstream. The plugin must continue to use supported extension points; the fork is not a reason to duplicate native functionality.
 
 ## 2. Product structure: one plugin, multiple modules
 
@@ -125,7 +125,7 @@ When exact preservation is not possible:
 - No silent data loss and no unverified success claims.
 - Avoid unnecessary dependencies; document external libraries, GDAL requirements, licensing, and platform constraints.
 - Keep user workflows integrated and familiar to RustGIS. Avoid disconnected or confusing popups when a coherent in-plugin workflow is feasible.
-- Do not modify or fork RustGIS itself as a shortcut; use its supported extension architecture.
+- Do not modify RustGIS for convenience or as a shortcut. The approved exception permits only documented, evidence-backed core changes that are necessary to preserve ArcGIS interoperability and are maintained in the user's existing fork, with upstream contribution considered.
 
 ## 7. Milestones and phase gates
 
@@ -146,6 +146,7 @@ Milestones are quality-driven, not deadline-driven. A phase is not complete mere
 
 ### M3 — Layer files and symbology
 - [ ] Integrate `.lyr` and `.lyrx` migration workflows where feasible.
+- [ ] Complete the approved RustGIS saved-style symbol-layer capability: persist and apply stacked fill layers, line strokes, picture elements, and level behavior; preserve backward compatibility and capability declarations.
 - [ ] Preserve supported renderers, labels, symbol layers, picture markers, and data references.
 - [ ] Reuse and consolidate the existing Style Converter implementation.
 - [ ] Regression-test point, line, and polygon symbol fidelity, including picture-marker imagery and color behavior.
@@ -238,8 +239,8 @@ These repositories are preserved as development histories and source references.
 
 Included: the formats listed in Section 3, their supported contained resources/dependencies, the unified ArcGIS Import plugin, shared conversion infrastructure, fidelity reporting, testing, documentation, and compatibility maintenance.
 
-Not included unless formally approved:
-- Modifying or forking the RustGIS application itself.
+Not included unless formally approved (except the approved 2026-12-18 RustGIS style-capability work recorded in [RUSTGIS_STYLE_CAPABILITY_PLAN.md](RUSTGIS_STYLE_CAPABILITY_PLAN.md)):
+- Unrelated modifications to or feature development in the RustGIS application. The approved exception is limited to the saved-style symbol-layer capability needed by ArcGIS style conversion.
 - Building duplicate importers for formats already adequately supported natively.
 - Replacing functioning converter implementations with unnecessary rewrites.
 - Claiming full ArcGIS compatibility where only partial parsing or approximation exists.
@@ -269,12 +270,12 @@ After every completed feature, bug fix, milestone, or approved scope adjustment:
 
 ## 14. Next steps
 
-1. Complete the remaining RustGIS v0.11.0 native API/schema and process-plugin packaging audit; preliminary findings are in [NATIVE_CAPABILITY_AUDIT.md](NATIVE_CAPABILITY_AUDIT.md).
-2. Source revisions are pinned; the style/layout helper builds, actual successful conversions, process-lifecycle simulations, and vendored package-importer tests pass on Windows, macOS, and Linux.
-3. The unified plugin skeleton now exists in [the implementation repository](https://github.com/kraroed/rustgis-arcgis-import): one manifest, one ArcGIS Import tab, a Python dispatcher, shared validation/report modules, and package-aware .ppkx workflows.
-4. Complete CI validation of the integrated manifest, dispatcher, helper staging, and platform-specific .rgplugin archives. Confirm the manifest against RustGIS v0.11.0's plugin loader/schema.
-5. After CI passes, install the Windows .rgplugin alongside the existing standalone plugins; test .stylx, .pagx, and .ppkx with real user files, inspect native outputs, and verify actual cancellation from the RustGIS UI.
-6. Only after those acceptance tests, proceed with further .lyr/.lyrx, .aprx/.mxd, package-contained resource conversion, and persistent import-history/report browsing.
+1. Reconcile the existing `feature/saved-style-symbol-layers` branch in [the RustGIS fork](https://github.com/kraroed/RustGIS) with the current upstream RustGIS mainline; the branch contains 28 commits of saved-style preservation work but is based on an older common ancestor and is 65 upstream commits behind as of 2026-12-18.
+2. Review and run the RustGIS tests for style serialization, capability declarations, style add/apply, picture fills/strokes, polygon boundary strokes, and rendering. Resolve integration conflicts and add any missing regression coverage.
+3. Build a testable RustGIS fork revision and verify that Watercolor's line and polygon picture elements survive `.rgisstyle` save, reopen, and application in the UI.
+4. Update the ArcGIS Style Converter to target the verified RustGIS capability without dropping or flattening symbol layers; rerun the 87-item Watercolor real-world test.
+5. Continue the unified plugin acceptance sequence with real `.pagx` and `.ppkx` files after style fidelity is accepted.
+6. Keep standalone plugins installed until the unified suite and all relevant RustGIS workflows pass their acceptance gates.
 
 ## 15. Future development
 
