@@ -269,12 +269,12 @@ After every completed feature, bug fix, milestone, or approved scope adjustment:
 
 ## 14. Next steps
 
-1. Complete the RustGIS v0.11.0 native API/schema and process-plugin packaging audit; preliminary findings are in [NATIVE_CAPABILITY_AUDIT.md](NATIVE_CAPABILITY_AUDIT.md).
-2. Finish source-repository release/CI evidence inventory and pin the exact converter revisions used for consolidation.
-3. The Python-host/Rust-helper protocol harness has passed actual-binary CI on Ubuntu 24.04, Windows, and macOS (run [50211210930](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50211210930)); current real-binary cases validate structured error handling, not successful conversion output.
-4. Add successful style/layout conversion tests through the adapter and validate native output files; resolve Windows cancellation/child-process cleanup and the response-capture memory bound before creating the plugin skeleton.
-5. Define the unified manifest: one plugin identity, one ArcGIS Import tab, and grouped tools.
-6. Define regression fixtures and shared report/progress/error contracts before moving converter code.
+1. Complete the remaining RustGIS v0.11.0 native API/schema and process-plugin packaging audit; preliminary findings are in [NATIVE_CAPABILITY_AUDIT.md](NATIVE_CAPABILITY_AUDIT.md).
+2. Source revisions are pinned; the style/layout helper builds, actual successful conversions, process-lifecycle simulations, and vendored package-importer tests pass on Windows, macOS, and Linux.
+3. The unified plugin skeleton now exists in [the implementation repository](https://github.com/kraroed/rustgis-arcgis-import): one manifest, one ArcGIS Import tab, a Python dispatcher, shared validation/report modules, and package-aware .ppkx workflows.
+4. Complete CI validation of the integrated manifest, dispatcher, helper staging, and platform-specific .rgplugin archives. Confirm the manifest against RustGIS v0.11.0's plugin loader/schema.
+5. After CI passes, install the Windows .rgplugin alongside the existing standalone plugins; test .stylx, .pagx, and .ppkx with real user files, inspect native outputs, and verify actual cancellation from the RustGIS UI.
+6. Only after those acceptance tests, proceed with further .lyr/.lyrx, .aprx/.mxd, package-contained resource conversion, and persistent import-history/report browsing.
 
 ## 15. Future development
 
