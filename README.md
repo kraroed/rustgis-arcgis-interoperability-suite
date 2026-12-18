@@ -25,6 +25,7 @@ Current engineering notes:
 - [NATIVE_CAPABILITY_AUDIT.md](NATIVE_CAPABILITY_AUDIT.md) — preliminary RustGIS native capability and converter inventory.
 - [UNIFIED_PLUGIN_ARCHITECTURE.md](UNIFIED_PLUGIN_ARCHITECTURE.md) — proposed one-plugin packaging and module architecture.
 - [DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md) — CI-first milestone checks, parallel independent work, pending-run tracking, and acceptance gates.
+- [PPKX_IMPORT_STRATEGY.md](https://github.com/kraroed/rustgis-arcgis-import/blob/main/PPKX_IMPORT_STRATEGY.md) — staged package inspection, dependency analysis, resource conversion, and project reconstruction plan.
 
 ## Current baseline
 
