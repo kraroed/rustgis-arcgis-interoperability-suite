@@ -159,6 +159,10 @@ Milestones are quality-driven, not deadline-driven. A phase is not complete mere
 
 ### M5 — Layout conversion
 - [ ] Integrate the existing Layout Converter implementation.
+- [x] First-pass PAGX-to-editable-RGISLAYOUT conversion exists in [rustgis-arcgis-layout-importer](https://github.com/kraroed/rustgis-arcgis-layout-importer) and is included in the unified plugin's layout helper.
+- [ ] Validate real-world PAGX import and rendered layout in RustGIS on Windows. Existing automated tests cover the CIM-to-native conversion pipeline; the supplied PAGX was inspected, but desktop rendering acceptance is still pending.
+- [ ] Extend beyond the first-pass subset: current support includes page dimensions, map frames, selected camera coordinate systems, simple axis-aligned rectangles, text, legends, scale lines, and embedded PNG/JPEG pictures. Unsupported graphics (including non-rectangular polygons/holes), external or unresolved pictures, advanced symbol effects, and ArcGIS dynamic text require warnings/manual review.
+- [ ] Complete and validate optional APRX/MXD layout export through the ArcGIS Pro Python bridge; this requires an existing compatible ArcGIS Pro installation and is not part of the ArcGIS-Pro-independent PAGX path.
 - [ ] Support `.pagx` and layouts extracted from supported `.aprx`/ `.mxd` sources.
 - [ ] Preserve supported page, map-frame, text, graphic, legend, scale, north-arrow, and placement properties.
 - [ ] Test real-world layouts and document fidelity limits.
@@ -286,6 +290,11 @@ Follow the standard process in [DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md
 ## PPKX dependency-analysis design reference
 
 The package importer now has an initial resource inventory, APRX compatibility-variant identification, ZIP/7-Zip extraction, and cross-platform destination-isolation tests. The two real-world acceptance fixtures are now stored and verified in the private [rustgis-arcgis-test-fixtures](https://github.com/kraroed/rustgis-arcgis-test-fixtures) repository; their member inventories and end-to-end importer results remain outstanding. Dependency resolution and project reconstruction remain unimplemented. The parser strategy, credential-redaction requirements, and fixture plan are documented in [PPKX_DEPENDENCY_ANALYSIS.md](PPKX_DEPENDENCY_ANALYSIS.md). A supported optional `arcpy.mp`/CIM bridge has been identified as a candidate for APRX inspection, but it is not implemented or approved as a runtime dependency; the base plugin must remain fully functional without ArcGIS Pro.
+
+
+### Layout converter implementation and acceptance status (2026-12-18)
+
+The separate [ArcGIS Layout Converter & Importer](https://github.com/kraroed/rustgis-arcgis-layout-importer) provides a first-pass direct `.pagx` CIM JSON converter to editable `.rgislayout` output. The unified ArcGIS Import plugin stages this converter as its layout helper. Its latest source commit `b4e189294d6e3e7b4fa984918f0b06224c9264e9` passed cross-platform CI in [run 50203670829](https://github.com/kraroed/rustgis-arcgis-layout-importer/actions/runs/50203670829). The converter has synthetic end-to-end tests and a reviewed real PAGX fixture, but real RustGIS Windows import/render fidelity has not been accepted. Current first-pass support and explicit omissions are recorded in the converter's [format support matrix](https://github.com/kraroed/rustgis-arcgis-layout-importer/blob/main/docs/FORMAT_SUPPORT.md). APRX/MXD extraction uses an optional ArcGIS Pro `arcpy.mp` bridge and remains a distinct, unvalidated path. Do not mark M5 complete until desktop acceptance and conversion-report review pass.
 
 ## 15. Future development
 
