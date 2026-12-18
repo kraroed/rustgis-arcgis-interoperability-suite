@@ -111,7 +111,9 @@ RustGIS loads a process plugin from one manifest and one configured process entr
 2. Python host process with Rust converter helpers — preserve the package importer and invoke platform-specific Rust converter binaries through a protocol bridge.
 3. Port only package safety/inspection into the Rust host — keep the two Rust converters intact while reimplementing the package inspection/extraction layer in Rust with equivalent tests and security limits.
 
-Do not select or implement one until process-plugin packaging, Python environment, helper lifecycle, progress/cancellation, and cross-platform release implications are checked. This is an implementation decision within approved scope, not a change to the product direction.
+**Recommended direction after checking the official process-plugin documentation:** use the existing Python process plugin as the single top-level host/orchestrator, keep the package inspection/extraction code in Python, and bundle the existing Rust style/layout executables as platform-specific helper programs. The Rust helpers currently use the same one-request/one-response JSON-line protocol and do not make host calls, so the Python host can forward the request and relay the helper result without changing the conversion algorithms. RustGIS supports a managed Python environment, relative helper executable paths, per-platform run/package definitions, and process-plugin tool groups. This is the least disruptive way to retain all three implementations.
+
+Before implementing, verify helper invocation and output forwarding with a small integration harness, ensure progress/cancellation behavior remains correct, and decide whether to publish platform-specific packages to avoid shipping binaries for other operating systems. This is an implementation decision within approved scope, not a change to the product direction.
 
 The unified manifest should declare one plugin id, one ArcGIS Import tab, and nested tool groups. It should not preserve separate Styles and Layouts tabs from the source manifests.
 
@@ -124,15 +126,16 @@ The unified manifest should declare one plugin id, one ArcGIS Import tab, and ne
 - Package importer has inspection/extraction, not project reconstruction.
 - Real-world .ppkx mixed-resource conversion is not demonstrated.
 - Current release/tag/CI/test results for all three source repositories still need inventory.
-- Cross-platform process-plugin packaging and Python dependency management need validation.
+- Cross-platform process-plugin packaging and Python dependency management need validation through a prototype wrapper/harness.
+- The recommended Python-host/Rust-helper arrangement has not yet been prototyped.
 
 ## 5. Next audit actions
 
-1. Inspect RustGIS plugin templates and process protocol requirements, including progress, cancellation, file/folder parameters, and packaging.
-2. Inspect native .rgisstyle and .rgislayout schema/validation paths to establish acceptance tests.
-3. Inspect current release tags and CI state of all three source repositories.
-4. Build a source-to-target module map and compare shared protocol/report responsibilities.
-5. Select a single-entry-point packaging strategy based on evidence.
-6. Only then create the unified plugin skeleton and move modules with regression tests.
+1. Prototype the Python host forwarding a request to each existing Rust helper and relaying its JSON-line response.
+2. Complete native .rgisstyle and .rgislayout schema/validation inspection and define acceptance tests.
+3. Inventory release tags, CI status, and test evidence for all three source repositories.
+4. Define the unified manifest, one ArcGIS Import tab, and grouped tools.
+5. Define shared report/progress/error contracts and package history persistence.
+6. Create the unified plugin skeleton only after the helper harness passes; then consolidate modules with regression tests.
 
 **M1 status remains in progress.** No milestone is marked complete, no existing source repository has been modified, and no converter has been consolidated or re-released by this audit.
