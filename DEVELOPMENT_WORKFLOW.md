@@ -60,6 +60,17 @@ Maintain a concise live register in progress updates and project notes. For ever
 
 Update or remove entries when their status changes. A passed companion-repository run does not satisfy a separate core or end-to-end acceptance gate. The superseded PPKX inventory run [50227546572](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50227546572) is not evidence for the current head.
 
+
+
+## RustGIS upstream source review — 2026-12-18
+
+- Latest published release checked: `v0.11.0`, published 2026-12-14, tag `277d8b3f0a659a79931e0eb1a58276c92b3691a7`.
+- Upstream `main` checked: `8e0353a6476ba085878a02d79cd91a6091cbac33`, 250 commits ahead of the release tag.
+- Relevant change: [1cc17f86](https://github.com/opengeos/RustGIS/commit/1cc17f86c0a61be33a49fd99f837f063463b3039) adds native desktop Add Data for ArcGIS package types with safe 7-Zip unpacking and contained dataset addition. It is not part of published v0.11.0 and leaves APRX/project/map/layer/style/layout/toolbox conversion to other workflows.
+- Impact: keep the plugin's own safe package path for the v0.11.0 target. Reassess and reuse native package unpack/data-add behavior when a published RustGIS release includes it; do not duplicate the core implementation. APRX interpretation and project reconstruction remain outstanding.
+- Evidence is source inspection only. No build from upstream main, newer release installation, or runtime package test was performed.
+- Style capability PR #4910 remains draft and its latest workflow [50231896550](https://github.com/opengeos/RustGIS/actions/runs/50231896550) is `action_required`; no corrected-head Rust test jobs have run.
+
 ## RustGIS and plugin acceptance remain separate
 
 CI is necessary but not sufficient. Preserve the project's mandatory phase acceptance gate:
