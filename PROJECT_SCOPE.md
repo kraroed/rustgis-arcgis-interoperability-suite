@@ -90,7 +90,7 @@ Before implementing any format reader, writer, renderer, project feature, or UI 
 6. Distinguish an existing format reader from complete ArcGIS workflow support. For example, accepting Shapefile input does not by itself prove support for ArcGIS layer definitions, renderers, or metadata.
 7. Record source references and test evidence for every capability conclusion.
 
-**Audit status:** Pending. Do not treat dependency declarations or unverified assumptions as proof of working application capability.
+**Audit status:** In progress. Preliminary native-capability and converter findings are recorded in [NATIVE_CAPABILITY_AUDIT.md](NATIVE_CAPABILITY_AUDIT.md). The full API/schema audit and unified runtime decision remain pending. Do not treat dependency declarations or unverified assumptions as proof of working application capability.
 
 ## 5. Conversion fidelity and safe degradation
 
@@ -230,7 +230,7 @@ Initial implementation sources:
 
 - Style converter: https://github.com/kraroed/rustgis-arcgis-style-importer
 - Layout converter: https://github.com/kraroed/rustgis-arcgis-layout-importer
-- Package importer: repository created by the project owner; confirm its canonical URL and contents before recording it as an implementation source.
+- Package importer: https://github.com/kraroed/rustgis-arcgis-project-importer
 
 These repositories are preserved as development histories and source references. The unified plugin is the intended installable product. No source repository is to be deleted or archived as part of consolidation without an explicit documented decision.
 
@@ -269,11 +269,11 @@ After every completed feature, bug fix, milestone, or approved scope adjustment:
 
 ## 14. Next steps
 
-1. Audit the RustGIS v0.11.0 source and plugin extension architecture.
-2. Inspect the three converter repositories and record their current implementations, dependencies, tests, and known behavior.
-3. Build the native capability matrix and identify what should be reused versus implemented.
-4. Design the unified plugin skeleton and ArcGIS Import tab around the existing implementations.
-5. Define the consolidation sequence and regression fixtures before moving code.
+1. Complete the RustGIS v0.11.0 native API/schema and process-plugin packaging audit; preliminary findings are in [NATIVE_CAPABILITY_AUDIT.md](NATIVE_CAPABILITY_AUDIT.md).
+2. Inventory release tags, CI status, and test evidence for the three source repositories.
+3. Compare Rust and Python process-plugin entry-point options and select one cross-platform packaging strategy.
+4. Define the unified manifest: one plugin identity, one ArcGIS Import tab, and grouped tools.
+5. Define regression fixtures and shared report/progress/error contracts before moving code.
 
 ## 15. Future development
 
