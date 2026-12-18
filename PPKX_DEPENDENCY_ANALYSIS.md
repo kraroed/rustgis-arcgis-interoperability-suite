@@ -1,6 +1,6 @@
 # PPKX Dependency Analysis Plan
 
-**Status:** Initial bounded `.lyrx` dependency inventory implemented in the unified importer; current-head cross-platform CI is pending, and real-world ArcGIS Pro fixture validation remains outstanding.  
+**Status:** Initial bounded `.lyrx` dependency inventory passed cross-platform CI. ZIP and 7-Zip archive support is implemented on the current PPKX branch; latest-head cross-platform CI is queued. Real-world ArcGIS Pro fixture validation remains outstanding.  
 **Applies to:** The package-aware `.ppkx` workflow in ArcGIS Import.
 
 ## 1. Verified package behavior
@@ -42,6 +42,17 @@ The first adapter is implemented in `arcgis_import/lyrx_dependencies.py` and int
 - Reuse only connection fields verified against actual map-document samples and supported CIM documentation.
 - Keep the parser separate from the `.lyrx` adapter even if both use JSON/CIM structures.
 
+
+## 2A. ArcGIS package archive containers
+
+The two user-supplied real-world packages, `Stormwater_Utility_Network.ppkx` and `Make_a_layout.ppkx`, have the 7-Zip signature `37 7A BC AF 27 1C`; they are not ZIP files. The original importer was ZIP-only and rejected both before inventory.
+
+The current PPKX branch adds pinned `py7zr==1.1.4` support while retaining ZIP compatibility. Member metadata from both formats passes the same cross-platform path normalization, collision, special-member, symlink, entry-count, per-file-size, and total-uncompressed-size checks. For 7z, extraction uses py7zr's `max_extract_size` and sets `enable_symlink=False`. Project and layer member inspection extracts only the selected preflighted member into a temporary directory; oversized members are not inspected. The library version is pinned to 1.1.4, which includes fixes for archive path-write, crafted-header memory-exhaustion, and crafted-stream hang issues.
+
+The latest code head is `ba6c58550e890cc9aade3e6e6838ebabd1bc19da`; cross-platform CI run [50231264128](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50231264128) is queued. An intermediate-head run is [50231202154](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50231202154). CI uses synthetic 7z fixtures and does not include the user's package files. After CI passes, inspect and extract both supplied packages locally, compare their inventory with known ArcGIS Pro contents, and retain them as real-world acceptance fixtures. Do not upload these private fixtures into the public repository.
+
+Sources: [py7zr API](https://py7zr.readthedocs.io/en/latest/api.html), [py7zr 1.1.4 release and security notes](https://pypi.org/project/py7zr/).
+
 ## 3. Dependency classification rules
 
 Classify each extracted connection independently and retain the original resource and layer identity.
@@ -74,7 +85,7 @@ Connection strings can contain usernames, passwords, tokens, keys, or authentica
 
 ## 5. Implementation sequence
 
-1. **Current inventory foundation:** archive safety, resource groups, geodatabase roots, and p20/p30 project-variant identification. Do not overstate dependency resolution.
+1. **Current inventory foundation:** archive safety, resource groups, geodatabase roots, and p20/p30 project-variant identification. The supplied real-world packages use 7-Zip, so the importer now supports ZIP and 7z through the pinned py7zr 1.1.4 library. The same member-name/collision/size preflight is applied to both; 7z extraction sets a total extraction-size ceiling and disables symbolic-link creation. Synthetic 7z inspect/extract tests are in CI, but the two supplied packages have not yet been successfully inspected or extracted by the importer. Do not overstate dependency resolution.
 2. **Initial `.lyrx` adapter:** implemented with bounded JSON traversal, documented connection fields, credential-safe summaries, exact package-path matching, and synthetic/integration tests. Current-head cross-platform CI passed in [run 50229373442](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50229373442) on Windows, Linux, and macOS. Real-world ArcGIS Pro fixture validation remains open. Real-world fixture validation remains open.
 3. **`.mapx` adapter:** proceed only after representative fixtures and verified structure are available.
 4. **Project-level `.aprx` access:** evaluate a supported API/bridge; otherwise report `not_inspected` and preserve source.
