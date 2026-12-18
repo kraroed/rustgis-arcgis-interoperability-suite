@@ -1,0 +1,138 @@
+# Native Capability and Existing Converter Audit
+
+**Audit date:** 2026-12-17  
+**RustGIS target baseline:** 0.11.0  
+**Status:** Preliminary source audit; M1 is not complete.  
+**Evidence policy:** Source inspection is distinct from runtime installation, conversion, and visual-fidelity testing.
+
+## 1. RustGIS native capabilities observed
+
+| Capability | Finding | Implication |
+|---|---|---|
+| Shapefile input | RustGIS documents native .shp + .dbf (and .shx) support, including .prj CRS handling and ZIP workflows. | Do not build a duplicate Shapefile importer. Add only ArcGIS-specific metadata/fidelity support if the audit proves a real gap. |
+| File Geodatabase | RustGIS has a native FileGDB reader in crates/data/src/filegdb.rs, with catalog listing, feature classes, tables, CRS, and geometry. | Use existing RustGIS data paths where available; do not ship a competing general-purpose .gdb reader. |
+| FileGDB limitations | Native reader is 2D; multipatches become footprints with Z summary fields; curves are straightened; compressed tables, standalone raster fields, and newer sparse row layouts are unsupported natively. GDAL vector fallback is described for unsupported tables. FileGDB raster datasets use GDAL 3.7+ raster reading. | The .gdb workflow is primarily an audit/coordination/fidelity layer until a concrete missing workflow is proven. Reports must expose limitations and whether GDAL fallback was used. |
+| Native style library | RustGIS uses .rgisstyle; native commands include style import and style file add/open workflows. | Target the native schema and use the documented import workflow where safe and supported. |
+| Native layout | RustGIS uses .rgislayout; native layout.import accepts a path or JSON text. RustGIS has a full layout model and editing/export commands. | Target this schema and validate converted layouts through the native import workflow. |
+| Project package | RustGIS's own package format is .rgispkg; that is not an ArcGIS .ppkx reader. | .ppkx needs a dedicated ArcGIS package parser and conversion orchestrator. |
+| Plugin model | RustGIS supports .rgplugin packages, manifest-declared tools, optional plugin tabs, process plugins, and Python process plugins. Tool groups can be nested using toolbox. | One manifest can provide the single ArcGIS Import tab and group tools under the requested sections. |
+
+### Primary RustGIS source references
+
+- Workspace/version and dependencies: https://github.com/opengeos/RustGIS/blob/main/Cargo.toml
+- Supported data formats: https://github.com/opengeos/RustGIS/blob/main/docs/user-guide/data-formats.md
+- Plugin architecture and manifest: https://github.com/opengeos/RustGIS/blob/main/docs/plugins.md
+- Native plugin manifest type: https://github.com/opengeos/RustGIS/blob/main/crates/plugins/src/manifest.rs
+- Native FileGDB reader: https://github.com/opengeos/RustGIS/blob/main/crates/data/src/filegdb.rs
+- Native layout import command: https://github.com/opengeos/RustGIS/blob/main/crates/engine/src/cmd/layout.rs
+- Native style import commands: https://github.com/opengeos/RustGIS/blob/main/crates/engine/src/cmd/items.rs
+- Native project-item format guide: https://github.com/opengeos/RustGIS/blob/main/docs/user-guide/data.md
+
+## 2. Existing converter implementation inventory
+
+### 2.1 ArcGIS Style Converter
+
+Repository: https://github.com/kraroed/rustgis-arcgis-style-importer
+
+Observed source structure:
+- src/style_converter.rs: .stylx SQLite/CIM parsing and native symbol conversion.
+- src/protocol.rs, src/tools.rs, src/main.rs: Rust process-plugin protocol and dispatch.
+- plugin.json: separate plugin identity and a Styles tab.
+- Dependencies include rusqlite, serde_json, image, base64, and anyhow.
+
+Observed behavior:
+- Opens .stylx read-only and reads ITEMS/CLASSES data.
+- Converts supported CIM point, line, and polygon symbols to .rgisstyle.
+- Preserves embedded picture-marker imagery; includes picture-fill/stroke approximations and explicit loss messages.
+- Reports imported, skipped, simplified, and image-related counts.
+- Legacy ArcMap .style is not supported.
+- Tests cover SQLite fixture parsing, CIM classification, picture-marker tinting, and picture fill/stroke mappings.
+
+Consolidation guidance:
+- Preserve the converter module and regression tests.
+- Replace standalone plugin identity/manifest wiring with unified registration.
+- Retain all existing warnings and symbol-specific behavior; normalize reports around existing diagnostics.
+
+### 2.2 ArcGIS Layout Converter
+
+Repository: https://github.com/kraroed/rustgis-arcgis-layout-importer
+
+Observed source structure:
+- src/arcgis.rs: .pagx CIM parsing and native .rgislayout generation.
+- src/protocol.rs, src/tools.rs, src/main.rs: Rust process-plugin protocol and dispatch.
+- bridge/ and docs/: ArcGIS Pro bridge material.
+- plugin.json declares .pagx, .aprx, .mxd and its own ArcGIS Import tab.
+- Dependencies currently include anyhow, base64, serde, and serde_json.
+
+Observed behavior and status:
+- .pagx first-pass conversion handles page dimensions, map frames, some camera values, simple rectangles, text, embedded PNG/JPEG picture elements, legends, and scale bars.
+- Unsupported CIM elements and approximations are reported.
+- Complex/non-rectangular polygons and polygons with holes are omitted rather than distorted into rectangles.
+- .aprx and .mxd are declared in the manifest, but the current tool dispatcher returns an explicit error for them; direct conversion is not implemented in the current Rust binary.
+- README describes ArcPy/ArcGIS Pro bridge strategies, but direct bridge orchestration remains unsupported/pending.
+- Automated tests cover CIM-to-native-layout conversion; README says Windows RustGIS visual placement/fidelity testing remains pending.
+
+Consolidation guidance:
+- Preserve .pagx conversion logic and tests.
+- Keep .aprx/.mxd visibly marked as bridge-dependent/not available until implemented and tested; manifest declarations alone are not proof of support.
+- Reuse RustGIS native .rgislayout structure and import workflow.
+
+### 2.3 ArcGIS Project Package Importer
+
+Repository: https://github.com/kraroed/rustgis-arcgis-project-importer
+
+Observed structure:
+- Python process plugin under plugin/, with plugin/plugin.json, plugin/main.py, plugin/rustgis_plugin.py, and plugin/requirements.txt.
+- Python tests under tests/test_package.py.
+- Manifest uses runtime: process, Python 3.12, and run: ["python", "main.py"].
+
+Observed behavior:
+- Inspects .ppkx as a ZIP-based package and inventories members, extension counts, likely project definitions, and geodatabase locations.
+- Safely extracts resources with path traversal, absolute-path, symbolic-link, entry-count, per-file-size, and total-uncompressed-size checks.
+- Writes a JSON package report.
+- README explicitly says it does not yet reconstruct or convert the .aprx project.
+- Current tests cover inventory and path traversal/absolute path rejection; more security and real-package fixtures remain needed.
+- .mpk is explicitly deferred and is outside the approved current format list.
+
+Consolidation guidance:
+- Preserve safe extraction and inspection behavior/tests.
+- Keep package inspection/extraction as a distinct workflow.
+- Route package contents to data, style, layer, and layout modules; do not treat extraction as successful project conversion.
+
+## 3. Integration findings and architectural decision still required
+
+The existing modules use two process-plugin implementations:
+- Style and layout: Rust process binaries with line-oriented JSON protocol.
+- Project package: Python 3.12 process plugin with its own protocol helper.
+
+RustGIS loads a process plugin from one manifest and one configured process entry point. Therefore the unified plugin must choose one top-level runtime/entry point. Evaluate these options:
+
+1. Rust host process with a Python helper for package operations — preserve Rust converters directly and invoke the package helper through a bounded internal interface.
+2. Python host process with Rust converter helpers — preserve the package importer and invoke platform-specific Rust converter binaries through a protocol bridge.
+3. Port only package safety/inspection into the Rust host — keep the two Rust converters intact while reimplementing the package inspection/extraction layer in Rust with equivalent tests and security limits.
+
+Do not select or implement one until process-plugin packaging, Python environment, helper lifecycle, progress/cancellation, and cross-platform release implications are checked. This is an implementation decision within approved scope, not a change to the product direction.
+
+The unified manifest should declare one plugin id, one ArcGIS Import tab, and nested tool groups. It should not preserve separate Styles and Layouts tabs from the source manifests.
+
+## 4. Current evidence gaps
+
+- Full RustGIS native capability matrix is not complete; this records source findings, not every reader/writer or API.
+- RustGIS v0.11.0 application-level tests have not been run as part of this audit.
+- Source inspection does not replace building or installing the unified plugin.
+- ArcGIS Pro bridge for .aprx/.mxd remains unimplemented in the inspected layout dispatcher.
+- Package importer has inspection/extraction, not project reconstruction.
+- Real-world .ppkx mixed-resource conversion is not demonstrated.
+- Current release/tag/CI/test results for all three source repositories still need inventory.
+- Cross-platform process-plugin packaging and Python dependency management need validation.
+
+## 5. Next audit actions
+
+1. Inspect RustGIS plugin templates and process protocol requirements, including progress, cancellation, file/folder parameters, and packaging.
+2. Inspect native .rgisstyle and .rgislayout schema/validation paths to establish acceptance tests.
+3. Inspect current release tags and CI state of all three source repositories.
+4. Build a source-to-target module map and compare shared protocol/report responsibilities.
+5. Select a single-entry-point packaging strategy based on evidence.
+6. Only then create the unified plugin skeleton and move modules with regression tests.
+
+**M1 status remains in progress.** No milestone is marked complete, no existing source repository has been modified, and no converter has been consolidated or re-released by this audit.
