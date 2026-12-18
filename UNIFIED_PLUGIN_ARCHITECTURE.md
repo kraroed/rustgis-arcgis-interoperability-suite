@@ -122,6 +122,8 @@ Package import reports include package-level inventory and item-level results. T
 - Package import preserves the original package extraction and maps supported contained resources to the appropriate converter/data path.
 - Project reconstruction must be an explicit phase after extraction, not inferred from the presence of an .aprx file.
 
+- APRX inspection must not query undocumented SQLite tables. A documented `arcpy.mp`/CIM bridge is a candidate optional enhancement only: the base package workflow must not require ArcGIS Pro/ArcPy, install or redistribute it, or fail when it is absent. If later approved and validated, the bridge should emit a sanitized, versioned neutral project manifest (maps, nested layers/groups, tables, layouts, reports, broken sources, and data-source references). CIM V2/V3 selection must follow the detected ArcGIS Pro major version. This bridge would provide inspection input, not automatic RustGIS project reconstruction. See [PPKX dependency analysis](PPKX_DEPENDENCY_ANALYSIS.md).
+
 ## 7. Compatibility and release packaging
 
 - The Python host uses RustGIS-managed Python 3.12 and a minimal requirements file.
