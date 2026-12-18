@@ -32,3 +32,8 @@ Current engineering notes:
 - RustGIS baseline: **v0.11.0** (released 2026-12-14).
 - Compatibility status: baseline recorded; formal native-capability audit and per-plugin validation are pending.
 - No claim is made here that every target format or converter has passed production validation.
+
+
+## Mandatory development governance
+
+Every contributor and AI-assisted task must follow [AGENTS.md](AGENTS.md), complete [TASK_CHECKLIST.md](TASK_CHECKLIST.md), and use [DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md). [PROJECT_SCOPE.md](PROJECT_SCOPE.md) remains the authoritative scope and approval policy. A governance CI check helps detect missing controls; task records remain necessary to demonstrate compliance.
