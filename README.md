@@ -19,7 +19,7 @@ The package importer remains a distinct workflow because a `.ppkx` can contain m
 
 This repository is the suite-wide governance and architecture home. Individual converter repositories remain preserved as development histories and source references. Consolidation should reuse and adapt their working implementations; it must not casually replace them with rewrites.
 
-See [PROJECT_SCOPE.md](PROJECT_SCOPE.md) for the authoritative scope, requirements, milestones, compatibility policy, and change-control process.
+See [PROJECT_SCOPE.md](PROJECT_SCOPE.md) for the authoritative scope, requirements, milestones, compatibility policy, and change-control process.\n\nCurrent engineering notes:\n- [NATIVE_CAPABILITY_AUDIT.md](NATIVE_CAPABILITY_AUDIT.md) — preliminary RustGIS native capability and converter inventory.\n- [UNIFIED_PLUGIN_ARCHITECTURE.md](UNIFIED_PLUGIN_ARCHITECTURE.md) — proposed one-plugin packaging and module architecture.
 
 ## Current baseline
 
