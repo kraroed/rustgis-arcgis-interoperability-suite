@@ -550,3 +550,12 @@ The next reconstruction design is an isolated temporary-map workflow using publi
 Unified ArcGIS Import PR #5 code head ef5d179f9521dcab5500ecb3f079deba8d74024e passed Windows/Linux/macOS CI run 50454866672. Windows artifact 17296630917 was inspected; inner plugin SHA-256 a4199d8112c845486d41aa4767edacc476c2d4ecfe9acd6b3d1d9461db98ebf1. Both APRX modules and the graph adapter are packaged, the batch/ambiguity-aware verifier is present, all 12 Python files compile, and the manifest targets RustGIS 0.11.0 with files permission only. The adapter exposes aggregate top-level/nested map-layer and map-owned table reference counts/statuses in Inspect and Extract reports. This closes the unified parser/graph packaging gate for this code head.
 
 Still open: join each graph node to supported FileGDB datasets, safely create maps/groups/layers/tables with native RustGIS commands, translate camera/CRS and symbology, convert layouts, install the plugin in RustGIS, and validate real project fidelity. The PR remains draft; no installation or conversion acceptance is claimed.
+
+
+### Unified aggregate APRX relationship report — 2026-12-19
+
+Unified ArcGIS Import PR #5 now exposes aggregate map/layer/table relationship results in the Inspect/Extract report. The adapter publishes top-level/nested map-layer counts, map-owned standalone-table counts, reachability, and resolved/unresolved status counts. The raw graph, object names, dataset names, member/workspace paths, connection strings and raw CIM remain internal. It marks inspection partial when map-layer or table references are unresolved.
+
+Code head 4254d297cfe9a11ad614e7e5129122da17edf733 passed Windows/Linux/macOS in run 50455195467; each platform passed 13 helper-protocol tests and 25 unified plugin tests. Windows artifact 17296348265 was downloaded and inspected: outer ZIP SHA-256 471d1a813fab2c9210f5f93580a10864d60baa8b9d6e30fbfafd1b4d277ef67a; inner .rgplugin SHA-256 b47941817bb73bca3da6b3c3ef31f39e01916e6263fdedc8d04228e3254809aa. It contains both APRX modules, the aggregate adapter, batch/ambiguity-aware verifier, and Windows converter binaries; all packaged Python files compile. This is an installable test artifact, not a release.
+
+The next milestone is native map/layer/table reconstruction using RustGIS v0.11.0 append-only APIs. No RustGIS desktop installation, live native catalog read, feature loading, project reconstruction, or conversion fidelity has yet been validated. Keep PRs draft; do not merge or release without explicit approval.
