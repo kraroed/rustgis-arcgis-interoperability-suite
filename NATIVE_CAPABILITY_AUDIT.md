@@ -357,3 +357,12 @@ Standalone importer PR #3 exact head `e62338a6cd7eb084f8f94b773737ec7babf2a8fd` 
 Standalone graph PR #3 exact head e62338a6cd7eb084f8f94b773737ec7babf2a8fd passed 37 tests in run 50454656435. Sanitized fixture results: fixture 1 — 12 resolved map-layer references (12 top-level, 0 nested), 0 map-owned tables; fixture 2 — 72 resolved map-layer references (26 top-level, 46 nested), 14 resolved map-owned standalone-table references. All are project-root reachable. The sanitized artifact 17296625445 was verified and contains aggregate counts only.
 
 For construction, prefer the published RustGIS v0.11.0 map.new plus map.activate commands over importing a placeholder map file. This creates an appended map and makes it active; then call layer.addData with the exact extracted .gdb directory and bare dataset name. Use layer.move, layer.visibility, and layer.rename to restore supported order/display properties. Never guess feature-dataset parent paths or select duplicate bare names. Use map.zoomToExtent only when the extent is validated/transformed to longitude/latitude; otherwise leave the default camera or use a verified center/scale transform. This remains a source/API design, not a desktop acceptance test.
+
+
+### Native layer-group construction and map-camera behavior — 2026-12-19
+
+A further source audit of the published v0.11.0 command surface confirms `group.add`, `group.setParent`, `layer.group`, `group.set`, and `group.move` are native operations. A CIMGroupLayer tree can therefore be represented as native RustGIS groups, with nested group parentage and layer membership reconstructed after the corresponding feature layers are loaded. Preserve the original ordered `layer_order_path`; create parent groups before child groups/layers, then place items explicitly. Group visibility and transparency can be mapped where CIM values are understood; unsupported group blend/scale behavior must be reported.
+
+`map.new` appends a new map but inherits the current active map's basemap/paper and may inherit its camera/projection in the project's coordinate system. It is not a clean ArcGIS camera import. APRX map spatial reference, extent, rotation, and scale must be parsed and transformed explicitly; only set a RustGIS extent/center after validating the source CRS transformation. If that cannot be established, preserve the safe default view and report the omitted extent rather than misplacing data.
+
+This expands the native construction audit only; no group or camera conversion code has been implemented or desktop-tested.
