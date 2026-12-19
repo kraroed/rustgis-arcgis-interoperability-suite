@@ -303,3 +303,8 @@ A concrete non-destructive reconstruction route is now identified in upstream so
 - A candidate per-map sequence is therefore: resolve the map's layer/data-connection references; generate and import a one-map `.rgis` skeleton; call `layer.addData` with the exact package-relative dataset paths for that map; record any failed/unsupported datasets; continue to the next map. This avoids needing a plugin to replace the active project and uses native readers rather than duplicating FileGDB parsing.
 
 **Not yet implemented or proven:** correct CIMMap-to-layer ownership/order mapping, exact package-relative dataset path conventions for feature datasets, adding standalone tables, map camera/CRS transfer, and actual desktop execution. The current `verify-extracted-data` command only calls `info.fileLayers`; it does not import maps or layers. Treat this as the next architecture candidate, not completed conversion.
+
+
+### Command responsiveness limit for FileGDB catalog verification — 2026-12-19
+
+The unified `verify-extracted-data` command now caps each invocation at 64 distinct FileGDB catalog reads. This is intentional because RustGIS desktop commands run on the window thread and cannot draw/cancel until the command returns; the command form is limited to the desktop's 120-second maximum. Workspaces beyond the cap are counted as skipped, their dataset references remain unverified, and the overall status is partial. This avoids an unbounded command over the 88 in-package FileGDB workspaces observed across the real fixtures. A later workflow can support bounded batches or a background native API if the 64-workspace cap proves too restrictive. The cap does not claim the remaining workspaces are invalid.
