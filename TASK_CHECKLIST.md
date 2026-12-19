@@ -307,3 +307,30 @@ pending at
 [50455997519](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50455997519).
 Earlier rapid-push runs were cancelled by the workflow concurrency policy and
 are not passing evidence.
+
+
+### Read-only native APRX import-plan preview command — 2026-12-19
+
+The unified plugin now exposes **Preview Native APRX Import Plan** beside the
+existing extracted-data verifier. It uses the same bounded 64-workspace native
+FileGDB catalog batch, then runs the planner per APRX graph. The user-facing
+result is aggregate-only: map/layer/table action counts and plan status, with
+names, paths, dataset names, connection strings and raw CIM omitted. It is
+explicitly read-only; execution is unavailable and the active project is not
+modified. It reports nested ordering and standalone-table readiness, and
+surfaces feature-dataset parent association as a limitation when only a unique
+bare dataset name is available.
+
+The focused unit test creates a synthetic extracted package, mocks the native
+catalog response, and asserts a ready preview, no project mutation, and no
+private names/paths in the report. The exact code head
+`e2f970b8bb0ad3c25d56b01067a1e920b1e93c93` is under cross-platform CI in
+[50456203609](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50456203609)
+and
+[50456199181](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50456199181).
+These checks must complete before the preview is considered validated.
+
+No native maps/layers/tables are created yet. This preview is not project
+reconstruction, feature loading, geometry/field validation, or fidelity
+acceptance. The primary workflow remains independent of ArcGIS Pro, ArcPy and
+Esri licensing.
