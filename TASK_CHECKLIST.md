@@ -675,3 +675,16 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [ ] Verify actual loaded data and map structure in RustGIS desktop; visual/fidelity acceptance remains separate.
 
 **No runtime importer code changed in this task.** The executor remains a schedule builder only. Catalog-name verification is not dataset loading. Keep PR #5 draft.
+
+
+## Pure APRX transaction-plan contract — 2026-12-19
+
+- [x] Add a stable transaction identity to each map plan, based on the CIM map key rather than the display name.
+- [x] Define map transaction scope, initial state, and explicit non-atomic semantics in the plan.
+- [x] Upgrade the command schedule schema to v2 and expose per-map operation ranges and proposed commit/cleanup boundaries.
+- [x] Define partial-commit semantics: a later map failure does not imply rollback of earlier committed maps.
+- [x] Add synthetic regression tests for duplicate map display names and distinct transaction keys.
+- [ ] Verify the exact latest PR #5 head with cross-platform CI and inspect any failures.
+- [ ] Expand plan validation to reject duplicate or malformed transaction identities and confirm operation ranges exclude global table work.
+- [ ] Build the fake-host command adapter with deterministic failure injection; real host mutation remains disabled.
+- [ ] Complete disposable-project and desktop append acceptance before enabling reconstruction.
