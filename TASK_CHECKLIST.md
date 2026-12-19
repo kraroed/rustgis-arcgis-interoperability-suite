@@ -463,3 +463,8 @@ This is source verification, not a live test. It reinforces the no-execution gat
 ### Mixed APRX layer/group outline scheduling — 2026-12-19
 
 The read-only schedule now emits symbolic `group.setParent` placement operations for both top-level and nested groups, keyed by stable CIM IDs and the next sibling in the mixed layer/group outline. A schedule is rejected if it must anchor before an empty next-sibling group, because RustGIS v0.11.0 resolves group anchors to their first child layer and cannot anchor an empty group. Regression tests cover group-before-layer ordering and the empty-group rejection. This remains a non-executing schedule; actual outline order, numeric-ID resolution, and rollback remain unverified. Plugin README.md and PROTOTYPE_STATUS.md were updated in the same work sequence.
+
+
+### APRX schedule input hardening — 2026-12-19
+
+The plugin's validation-only schedule now checks that each layer/group order path is a list of non-negative integer indexes and rejects malformed outline input before scheduling. A regression test covers the invalid-path case. This code is newer than the previous passing run 50460060188 and awaits exact-head CI. The schedule still cannot execute native commands; transaction inventory-diff, table cleanup, rollback, and desktop verification remain open.
