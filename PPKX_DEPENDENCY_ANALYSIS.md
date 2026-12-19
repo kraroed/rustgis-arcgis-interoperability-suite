@@ -368,3 +368,33 @@ Native RustGIS target audit confirms the intended output path: build a native `.
 The unified code passed all three platforms in [run 50450780629](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50450780629), including unified tests and `.rgplugin` creation. Manual inspection of the Windows artifact exposed a packaging-only failure: `arcgis_import/package_import.py` dynamically loads `source/package/plugin/aprx_reader.py`, but `prototype/package_plugin.py` did not include that file in its required/package list. The produced artifact had 14 entries and omitted the reader; it would fail at runtime when inspecting an APRX. The artifact is not accepted for installation.
 
 Fix commit `67a9c0bb24a410048582c984b2f206ba692d3319` adds `source/package/plugin/aprx_reader.py` to the packager's required files. The next acceptance gate is a fresh Windows/Linux/macOS run on the exact current head, then download and inspect the Windows `.rgplugin` to confirm the reader and its runtime adapter dependencies are present. Only after that can the package be offered for RustGIS v0.11.0 installation. Project graph reconstruction remains a separate milestone.
+
+
+## 2P. Real-fixture APRX object graph and data-source inventory — 2026-12-19
+
+Standalone importer draft PR #3 [Build APRX CIM project graph and data-source inventory](https://github.com/kraroed/rustgis-arcgis-project-importer/pull/3) builds typed CIM object nodes, CIMPATH reference edges, layer/table data-connection records, and exact relative FileGDB workspace-directory matches inside the extracted PPKX. It does not use basename guesses. Detailed local graph data includes names and paths and must never be serialized; `summarize_aprx_graph` returns aggregate-only counts and explicit privacy flags.
+
+Exact-head run [50451491020](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50451491020) passed the full Python test suite, both private fixture inspections, graph inventory generation, sanitized artifact upload, and manifest validation on head `b198c2b089a6aca9f5983d513b26afaf20de27e3`. Artifact [17295106695](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50451491020) contains two sanitized reports:
+
+| Aggregate | Make_a_layout | Stormwater_Utility_Network |
+|---|---:|---:|
+| APRX projects | 2 | 2 |
+| CIM parts | 24 | 95 |
+| Maps | 4 | 2 |
+| Layouts | 2 | 0 |
+| Layer objects | 14 | 75 |
+| Standalone tables | 0 | 14 |
+| Data connections | 4 | 86 |
+| CIM-part reference edges | 64 | 237 |
+| Package-resource edges | 22 | 80 |
+| Missing references | 2 | 0 |
+| Invalid references | 2 | 4 |
+| FileGDB workspaces resolved to an exact in-package directory | 4 | 84 |
+
+Stormwater additionally has 2 non-FileGDB data connections. “Resolved” here means the workspace directory exists inside the extracted package; it does not verify a dataset name or read the FileGDB catalog. Missing/invalid CIMPATH references are reported, not guessed. The fixture reports contain no names, member paths, connection strings, dataset names, raw CIM or package contents.
+
+Unified integration: draft ArcGIS Import PR #5 now includes `source/package/plugin/aprx_graph.py`, its tests, an adapter summary, and a packaging requirement for the graph module. Exact-head cross-platform CI and Windows `.rgplugin` content verification are pending; the previous artifact contained only the APRX reader, so do not install it as a graph-enabled build.
+
+### Project-open handoff restriction
+
+The latest upstream plugin documentation (source head `22176ca5f91bee746976afce35793508e55499b3`) explicitly says plugins may not replace the active project. `project.openText` exists but is marked `Effect::Replaces`, so it cannot be the process-plugin handoff. Full project import must be designed either as a separately generated native `.rgis` project for the user to open normally, or as a narrowly scoped native append/import capability in the user's existing RustGIS fork, subject to normal permissions and undo. Do not weaken the host's project-replacement restriction. See `NATIVE_CAPABILITY_AUDIT.md` §1.5.
