@@ -325,3 +325,9 @@ Standalone importer PR #3 exact head `e62338a6cd7eb084f8f94b773737ec7babf2a8fd` 
 ### Standalone-table pointer regression and correction — 2026-12-19
 
 Unified graph-port run `50454347341` exposed a test failure on Linux and macOS: 49 passed, 1 failed in `test_graph_resolves_nested_group_layers_and_map_standalone_tables`. Root cause: the map table collection's source-object key spelling and generated object path were not guaranteed to match. The code now selects the existing `standaloneTables` or lowercase property key and uses that same key in the pointer path. Standalone importer test run `50454565627` passed (7 tests). Unified PR #5 head `a1d9b5146104ab3b5282e80ff3ddb8faf3d77d27` is running exact-head CI `50454637261`; all three platforms were still in the converter-build step at this update. Await all platform results and inspect the Windows artifact. Do not treat failed run `50454347341` as a pass.
+
+## APRX nested layer/table graph — latest evidence (2026-12-19)
+
+Standalone importer PR #3 exact head e62338a6cd7eb084f8f94b773737ec7babf2a8fd passed run 50454656435: 37 tests passed; artifact 17296625445 was downloaded and privacy-checked. Fixture 1 has 12 resolved map-layer references (all top-level) and 0 map-owned tables. Fixture 2 has 72 resolved map-layer references (26 top-level, 46 nested) and 14 resolved map-owned standalone-table references. All map references are reachable from project roots. This supersedes the earlier direct-only layer counts and the previous zero map-table observation.
+
+Unified PR #5 has ported the nested layer/table graph. Current head a1d9b5146104ab3b5282e80ff3ddb8faf3d77d27 is under cross-platform CI run 50454637261; Windows/Linux/macOS are active. Prior run 50454347341 was cancelled and does not count. Await the exact current run and inspect the Windows .rgplugin before installation. No desktop catalog call, data loading, map reconstruction, or conversion fidelity is claimed.
