@@ -512,3 +512,9 @@ Standalone importer PR #3 exact head `e62338a6cd7eb084f8f94b773737ec7babf2a8fd` 
 ### CIM standalone-table relationship correction — 2026-12-19
 
 The initial unified graph-port CI exposed a property-path mismatch in the synthetic standalone-table case (49 passed, 1 failed on Linux and macOS). The resolver now selects the exact standaloneTables property spelling present in the parsed CIM object and uses the same key when constructing the JSON-pointer path. The corresponding standalone importer test workflow passed after the correction (run `50454565627`, 7 tests passed). Unified PR #5 head `a1d9b5146104ab3b5282e80ff3ddb8faf3d77d27` is under cross-platform CI run `50454637261`. This is a regression fix, not a scope change. No desktop import or conversion acceptance is claimed.
+
+### Nested APRX map/layer/table graph — validated standalone source (2026-12-19)
+
+Standalone importer PR #3 exact head e62338a6cd7eb084f8f94b773737ec7babf2a8fd passed run 50454656435 with 37 tests and sanitized real-fixture artifact 17296625445 verified. Fixture 1 has 12 resolved top-level map-layer references and no map-owned standalone tables. Fixture 2 has 72 resolved map-layer references (26 top-level plus 46 nested group/subtype members) and 14 resolved map-owned standalone-table references. All are project-root reachable. This is a validated structural graph, not data loading or conversion.
+
+Unified ArcGIS Import PR #5 is porting this nested layer/table graph. Current head a1d9b5146104ab3b5282e80ff3ddb8faf3d77d27 is under Windows/Linux/macOS CI run 50454637261. Do not accept or provide a new unified plugin artifact until all three jobs and Windows package inspection pass. Next implementation remains append-only native map creation via map.new/map.activate, exact layer.addData, and verified ordering; preserve unsupported relationships in the report.
