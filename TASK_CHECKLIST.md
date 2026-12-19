@@ -468,3 +468,18 @@ The read-only schedule now emits symbolic `group.setParent` placement operations
 ### APRX schedule input hardening — 2026-12-19
 
 The plugin's validation-only schedule now checks that each layer/group order path is a list of non-negative integer indexes and rejects malformed outline input before scheduling. A regression test covers the invalid-path case. This code is newer than the previous passing run 50460060188 and awaits exact-head CI. The schedule still cannot execute native commands; transaction inventory-diff, table cleanup, rollback, and desktop verification remain open.
+
+
+## New-conversation / session-resumption gate — required every time
+
+Complete this section at the beginning of every new conversation about the RustGIS ArcGIS Interoperability Suite, and whenever resuming after a context gap. Do not begin implementation or report project status until this review is complete.
+
+- [ ] Read suite `README.md`, `AGENTS.md`, `PROJECT_SCOPE.md`, this checklist, and relevant `DEVELOPMENT_WORKFLOW.md` sections.
+- [ ] Identify the active plugin/module/repository and read its README, current status/progress document, and relevant strategy/design docs.
+- [ ] Check all supporting repositories referenced by those docs; for package work, inspect `kraroed/rustgis-arcgis-test-fixtures` rather than assuming fixtures are in the implementation repo.
+- [ ] Reconcile documented state with live branches, latest commits, open PRs, exact-head CI runs, and available artifacts.
+- [ ] Reconcile user-reported installed version, desktop test results, screenshots, and unresolved failures with the repository evidence.
+- [ ] Record the current goal, approved scope, last verified code/CI/artifact, known blockers, next gate, and documentation to update.
+- [ ] If any required source is inaccessible or contradictory, disclose the gap and resolve it before making assumptions.
+
+**Session rule:** Repeat this gate in every new project conversation. Do not rely on prior chat summaries as the source of truth. Update affected documentation in the same work cycle as every meaningful implementation, test, CI, fixture, or acceptance change.
