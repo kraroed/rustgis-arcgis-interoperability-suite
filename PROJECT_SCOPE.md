@@ -469,3 +469,10 @@ Unified ArcGIS Import PR #5 adds repeatable pagination to the read-only native F
 ### APRX map-to-layer relationship milestone — standalone prototype passed (2026-12-19)
 
 Standalone graph PR #3 now extracts ordered top-level CIMMap layer references, resolves each reference to a unique layer object, and records the corresponding data-source indexes. Exact-head CI [50453795254](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50453795254) passed; sanitized artifact `17296370022` was downloaded and inspected. The real fixtures show 12/12 map-layer references resolved in fixture 1 and 26/26 in fixture 2. This is the first direct mapping from an ArcGIS map to the data connections needed to populate a native RustGIS map. It is not complete hierarchy: group-layer children and standalone-table-to-map associations remain open. The feature is currently in standalone PR #3 and must be ported to unified PR #5 before installation. See `PPKX_DEPENDENCY_ANALYSIS.md` §2S.
+
+
+### APRX map-layer relationship graph and native construction plan — 2026-12-19
+
+Standalone graph analysis now records ordered map-layer references and associated data-source indexes, not just global object counts. Exact PR #3 head 2d7b772332326836f90c68cbf8265fef0d884207 passed 36 tests; sanitized real-fixture artifact 17296370022 shows 12/12 map-layer references resolved in fixture 1 and 26/26 in fixture 2. This establishes object relationships only, not successful dataset loading.
+
+The native construction route has been audited against RustGIS v0.11.0: `map.new`, `layer.addData` (native FileGDB reader), `layer.move`, `map.zoomToExtent`, `map.save`/`map.import`, and `layout.new`/`layout.addElement`/`layout.save`/`layout.import`. Use append-only creation; do not replace the current project. Next gate is exact map-layer-to-data-source joining and safe loading, with duplicate dataset names, unsupported data types, and unknown CRS/camera transforms explicitly unverified. No desktop conversion is claimed.
