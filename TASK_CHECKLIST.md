@@ -200,3 +200,10 @@ The first unified graph-port run `50454347341` failed on both Linux and macOS: 4
 - [ ] Create maps append-only with map.new/map.activate, load supported sources via layer.addData, preserve order/visibility, then convert layouts/symbology.
 
 No RustGIS installation, live FileGDB read, map import, or conversion fidelity is claimed.
+
+
+### Nested APRX map-layer and standalone-table relationship graph — 2026-12-19
+
+Standalone importer draft PR #3 now resolves ordered top-level and nested CIMGroupLayer/CIMSubtypeGroupLayer references, parent/depth/order paths, per-layer data-source indexes, and map-owned standalone-table references. Exact PR head e62338a6cd7eb084f8f94b773737ec7babf2a8fd passed 37 tests in run 50454656435. Sanitized artifact 17296625445 was downloaded and inspected; it contains only two aggregate JSON inventories and no project/item names, member/workspace paths, connection strings, dataset names, or raw CIM.
+
+Real-fixture results: fixture 1 has 12 top-level map-layer references, all resolved and reachable, with no standalone tables. Fixture 2 has 26 top-level plus 46 nested map-layer references (72 total), all resolved and reachable, plus 14 standalone-table references, all resolved and reachable. Fixture 2 has 75 layer objects; three are not represented in the resolved map-layer reference tree and are not assumed unused. This proves structural membership only; it does not verify feature data loading, geometry/fields, rendering, or project fidelity. The unified plugin port and aggregate report integration remain separate acceptance gates.
