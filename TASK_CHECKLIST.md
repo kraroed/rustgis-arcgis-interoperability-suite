@@ -564,3 +564,18 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [ ] Verify destination tree and nested FileGDB members; then separately test dataset readability.
 - [ ] Configure private fixture token and run real-fixture CI tests.
 - [ ] Keep PR #5 draft until the user desktop extraction retest and remaining acceptance gates are resolved.
+
+
+## Follow-up PPKX thumbnail containment failure — 2026-12-19
+
+- [x] User retested the two-input Import ArcGIS Project Package workflow and reported the valid relative member `esriinfo/thumbnail/thumbnail.png` still rejected as escaping the destination.
+- [x] Reviewed current extraction implementation and found a residual legacy `Path.parents` containment comparison after 7-Zip parent-directory creation; the previous fix had changed only the pre-creation check.
+- [x] Replaced the remaining 7-Zip post-creation check with the resolved `normcase/commonpath` helper.
+- [x] Added a post-directory-creation resolved-parent containment recheck to ZIP extraction.
+- [x] Added exact 7-Zip and ZIP regression tests for `esriinfo/thumbnail/thumbnail.png`; retained the nested FileGDB `.gdbindexes` regression.
+- [ ] Exact-head cross-platform CI passes for test head `7dbdfdc79088bc186fdb8ffe6a82094b511541a3`: runs [50516608253](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50516608253) and [50516605595](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50516605595) were queued at this update.
+- [ ] Inspect new Windows `.rgplugin` artifact and integrity.
+- [ ] User installs the newly verified artifact and repeats the same two-input Import workflow against `Make_a_layout.ppkx` with a new empty destination.
+- [ ] If extraction succeeds, inspect the destination tree and separately verify FileGDB dataset readability.
+- [ ] Configure private fixture CI token and run real-package tests; skipped private-fixture tests are not acceptance.
+- [ ] Keep PR #5 draft until desktop extraction and remaining acceptance gates pass.
