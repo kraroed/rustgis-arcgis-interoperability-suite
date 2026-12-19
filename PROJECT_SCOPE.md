@@ -11,6 +11,8 @@ Build a high-fidelity ArcGIS-to-RustGIS interoperability suite that makes ArcGIS
 
 The long-term user-facing product is **ArcGIS Import**: one unified, installable RustGIS plugin with one user-facing tab and a collection of focused conversion tools.
 
+**License-free interoperability is a non-negotiable product requirement.** The primary RustGIS ArcGIS Import workflows, including APRX/PPKX inspection and conversion, must operate without ArcGIS Pro, ArcPy, an ArcGIS Pro SDK installation, or an Esri license. A core purpose of RustGIS is to make GIS tools and interoperability available to people who cannot afford or access Esri software. Do not make Esri software a required, bundled, downloaded, or silently invoked dependency. Prefer native, independently implemented parsers for documented or carefully reverse-engineered file structures, with explicit version coverage, safety limits, and fidelity reporting. Optional external comparison by maintainers must never be a product or user acceptance prerequisite.
+
 This is primarily a plugin project for the RustGIS desktop application. An explicit exception was approved on 2026-12-18: when a verified native RustGIS limitation prevents faithful ArcGIS conversion, narrowly scoped changes may be developed in the user's existing fork at https://github.com/kraroed/RustGIS and proposed upstream. The plugin must continue to use supported extension points; the fork is not a reason to duplicate native functionality.
 
 ## 2. Product structure: one plugin, multiple modules
