@@ -498,3 +498,10 @@ PR #5 remains open/draft at `55794cf0a6280c67ec64ae83d540da848e953f0f`. This lat
 
 
 **Final documentation tip at this review:** The latest observed PR #5 head after synchronizing the status and provenance notes is `1988564e9593deeec0b0d0bb6d6601b0332ef610`. No Actions run for this exact SHA was visible. The latest queued run remains [50555603527](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50555603527) on its earlier head `741bfc4ec70c10e89565bd41d80cbaebc54cf7a9`. Do not infer that queued run verifies the final PR tip.
+
+
+### Pure APRX transaction-plan implementation — 2026-12-19
+
+Unified importer PR #5 now adds stable per-map transaction metadata to the planner and version-2 execution schedule. Transaction keys derive from CIM map identities, not display names. Each schedule record includes a planned state, operation range, proposed `map.import` commit point, staging-map-only cleanup scope, and non-atomic partial-commit semantics. The executor remains non-executing (`execution_enabled: false`).
+
+Synthetic tests cover duplicate display names with distinct stable transaction identities and per-map operation ranges. Exact-head CI run [50555941557](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50555941557) was pending at review. Run [50555926402](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50555926402) was superseded/cancelled. Do not claim CI success until the latest head's Windows/Linux/macOS jobs finish. No private-fixture CI acceptance is implied.
