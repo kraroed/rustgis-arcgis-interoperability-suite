@@ -321,3 +321,12 @@ Synthetic tests cover archive-root resolution from a nested project part, non-CI
 ## 2J. CIMPATH resolver first real-fixture run — 2026-12-18 local
 
 Draft standalone importer PR #2, branch feature/cimpath-target-classification, passed CI on source/test/README head `56b488fea4ef3531a3a71f6ff8048caea3a69a8a` in [run 50450014577](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50450014577). The private fixture checkout succeeded, **20 tests passed**, both PPKX packages were extracted, all four APRX files were inspected, and sanitized artifact `17294610490` was uploaded and downloaded for inspection. The artifact contained exactly two JSON inventory files and no private member paths, project names, connection strings, or raw CIM content. Exact archive-root matching reduced the unresolved CIMPATH total to 4 references per package (the earlier basename-based summary had reported 26 and 84). The initial artifact generator did not yet expose the new per-category split; a later commit adds CIM-part/resource/missing/invalid totals to the sanitized report and is awaiting fresh CI. This run is evidence for the resolver and synthetic tests at `56b488f`, not for the later report-generator commit or the current PR head. No semantic project-graph validation or conversion is claimed.
+
+
+## 2I. Archive-wide APRX reference resolution — 2026-12-19
+
+The reader now indexes every APRX archive member, not only CIM XML/JSON parts, and resolves CIMPATH references against all resources. A basename fallback is accepted only when that basename is unique within the archive. This is important because references may target images or other non-CIM resources.
+
+Exact latest standalone importer head `07c446ffbba7c6e06c2d11ee40ff6a287e8797c3` passed [CI run 50450021979](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50450021979): **22 tests passed**, both real PPKX packages extracted, all four APRX files inspected, and sanitized artifact `17293688576` was downloaded and checked. It contains exactly two valid JSON files and no private member names, paths, connection strings, or raw package content.
+
+Archive-wide matching reduced unresolved CIMPATH references from 26 to **4** in fixture 1 and from 84 to **4** in fixture 2. This is a major improvement, but the remaining four references per fixture are still unresolved and must be classified before the project graph can be considered complete. Maps/layouts/layers/tables are currently structural counts, not reconstructed RustGIS objects.
