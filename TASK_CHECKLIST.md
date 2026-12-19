@@ -658,3 +658,20 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [ ] Reconstruct map/layer/group/table relationships and supported project state from APRX graph, reporting unsupported/ambiguous items.
 - [ ] Desktop-validate loaded data and reconstructed project separately from catalogue-name verification.
 - [ ] Keep PR #5 draft; catalog verification is not full project import acceptance.
+
+
+## Native APRX reconstruction design task — 2026-12-19
+
+- [x] Re-read current suite governance and active unified importer strategy/status.
+- [x] Confirm active PR #5 head `ebf4e3754c3beed6fff8a99634da0cabb10f3bf7`; distinguish it from the importer's default `main` branch.
+- [x] Reconfirm published RustGIS v0.11.0 release/tag separately from latest upstream main.
+- [x] Record user-reported successful 113-resource extraction and 4/4 FileGDB catalog-name verification as separate acceptance levels.
+- [x] Add `NATIVE_APRX_RECONSTRUCTION_DESIGN.md` describing the safe append-only design and failure/rollback contract.
+- [ ] Exact PR #5 CI run 50555410372 complete for its then-current head; new documentation commit requires its own applicable CI evidence.
+- [ ] Update the pending CI register with final job conclusions and private-fixture checkout status.
+- [ ] Implement/test deterministic pure-plan transaction boundaries and per-map commit reporting.
+- [ ] Implement fake-host command adapter and fault-injection tests; no real host mutations before this gate passes.
+- [ ] Implement staged map/layer/group loading only after the above gates.
+- [ ] Verify actual loaded data and map structure in RustGIS desktop; visual/fidelity acceptance remains separate.
+
+**No runtime importer code changed in this task.** The executor remains a schedule builder only. Catalog-name verification is not dataset loading. Keep PR #5 draft.
