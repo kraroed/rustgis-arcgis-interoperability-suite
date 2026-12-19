@@ -602,3 +602,18 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [ ] Real `Make_a_layout.ppkx` extraction acceptance: still failing at `p20/make_a_layout.gdb/a00000001.TablesByName.atx` with `Package path escapes destination` (after progressing beyond the previous thumbnail failure).
 - [ ] Diagnose the exact failing containment check and reproduce the real 7-Zip/FileGDB member behavior without weakening archive safety.
 - [ ] Re-run exact-head Windows/Linux/macOS CI, inspect the new Windows `.rgplugin`, and repeat the same desktop import test before accepting extraction.
+
+
+## PPKX writer-factory concurrency follow-up — 2026-12-19
+
+- [x] Confirm py7zr 1.1.4 documents that WriterFactory callbacks may run in worker threads and must be thread-safe.
+- [x] Add a dedicated lock around 7-Zip member path validation, directory creation, output opening, and factory bookkeeping.
+- [x] Preserve the existing byte-accounting lock, containment checks, symlink/junction rejection, archive preflight, collision checks, special-member rejection, and size limits.
+- [x] Distinguish containment rejection before versus after parent-directory creation without exposing absolute destination paths.
+- [x] Add a 32-member concurrent nested-parent regression test.
+- [ ] Exact-head Windows/Linux/macOS CI passes for cdcc3536bfce9091f83af81c55f76d4e455576e6.
+- [ ] Inspect fresh Windows .rgplugin artifact and verify integrity/manifest.
+- [ ] If a new user retest is needed, use the same two-input Import ArcGIS Project Package action and a newly empty destination; do not ask before CI/artifact gates pass.
+- [ ] If containment still fails, use the phase-specific message to isolate the failing check; do not weaken path safety.
+- [ ] Configure private fixture CI access and run real-package regression; skipped fixture tests are not passes.
+- [ ] Keep PR #5 draft until real-package extraction acceptance.
