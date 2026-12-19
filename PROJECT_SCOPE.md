@@ -637,3 +637,8 @@ Proposed transaction boundary: snapshot existing map names and table IDs, create
 ### APRX structural group handling — 2026-12-19
 
 The native import plan now distinguishes `CIMGroupLayer` structural nodes from data-bearing layers. A group with no data connection is planned as `create_group`, not `skip_unverified_source`; child layer order and parent references remain in the plan. The group and nested fixture is updated accordingly. This is a planning correction only: native group construction is not yet implemented, and exact-head cross-platform CI is pending for commits `9262e597a76f98f6499737ee797cfb019652638e` and `bddd28d4dfbbe5aec3738caf451d3812b48c6166`.
+
+
+### Native group API detail for APRX reconstruction — 2026-12-19
+
+RustGIS v0.11.0 `group.add` accepts `name`, `parent`, and `layers` (layer names or IDs); supplied layers are moved together into the new group in their existing drawing order. `group.setParent` accepts a group identifier, parent group identifier or null, and optional `before` layer/group position. The likely construction sequence is to add data-bearing layers first, create group nodes using captured layer IDs, then set nested parent relationships and explicit sibling positions. Capture returned group IDs because names are not safe identifiers. This is source-verified behavior only; live ordering and rollback tests remain outstanding.
