@@ -153,3 +153,17 @@ Current PR #5 head `95e054d81df37b4708647080211169208324d9ce` contains documenta
 - [ ] Native map/layout reconstruction and real-world conversion/fidelity validation.
 
 Do not call this a complete APRX converter. PR #5 remains draft and unmerged; the verified artifact is a test build.
+
+
+### APRX ordered map/layer/table graph port — 2026-12-19
+
+- [x] Port standalone PR #3's ordered CIMMap layer references into unified PR #5 graph reader.
+- [x] Resolve direct and nested group/subtype layer references, preserving order paths, parent references, resolution status, and exact data-source indexes.
+- [x] Resolve map standalone-table references and associate their data-source indexes.
+- [x] Port synthetic tests for inline layers, missing references, nested group layers, subtype layers, and standalone tables.
+- [ ] Pass exact unified PR #5 head CI and inspect the refreshed Windows .rgplugin.
+- [ ] Run the graph inventory against the private fixture packages in unified CI and compare aggregate counts.
+- [ ] Join each ordered map-layer record to its exact data-source index and perform duplicate-safe dataset selection.
+- [ ] Build first native maps using map.new/layer.addData, preserve layer order, then append; test CRS/extent before applying camera.
+
+Standalone source: PR #3 head 107b0348cb6551d024c2d2c5ebed7104a3486227. Unified PR #5 graph/test port commits: a0756e8b11d5529c6d43a87393d91124458727ba and b5e134fc3bc151b83a5cd180c9b7ff7828c95df4. Unified exact-head CI run 50454347341 was queued/in progress at the time of this update. No project conversion or desktop acceptance is claimed.
