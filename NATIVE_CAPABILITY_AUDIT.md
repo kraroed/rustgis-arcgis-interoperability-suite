@@ -385,3 +385,19 @@ These commands have no edit permission effect; they append/organize content in t
 ### Unified plugin CIM relationship fix — exact-head cross-platform build verified (2026-12-19)
 
 The unified ArcGIS Import plugin now uses the exact CIM `standaloneTables` property spelling when constructing its graph reference path, matching the standalone source fix. This resolves the earlier false-unresolved table reference case. Unified PR #5 head `ef5d179f9521dcab5500ecb3f079deba8d74024e` passed Windows/Linux/macOS in [run 50454866672](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50454866672); each platform ran 13 helper tests and 24 unified tests. Windows artifact `17296630917` was downloaded and inspected: outer ZIP SHA-256 `567157c35a72c95806b63fc349c64a9c85d1c9af9362908ef0b9f0c0d6397508`; inner `.rgplugin` SHA-256 `a4199d8112c845486d41aa4767edacc476c2d4ecfe9acd6b3d1d9461db98ebf1`. It contains 17 entries, both APRX modules, the graph adapter, batch/ambiguity-aware verifier, and the `verify-extracted-data` command with `files`-only permission; all 12 Python files compile. The build is ready for manual RustGIS v0.11.0 installation testing. No desktop installation, live catalog call, map/table loading, project reconstruction, or conversion fidelity is claimed.
+
+
+### Native temporary-map lifecycle for safe append-only APRX import — 2026-12-19
+
+Rechecked published v0.11.0 and current upstream main `507819d5c7eface0b07ef919a7d20544ba0e15d8`:
+
+- `map.new` creates and activates a new empty map.
+- `layer.addData` accepts a FileGDB folder and can add every supported dataset or a selected dataset by name, using the native FileGDB reader first and GDAL fallback where supported.
+- `map.save` writes the active map as `.rgismap`.
+- `map.remove` removes the named temporary map; the project retains at least one map, and this workflow begins with the user's existing map plus the newly created staging map.
+- `map.import` accepts a native map file and appends it to the current project, with name collision handling. It does not replace the project.
+- `style.import` and `layout.import` append native styles/layouts.
+
+This establishes a viable append-only sequence: create staging map, load datasets, save the map file, remove staging map, then import the saved map. The implementation must use `try/finally`-style cleanup, never remove the user's original map, and report partial imports. A staging map should be removed before final import so the imported map is not duplicated. This is an API/source audit, not an implemented workflow or desktop acceptance.
+
+Latest upstream main changed native FileGDB catalog listing: `filegdb::list` now returns a listing object and stops enumerating after 512 entries, reporting the omitted count. `info.fileLayers` exposes this as `leftOut`. The unified plugin verifier already classifies references in truncated catalogs as unverified rather than missing. The native commands relied on by the current plugin remain present.
