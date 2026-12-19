@@ -104,7 +104,7 @@ The new artifact is a structural inspection and source-catalog verification buil
 - [ ] Pass exact-head Windows/Linux/macOS CI and inspect the updated Windows .rgplugin.
 - [ ] Run Verify Extracted Project Data in RustGIS v0.11.0 against the real extracted PPKX fixture.
 
-Unified ArcGIS Import PR #5 current documentation head a7012f95d0f7efbcdde378cb280ed35bef89e5a5; code head 42a6c5d999b1d5707a2e708931e77c39391ef920 passed Windows/Linux/macOS in PR CI run 50453347326. Windows artifact 17295712420 was verified with reader, graph, and batch-offset command; SHA-256 cd8b013ef75c779078fa5047d208a87219d5652ee8626f73f37200d356c80a8e. Prior head ba16550fcaf2045caa7709d58d9e277b5fb59c99 passed all three platforms and its Windows artifact was inspected, but it does not contain the batching enhancement. Keep PR draft; no installation or conversion acceptance claimed.
+Unified ArcGIS Import PR #5 current documentation head 95e054d81df37b4708647080211169208324d9ce; code head 42a6c5d999b1d5707a2e708931e77c39391ef920 passed Windows/Linux/macOS in PR CI run 50453347326. Windows artifact 17295712420 was verified with reader, graph, and batch-offset command; SHA-256 cd8b013ef75c779078fa5047d208a87219d5652ee8626f73f37200d356c80a8e. Prior head ba16550fcaf2045caa7709d58d9e277b5fb59c99 passed all three platforms and its Windows artifact was inspected, but it does not contain the batching enhancement. Keep PR draft; no installation or conversion acceptance claimed.
 
 
 ### Batched FileGDB catalog verification — 2026-12-19
@@ -127,4 +127,4 @@ The earlier successful artifact at ba16550fcaf2045caa7709d58d9e277b5fb59c99 pred
 - [ ] Install in RustGIS v0.11.0 and run the command against the extracted private fixtures. Host responses are currently mocked in CI.
 - [ ] Inspect dataset-level results, then implement append-only native map/layer/layout reconstruction and real-world fidelity checks.
 
-Current PR #5 head `a7012f95d0f7efbcdde378cb280ed35bef89e5a5` contains documentation-only updates after the validated code head. PR remains draft and unmerged.
+Current PR #5 head `95e054d81df37b4708647080211169208324d9ce` contains documentation-only updates after the validated code head. PR remains draft and unmerged.
