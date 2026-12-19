@@ -426,3 +426,16 @@ The next executor must use these stable CIM keys to map created RustGIS numeric 
 Importer PR #5 exact head `d78d0a18f96225ec1847ceba888d79e9a0844cea` passed Windows, macOS, and Linux in [CI run 50458668434](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50458668434). The planner retains stable part/object-path identities for maps, layers, groups, and tables; parent associations do not depend on duplicate display names. A regression test covers two same-named groups.
 
 Artifacts inspected: Windows `17297507835`, macOS `17297887063`, Linux `17298440539`. All outer archives and inner `.rgplugin` files pass CRC validation. Each package contains 19 entries; all 14 Python files compile and the planner/preview command are present. This closes the duplicate-name planner regression and cross-platform packaging gate only. Desktop runtime, live FileGDB import, native resource creation, rollback, and fidelity remain open. PR #5 remains draft.
+
+### Follow-up audit: native group identity and outline operations — 2026-12-19
+
+A closer read of RustGIS v0.11.0 command implementations confirms the exact response shapes and an important ordering constraint:
+
+- `map.new` returns `{"name": "<unique map name>"}`, appends the map, and activates it. The returned name is the safe handle for subsequent map commands.
+- `info.project` returns active-map layer IDs, group IDs with their child layer-ID arrays and parent group IDs, the map-name list, active map name, and project-global standalone table IDs. This is sufficient to inventory-diff resource IDs, but the command's layer listing is name-filterable; use an empty/no filter for complete inventories.
+- `group.add` returns `{"group": <numeric id>}`. Its `layers` argument accepts layer names or IDs, sorts selected layers into existing drawing order, and moves them together into the new group. Use numeric IDs to avoid duplicate-name ambiguity.
+- `group.setParent` returns the group and parent IDs. Its optional `before` resolves a layer ID or a group ID; for a group it anchors before that group's first layer. An empty group cannot currently be used as a `before` anchor, so mixed sibling ordering and empty-group placement require careful testing and may need to be reported as a fidelity limitation rather than guessed.
+- `group.remove` removes the group's child layers and subgroups as well as the group itself. It is therefore not a safe rollback primitive for imported groups unless every child is known to be transaction-created. Prefer removing the entire staging map to roll back map-scoped layers/groups.
+- `map.move` uses a zero-based target index and adjusts the active-map index when the map moves.
+
+Implementation consequence: capture map names and table IDs before any mutation; create each map in isolation; add only selected datasets; create groups using captured layer IDs; capture each returned group ID; establish nesting using group IDs; verify the final inventory; and roll back by removing only transaction-created tables and whole staging maps. Do not call `group.remove` for rollback. Keep map ordering and group sibling ordering behind explicit verification tests. This remains source-audited design; no executor or desktop runtime validation exists yet.
