@@ -452,3 +452,10 @@ This closes the unified cross-platform/package gate for graph inspection and nat
 ### FileGDB handoff path correction and verification paging — 2026-12-19
 
 The direct extracted-FileGDB handoff must use `layer.addData` with `path` set to the `.gdb` directory and `layer` set to the exact dataset name. RustGIS detects a FileGDB folder and calls its native `filegdb::read_dir(path, layer)` implementation. The ArcGIS-package branch instead expects the original `.ppkx` file and uses RustGIS's own Packages folder; it does not consume an arbitrary folder extracted by the plugin. The native FileGDB selector currently matches dataset names only and cannot distinguish duplicate names by feature-dataset parent. Such references must remain unsupported/unverified until a verified solution exists. The APRX verification command now accepts `workspace_offset` and returns `workspace_catalog_next_offset` for sequential 64-workspace batches; batch counts are not whole-package totals.
+
+
+### Batched native FileGDB catalog verification — 2026-12-19
+
+The read-only Verify Extracted Project Data command now supports batches of up to 64 distinct in-package FileGDB workspaces. The user can run the first batch with offset 0 and use workspace_catalog_next_offset from the report to request the next batch. The command rejects negative, fractional, boolean and nonnumeric offsets; it still returns aggregate-only counts and never modifies the current project. Separate batch reports are not automatically merged. Tests cover first and subsequent batches and invalid offsets.
+
+Implementation is on unified PR #5 head 0d4f1f696bcad04c060cad8cb3e40c53c5f9b91c. Exact-head CI run 50453286837 is in progress. The previous head ba16550fcaf2045caa7709d58d9e277b5fb59c99 passed Windows/Linux/macOS and its Windows .rgplugin was inspected, but that artifact predates batching. The new batch-enabled artifact must pass exact-head CI and be inspected before installation. No desktop installation, live FileGDB catalog read, map reconstruction or fidelity acceptance has occurred.
