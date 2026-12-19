@@ -527,8 +527,9 @@ Complete this section at the beginning of every new conversation about the RustG
 - [x] Add a synthetic adapter regression proving Inspect does not call full extraction and does not materialize a nested FileGDB component.
 - [x] Add a privacy-preserving real-fixture inspection test that discovers private PPKX files without embedding their names in public code.
 - [x] Pass the private fixture directory into the unified test suite only when the repository secret is available.
-- [ ] Complete exact-head Windows/Linux/macOS CI run 50511226846 on head 4daf653881e3b50ddab00e9a228eee84216c9dd3.
-- [ ] Configure ARCGIS_FIXTURES_TOKEN in the unified repository and execute real-fixture APRX inspection tests; skipped tests are not passes.
-- [ ] Download and inspect the new exact-head Windows artifact after CI passes.
+- [x] Harden preflight to reject directory-marked symlinks/junctions and special members before the directory fast path; add regression coverage.
+- [x] Exact PR-head run 50511679413 passed Windows/Linux/macOS on head 34698a4c1647d9ee9b7171017e8fb6f2185995fb; synthetic inspection and archive-safety tests passed (58 preserved-package tests passed, 1 warning per platform).
+- [x] Download and inspect Windows artifact 17319865062: outer SHA-256 7267208e50eb27320923715b6391b774c7b2bca96674fe25393a6bd94fdadd12; inner .rgplugin SHA-256 fb877856b3144bedbc91c524d5e4be8e03a0bdb9338917053b4b32e727dd20c8; 20 entries; 15/15 Python files compile.
+- [ ] Configure ARCGIS_FIXTURES_TOKEN in the unified repository and execute real-fixture APRX inspection tests; the private-fixture test was skipped on all platforms and is not a pass.
 - [ ] User installs and retests Inspect ArcGIS Project Package in RustGIS Desktop; record the exact artifact and result.
 - [ ] Validate explicit full Extract against the real PPKX fixtures separately; this selective Inspect change does not prove full extraction.
