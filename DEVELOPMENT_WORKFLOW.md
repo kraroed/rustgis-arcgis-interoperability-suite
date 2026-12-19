@@ -510,3 +510,6 @@ Synthetic tests cover duplicate display names with distinct stable transaction i
 ### Standalone table scheduling correction — 2026-12-19
 
 The unified APRX planner/scheduler now treats resolved map-owned standalone-table references as deferred inventory, not executable work. The explicit reason is that a supported native table-add workflow has not been verified against published RustGIS v0.11.0. No table `layer.addData` operations are emitted, and deferred items are excluded from per-map operation ranges. Unresolved/unverified references remain blocked. The schedule is still disabled and does not mutate the host. The updated regression suite and exact-head cross-platform CI remain pending; do not infer a pass from earlier runs. The next gate is validation of operation-range integrity, then fake-host fault injection before any real host mutation.
+
+
+The follow-up regression now covers both layers of the contract: the planner labels a resolved standalone table as deferred with the explicit unsupported-capability reason, and the scheduler retains it in deferred inventory without emitting a native command. This is synthetic contract coverage only; exact-head cross-platform CI remains the validation gate.
