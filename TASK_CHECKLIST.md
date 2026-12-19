@@ -61,3 +61,20 @@ Use this checklist for every meaningful engineering task. Copy the task record i
 - [ ] All applicable phase acceptance criteria in `PROJECT_SCOPE.md` are met.
 
 A task may be useful and complete as an implementation step while acceptance remains pending. In that case, explicitly record the outstanding gates and do not mark the milestone accepted.
+
+
+## APRX/PPKX license-free project-import milestone — 2026-12-19
+
+- [x] Safe PPKX extraction and archive-member containment checks on both private fixtures.
+- [x] Standard-library APRX CIM XML/JSON structural reader; no ArcGIS Pro, ArcPy, Esri SDK, or license.
+- [x] Exact archive-root CIMPATH target classification (CIM parts, other resources, missing, invalid).
+- [x] APRX object/data-source graph prototype with project-root reachability and aggregate-only sanitized fixture reports.
+- [x] Real-fixture graph inventory: both packages and all four APRX files analyzed; 35 tests passed on standalone graph code; sanitized artifact inspected.
+- [x] Unified plugin graph adapter and read-only verify-extracted-data command implemented; command uses RustGIS info.fileLayers native FileGDB catalog API.
+- [ ] Exact current unified PR #5 cross-platform CI and .rgplugin artifact verification (run 50452468983 is in progress on head 9037e35747df1b3b46d99eeaf0469d4fdd060475).
+- [ ] Verify real dataset catalog matches in the installed RustGIS desktop; CI only uses a mocked host response.
+- [ ] Build native .rgismap/.rgislayout import files and append them using RustGIS map.import, style.import, and layout.import.
+- [ ] Translate supported CIM symbology, map extents, layer order/visibility, and layout elements.
+- [ ] User desktop acceptance and real-world conversion/fidelity report.
+
+The standalone graph analyzer's sanitized fixture counts are documented in PPKX_DEPENDENCY_ANALYSIS.md. Two unreachable CIM parts per fixture are not assumed unused. The native source-verification command checks catalog names only; it does not load or convert datasets.
