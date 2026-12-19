@@ -540,3 +540,13 @@ Unified PR #5 current documentation head `a7012f95d0f7efbcdde378cb280ed35bef89e5
 ### Latest standalone graph inventory artifact — 2026-12-19
 
 Standalone code head `d94127f4faaa0ee965bf5d697b5982fb6fe5b691` passed 35 tests and real-fixture analysis in [run 50451576640](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50451576640). Latest PR artifact `17294802863`, SHA-256 `d2766cdf25877cf321361a87fb3736087a84a72c21acee7e91fbe5c904062faa`, was downloaded. It contains exactly two JSON inventory reports and passes a leak scan for project names, fixture names, connection strings, workspace/member paths, dataset names, and raw CIM. This is the latest artifact reference for the aggregate counts and reachability data in §2P.
+
+
+## 2S. APRX map-to-layer reference inventory — standalone graph prototype passed — 2026-12-19
+
+Standalone importer PR #3 head `2d7b772332326836f90c68cbf8265fef0d884207` adds ordered top-level CIMMap layer-reference records. Each local record identifies its map object, layer order, resolved layer object, reference status, and the associated data-source indexes. The aggregate sanitizer exposes counts/statuses only. Exact-head standalone CI [50453795254](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50453795254) passed and produced sanitized artifact `17296370022` (SHA-256 `dda2a6df95fa36489eeaf85d96b3b36e55076ccf3ef950a50a414d6fe51f5c32`); the artifact was downloaded and inspected for name/path leakage.
+
+- Fixture 1: 12 map-layer references; all 12 resolved; 4 maps; 14 layer objects; 4 FileGDB connections.
+- Fixture 2: 26 map-layer references; all 26 resolved; 2 maps; 75 layer objects; 14 standalone tables; 86 data connections (84 FileGDB and 2 other/unknown).
+
+This is a first top-level map-to-layer association, not complete layer hierarchy. The current inventory reads the CIMMap `layers`/`layerDefinitions` array; it does not yet recursively expand nested CIMGroupLayer children or map standalone-table relationships. The 14 standalone table objects in fixture 2 remain inventoried but are not yet assigned to their owning map. The map-reference helper is in standalone PR #3 and has not yet been ported to unified PR #5. It provides the next conversion foundation: map skeletons can be created in order and populated with resolved supported datasets, while unsupported/unresolved references remain explicit.
