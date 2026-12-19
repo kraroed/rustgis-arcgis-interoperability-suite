@@ -1,6 +1,23 @@
 # TASK_CHECKLIST.md
 # RustGIS ArcGIS Interoperability — task gate
 
+## Session-start gate — every new project conversation
+
+Complete this gate before making any project-specific status claim, recommendation, code edit, test request, or release action. Do not check an item unless the repository was actually read or the live state was actually queried.
+
+- [ ] Read the current master suite `README.md`, `AGENTS.md`, `PROJECT_SCOPE.md`, `TASK_CHECKLIST.md`, and relevant `DEVELOPMENT_WORKFLOW.md` sections.
+- [ ] Discover all relevant implementation, preserved-source, RustGIS-core, and supporting-fixture repositories from current architecture/provenance/docs; do not assume a fixed repository list.
+- [ ] Read the active repository README, status/progress, strategy/design/format support, source provenance, relevant module docs, and applicable workflow definitions.
+- [ ] Read relevant supporting repository READMEs/docs and confirm fixture locations; do not assume fixtures are stored in the implementation repository.
+- [ ] Verify live default and active branch heads, recent commits, open PRs, exact PR head SHAs, relevant workflow runs/jobs, artifacts, and release/tag state. Do not substitute a default-branch SHA for an active PR head.
+- [ ] Review the latest published RustGIS release and relevant upstream source/API changes; record both separately and distinguish published from unreleased capabilities.
+- [ ] Reconcile the latest user-reported installation, desktop use, real-world fixture run, output inspection, and acceptance. Do not infer user testing from CI.
+- [ ] Check whether private-fixture CI actually checked out the private repository. Missing credentials or skipped fixture tests are not a pass.
+- [ ] Establish the session baseline: approved scope/milestone, current implementation, exact verified code/CI/artifact, outstanding gates, latest user test, and next acceptance criterion.
+- [ ] Present a concise startup report with repository refs/SHAs and evidence. If any essential source cannot be accessed, mark the gate blocked and do not guess or proceed with dependent work.
+
+## Task record
+
 Use this checklist for every meaningful engineering task. Copy the task record into the relevant progress log/PR when appropriate. Do not check an item unless evidence exists.
 
 ## Task record
