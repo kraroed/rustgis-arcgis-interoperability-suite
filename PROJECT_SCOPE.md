@@ -642,3 +642,10 @@ The native import plan now distinguishes `CIMGroupLayer` structural nodes from d
 ### Native group API detail for APRX reconstruction — 2026-12-19
 
 RustGIS v0.11.0 `group.add` accepts `name`, `parent`, and `layers` (layer names or IDs); supplied layers are moved together into the new group in their existing drawing order. `group.setParent` accepts a group identifier, parent group identifier or null, and optional `before` layer/group position. The likely construction sequence is to add data-bearing layers first, create group nodes using captured layer IDs, then set nested parent relationships and explicit sibling positions. Capture returned group IDs because names are not safe identifiers. This is source-verified behavior only; live ordering and rollback tests remain outstanding.
+
+
+### Exact-head APRX import-plan validation — 2026-12-19
+
+Unified ArcGIS Import PR #5 exact head `9f0127f5fab28ad35340655a17365ca75bc58d8a` passed Windows, macOS, and Linux in [CI run 50457888488](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50457888488). All three platform artifacts were downloaded and inspected: Windows `17297482009`, macOS `17297806176`, Linux `17297885615`. Each outer archive and inner `.rgplugin` passes CRC validation; each package contains 19 entries, the APRX planner, root dispatcher, manifest preview command, and platform-specific converter binaries. All 14 packaged Python files compile for each platform.
+
+This verifies the read-only import-plan code at this exact head and its cross-platform package contents only. It does not establish desktop installation, runtime execution, live FileGDB catalog access, or native map/group/layer/table reconstruction. The next implementation must preserve append-only semantics and transaction-safe cleanup. The primary importer remains fully independent of ArcGIS Pro, ArcPy, and Esri licensing.
