@@ -408,3 +408,8 @@ These are aggregate parser results only. “Inside package” proves an exact wo
 The graph analyzer and its tests are being ported into unified ArcGIS Import PR #5; current unified CI is pending. See `PPKX_DEPENDENCY_ANALYSIS.md` §2P.
 
 **Project handoff constraint:** latest upstream RustGIS plugin docs say no plugin may replace the active project. Although `project.openText` exists, it has `Effect::Replaces` and is not a valid process-plugin host request under current policy. Full project reconstruction must therefore either produce a separate native `.rgis` output for normal user opening or use a narrowly scoped approved native append/import capability. Do not bypass the host restriction. Detailed latest-release/API review is in `NATIVE_CAPABILITY_AUDIT.md` §1.5.
+
+
+### Non-destructive native import route — design candidate (2026-12-19)
+
+The current RustGIS plugin API prohibits replacing the active project, but native `files`-permission commands provide a non-destructive route to evaluate: `map.import` appends maps from a native `.rgis` project file; `style.import` can import styles from a `.rgis` project; `layout.import` appends a `.rgislayout`; `info.fileLayers` lists FileGDB datasets using RustGIS's native reader; and `layer.addData` adds selected FileGDB datasets. The unified plugin may generate native intermediate files and invoke these commands from a process-plugin command, which is permitted to make host requests; the long-running extraction tool itself cannot make host requests. This preserves the user's active project and avoids weakening host policy. Standalone tables and full project object mapping still require capability audit. No live desktop import has been demonstrated. See `NATIVE_CAPABILITY_AUDIT.md` §1.5 and §1.6.
