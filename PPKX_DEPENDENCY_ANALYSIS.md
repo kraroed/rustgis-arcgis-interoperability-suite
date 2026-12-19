@@ -238,3 +238,17 @@ The ZIP-only wrapper preflight correction and both archive-format regression tes
 The private-fixture CI path is now confirmed working. On standalone importer commit `324d916127f37144d989678928926f9de83a5cb7`, [CI run 50317239557](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50317239557) successfully checked out the private fixture repository at fixture commit `d0abf5a3ed670ce271a30a388d83d6bf83a44576`. The `Check out private ArcGIS test fixtures` step succeeded, the missing-fixtures notice was skipped, `RUSTGIS_FIXTURE_DIR` was set, and `python -m pytest -q` reported **7 passed**. This confirms that both `Make_a_layout.ppkx` and `Stormwater_Utility_Network.ppkx` were opened by the standalone importer's real-fixture tests and passed assertions for 7-Zip container format, positive entry count, and positive uncompressed byte count.
 
 **Evidence boundary:** this test invokes `inspect_package()` only. It does not save or publish the detailed member inventory, verify extraction of the real packages, inspect APRX contents, resolve project dependencies, or run through the unified ArcGIS Import entry point. It is automated real-file archive-inspection evidence, not RustGIS desktop acceptance or conversion/fidelity evidence. The standalone source `main` later advanced to `a7b0438b7697006a9f08a1fea4cd05fa06ef9484` with a packaging-workflow-only commit; the tested importer code remained unchanged.
+
+
+## 2L. Sanitized real-fixture inventory artifact (2026-12-18 local)
+
+Standalone importer PR [#1](https://github.com/kraroed/rustgis-arcgis-project-importer/pull/1), branch `feature/sanitized-real-fixture-inventory`, head `dd7e48f0018ffa36588ce4184104d5ff06ee014f`, adds a sanitized aggregate inventory generator that calls the existing production `inspect_package()` parser. It emits only extension/resource-type counts, package and uncompressed sizes, compression ratio, project-definition counts, and the count of geodatabase member files. The JSON omits all member paths, source paths, connection strings, and package bytes. No archive member names or raw fixture files are included in the artifact.
+
+The PR's exact-head CI [run 50447588391](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50447588391) completed successfully. The private fixture checkout succeeded; the absence notice was skipped; plugin compilation passed; pytest reported **8 passed**; both sanitized inventory files were generated; artifact upload and manifest validation passed. Artifact `sanitized-ppkx-inventories` (ID `17292694634`, 1,108 bytes, 14-day retention) was downloaded and inspected. It contains exactly `fixture_1.inventory.json` and `fixture_2.inventory.json`.
+
+Aggregate findings:
+- Fixture 1: 113 files; 2,932,356 uncompressed bytes; 2 embedded APRX project definitions; 106 geodatabase member files.
+- Fixture 2: 518 files; 51,218,368 uncompressed bytes; 2 embedded APRX project definitions; 511 geodatabase member files.
+- Both containers are 7-Zip. Reports show aggregate extensions and resource categories only; they do not reveal internal member names.
+
+**Evidence boundary:** this confirms real-fixture archive inspection and sanitized report generation, not extraction. It does not inspect APRX project databases, enumerate maps/layers/layouts inside APRX, resolve dependencies, convert resources, run the unified plugin, or establish RustGIS desktop installation/acceptance. PR #1 remains draft; do not merge or release without the user's approval.
