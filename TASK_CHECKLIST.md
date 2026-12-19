@@ -105,3 +105,15 @@ The new artifact is a structural inspection and source-catalog verification buil
 - [ ] Run Verify Extracted Project Data in RustGIS v0.11.0 against the real extracted PPKX fixture.
 
 Unified ArcGIS Import PR #5 current code/documentation head 42a6c5d999b1d5707a2e708931e77c39391ef920; exact-head PR CI run 50453347326 is in progress. Prior head ba16550fcaf2045caa7709d58d9e277b5fb59c99 passed all three platforms and its Windows artifact was inspected, but it does not contain the batching enhancement. Keep PR draft; no installation or conversion acceptance claimed.
+
+
+### Batched FileGDB catalog verification — 2026-12-19
+
+- [x] Add workspace_offset to the unified plugin's read-only verify-extracted-data command; each run checks a deterministic batch of up to 64 FileGDB workspaces.
+- [x] Report batch offset, batch limit, remaining count, next offset, and per-run unchecked count; reject negative, fractional, boolean, and malformed offsets.
+- [x] Add regression tests for first batch, subsequent batch, and invalid offsets; document the form and repeat-run workflow.
+- [ ] Exact PR #5 head 42a6c5d999b1d5707a2e708931e77c39391ef920 cross-platform CI run 50453347326 (Linux passed; Windows/macOS in progress at documentation update).
+- [ ] Inspect Windows artifact from that exact successful head before offering it for installation.
+- [ ] Native RustGIS desktop catalog verification, then project map/layout reconstruction and desktop acceptance remain outstanding.
+
+The earlier successful artifact at ba16550fcaf2045caa7709d58d9e277b5fb59c99 predates batching and is not the updated build.
