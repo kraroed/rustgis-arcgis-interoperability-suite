@@ -7,6 +7,11 @@ Use a CI-first, parallel-work workflow so development does not stall while requi
 
 This workflow applies to the unified ArcGIS Import plugin, its converter modules, and any explicitly approved RustGIS core changes or companion repositories.
 
+## Session start and documentation completion gates
+
+- Before any project-specific status claim, recommendation, code edit, test request, or release action in a new conversation, complete the **Session-start gate** in `TASK_CHECKLIST.md` under the authority of `AGENTS.md`. Produce the evidence-based startup report; do not substitute memory or stale notes.
+- Apply **No undocumented progress** to every meaningful milestone. Update module documentation and the applicable master records in the same work cycle; documentation is part of the task's completion criteria, not deferred cleanup.
+
 ## Standard milestone loop
 
 At each meaningful implementation milestone:
