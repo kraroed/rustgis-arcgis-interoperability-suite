@@ -450,3 +450,10 @@ PR #5 remains draft. Do not claim that the artifact's structural checks prove re
 ## PPKX extraction retest update — 2026-12-19
 
 The user installed the corrected Windows `.rgplugin` and repeated the two-input Import ArcGIS Project Package workflow with `Make_a_layout.ppkx`. The attempt progressed beyond the earlier `esriinfo/thumbnail/thumbnail.png` failure but failed at `p20/make_a_layout.gdb/a00000001.TablesByName.atx` with `Package path escapes destination`. This remains a real-package extraction failure. Synthetic Windows tests for the thumbnail and nested FileGDB member paths are not sufficient evidence for this package. The next engineering gate is to isolate the exact containment check and reproduce the real 7-Zip/FileGDB path behavior while retaining all archive safety checks. PR #5 stays draft; no extraction or project-import acceptance is claimed.
+
+
+### PPKX 7-Zip writer concurrency diagnostic — 2026-12-19
+
+py7zr 1.1.4's WriterFactory API may invoke create on worker threads. The importer now serializes path containment validation, parent-directory creation, file opening, and bookkeeping under a dedicated path lock; byte-budget accounting remains under its separate lock. A concurrent nested FileGDB writer regression covers multiple members sharing a parent. Containment errors now report the phase (before or after directory creation) without exposing absolute destination paths.
+
+This closes a documented thread-safety gap but does not prove it caused the real-package Windows failure. Exact-head cross-platform CI is running for cdcc3536bfce9091f83af81c55f76d4e455576e6; the Windows artifact is not yet inspected and the private real-fixture workflow remains skipped without ARCGIS_FIXTURES_TOKEN. Do not send a new artifact for desktop retest until exact-head CI and artifact integrity/manifest checks pass. If the phase-specific error persists on the real package, investigate Windows path canonicalization/reparse-point behavior and the precise py7zr member path before any further containment change.
