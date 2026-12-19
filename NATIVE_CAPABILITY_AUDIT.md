@@ -189,3 +189,8 @@ The new resolver implementation is in draft standalone importer PR [#2](https://
 ### APRX relationship classification test evidence (2026-12-18 local)
 
 The independent APRX reader's exact archive-root resolver passed 20 synthetic/fixture tests in standalone importer PR #2 run [50450014577](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50450014577) on commit `56b488fea4ef3531a3a71f6ff8048caea3a69a8a`. Both private PPKX fixtures were extracted and all four APRX files inspected; the sanitized artifact was verified. The aggregate unresolved-reference total was 4 per fixture. The subsequent report-generator change that exposes CIM-part/resource/missing/invalid categories is on current PR head `a23824630cb637b79552f0dbcec44060e7119c24` and remains untested. This is parser evidence only; no native RustGIS project capability has been established by it.
+
+
+### Exact-head CIMPATH classification results (2026-12-18 local)
+
+Standalone importer PR #2 exact head `a23824630cb637b79552f0dbcec44060e7119c24` passed [CI run 50450098879](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50450098879): 28 tests passed, private fixtures checked out, both PPKX files extracted, all four APRX files inspected, and sanitized artifact `17294331712` verified. Fixture 1: 64 CIM-part targets, 22 other package resources, 2 missing, 2 invalid (90 total). Fixture 2: 237 CIM-part targets, 80 other package resources, 0 missing, 4 invalid (321 total). This validates the parser's structural target classification on the supplied fixtures; it does not demonstrate native RustGIS project support or semantic relationship completeness.
