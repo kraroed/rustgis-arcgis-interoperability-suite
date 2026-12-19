@@ -427,3 +427,21 @@ The user's desktop retest failed on the valid relative package member `esriinfo/
 | Repository / PR | Commit | Run | State | Blocker / next action |
 |---|---|---|---|---|
 | Unified ArcGIS Import PR #5 | `7dbdfdc79088bc186fdb8ffe6a82094b511541a3` | [50516608253](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50516608253), [50516605595](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50516605595) | Queued at documentation update | Await exact-head Windows/Linux/macOS results; inspect fresh Windows artifact; then user repeats the same two-input Import workflow. PR remains draft. Private fixture CI still requires `ARCGIS_FIXTURES_TOKEN`. |
+
+
+### Follow-up PPKX containment fix — CI and Windows artifact verified — 2026-12-19
+
+Regression-test commit `7dbdfdc79088bc186fdb8ffe6a82094b511541a3` passed Windows/Linux/macOS in [run 50516605595](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50516605595). Windows preserved package importer: 61 passed, one expected duplicate-member warning. Windows plugin foundation: 50 passed, one skipped private fixture inspection. Windows helper protocol: 13 tests, five POSIX-only skips; Windows process-tree tests passed. Converter builds and packaging passed on all three platforms. Private fixture checkout remains skipped because `ARCGIS_FIXTURES_TOKEN` is unset.
+
+Windows artifact `17320853753` was downloaded and inspected. Outer ZIP SHA-256 `ed31c6470cc48416d7ceaf2853693896b17eb891bc842a59a9eee8c48230636e`; inner `.rgplugin` SHA-256 `d1126d0029c48cbdddc09948b290823ccaebe88770949e12d61a49254474e93b`. Both integrity checks passed; inner archive contains 20 entries and all 15 Python modules compile. The manifest targets RustGIS 0.11.0, process ABI 1, and only the `files` permission.
+
+| Gate | Evidence | State | Next action |
+|---|---|---|---|
+| Regression-test code CI | [50516605595](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50516605595) | Passed Windows/Linux/macOS | Preserve result |
+| Windows artifact | ID `17320853753`, hashes recorded above | Downloaded and integrity/structure checked | User desktop install and retest |
+| Private real-fixture CI | `ARCGIS_FIXTURES_TOKEN` absent | Skipped, not accepted | Configure secret and run |
+| Desktop PPKX extraction | User's prior failure was on `esriinfo/thumbnail/thumbnail.png` | Pending | Retest same two-input Import action with fresh empty destination |
+| FileGDB dataset verification | Not yet run on successful extraction | Pending | Run **Verify Extracted Project Data** after extraction |
+| Native project reconstruction/fidelity | Not implemented/accepted | Pending | Separate later milestones |
+
+PR #5 remains draft. Do not claim that the artifact's structural checks prove real PPKX extraction, dataset readability, or native project reconstruction.
