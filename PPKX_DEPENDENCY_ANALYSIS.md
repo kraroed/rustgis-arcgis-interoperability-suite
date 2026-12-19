@@ -398,3 +398,32 @@ Unified integration: draft ArcGIS Import PR #5 now includes `source/package/plug
 ### Project-open handoff restriction
 
 The latest upstream plugin documentation (source head `22176ca5f91bee746976afce35793508e55499b3`) explicitly says plugins may not replace the active project. `project.openText` exists but is marked `Effect::Replaces`, so it cannot be the process-plugin handoff. Full project import must be designed either as a separately generated native `.rgis` project for the user to open normally, or as a narrowly scoped native append/import capability in the user's existing RustGIS fork, subject to normal permissions and undo. Do not weaken the host's project-replacement restriction. See `NATIVE_CAPABILITY_AUDIT.md` §1.5.
+
+
+## 2K. APRX project graph and FileGDB dependency inventory — 2026-12-19
+
+A license-free graph analyzer has been added to standalone importer draft PR #3 and ported into unified ArcGIS Import draft PR #5. It parses the CIM parts, identifies project roots, creates typed object nodes and CIMPATH edges, traces reachability from CIMProject/CIMGISProject roots, extracts layer/table data-connection metadata, and resolves relative FileGDB workspace paths only when the exact directory is contained in the extracted package. Detailed local graph data retains names and paths only in memory; CI artifacts contain aggregate counts and generic type/status categories only.
+
+**Standalone real-fixture validation:** exact graph source head `d94127f4faaa0ee965bf5d697b5982fb6fe5b691` passed [run 50451576640](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50451576640): **35 tests passed**, private fixture checkout succeeded, both PPKX packages extracted, all four APRX files graph-analyzed, and sanitized artifact `17294802863` was downloaded and inspected. It contains exactly two JSON files and no project/item names, archive/workspace paths, connection strings, dataset names, or raw CIM payloads.
+
+| Graph result (counts across APRX compatibility files) | Fixture 1 | Fixture 2 |
+|---|---:|---:|
+| Project roots | 2 | 2 |
+| Maps | 4 | 2 |
+| Layouts | 2 | 0 |
+| Layer objects | 14 | 75 |
+| Standalone tables | 0 | 14 |
+| Data connections | 4 | 86 |
+| FileGDB workspaces resolved inside package | 4 | 84 |
+| Other/unknown workspace connections | 0 | 2 |
+| Reachable CIM parts | 22 | 93 |
+| Unreachable CIM parts | 2 | 2 |
+| Unique part-graph edges | 54 | 209 |
+| CIMPATH refs to parsed CIM parts | 64 | 237 |
+| CIMPATH refs to other package resources | 22 | 80 |
+| Missing CIMPATH targets | 2 | 0 |
+| Invalid CIMPATH targets | 2 | 4 |
+
+**Evidence boundary:** the graph roots and reachability are structural. The two unreachable parts in each package are not assumed unused. A resolved FileGDB workspace means the exact directory exists inside the package; it does not prove each referenced feature class/table exists or that the native RustGIS reader can open it. The 2 project compatibility variants per package are counted separately; map/layer/layout counts are not yet deduplicated between p20/p30. No RustGIS project reconstruction, dataset-level verification, data conversion, symbology/layout translation, or desktop fidelity test is claimed.
+
+Unified integration is in draft PR #5, current head `993977d8174f16bf18c5e9d049d46a2f1a948795`, under PR CI [run 50451891115](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50451891115). The standalone graph module and tests are pinned in [SOURCE_PROVENANCE.md](https://github.com/kraroed/rustgis-arcgis-import/blob/feature/license-free-aprx-inspection/SOURCE_PROVENANCE.md). Keep PR #5 draft; require all-platform CI and packaged-artifact inspection before installation.
