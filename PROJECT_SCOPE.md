@@ -559,3 +559,23 @@ Unified ArcGIS Import PR #5 now exposes aggregate map/layer/table relationship r
 Code head 4254d297cfe9a11ad614e7e5129122da17edf733 passed Windows/Linux/macOS in run 50455195467; each platform passed 13 helper-protocol tests and 25 unified plugin tests. Windows artifact 17296348265 was downloaded and inspected: outer ZIP SHA-256 471d1a813fab2c9210f5f93580a10864d60baa8b9d6e30fbfafd1b4d277ef67a; inner .rgplugin SHA-256 b47941817bb73bca3da6b3c3ef31f39e01916e6263fdedc8d04228e3254809aa. It contains both APRX modules, the aggregate adapter, batch/ambiguity-aware verifier, and Windows converter binaries; all packaged Python files compile. This is an installable test artifact, not a release.
 
 The next milestone is native map/layer/table reconstruction using RustGIS v0.11.0 append-only APIs. No RustGIS desktop installation, live native catalog read, feature loading, project reconstruction, or conversion fidelity has yet been validated. Keep PRs draft; do not merge or release without explicit approval.
+
+
+### APRX native import plan — implementation started (2026-12-19)
+
+The unified importer now has a pure planning layer that translates the existing
+CIM relationship graph into a deterministic append-only map/layer/table plan.
+It joins layer and table references to native FileGDB catalog results only by
+exact dataset identity, rejects ambiguous duplicates, requires qualified names
+for feature-dataset references, and treats incomplete catalogs as unverified.
+It preserves nested layer order/parent relationships and table order. The plan
+is confirmation-gated and does not mutate the current project.
+
+Implementation is in draft PR #5 at code head
+`354fe192e8c5dd81e751f941503b8a315abbafd7`. Exact-head CI is pending:
+[50455879142](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50455879142).
+This does not yet execute native map/layer/table creation. Next gates are exact
+cross-platform CI, package inclusion inspection, planner integration with the
+native catalog command, and then an isolated temporary-map execution design
+with failure cleanup and append-only import. No ArcGIS Pro, ArcPy, or Esri
+license may be required for the primary workflow.
