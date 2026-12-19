@@ -700,3 +700,5 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [ ] Verify operation ranges are contiguous, non-overlapping, and contain only supported map operations.
 - [ ] Build the fake-host adapter and deterministic fault-injection suite; real host mutation remains disabled.
 - [ ] Keep PR #5 draft until all required CI, artifact, desktop, and fidelity gates are independently accepted.
+
+- [x] Add planner-level regression coverage for the deferred table action and reason; add scheduler-level coverage for zero table operations and explicit deferred inventory.
