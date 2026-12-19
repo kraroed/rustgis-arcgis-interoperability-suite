@@ -623,3 +623,10 @@ The standalone graph analyzer now recursively resolves nested CIMGroupLayer and 
 - Fixture 2: 72 total map-layer references, all resolved (26 top-level plus 46 nested group/subtype references); 14 standalone-table references, all 14 resolved to table objects and their data-source indexes.
 
 The earlier fixture 2 count of 26 represented top-level map layers only; it is superseded by 72 total references after nested group-layer expansion. This is still a CIM reference/object graph, not a rendered RustGIS project. It does not convert the group layer hierarchy, symbology, labeling, map extent, standalone table view configuration, or layout frames. The graph module and tests are being ported into unified PR #5; the latest unified standalone-table test exposed a CIM property-path casing issue and is being corrected before exact-head CI passes.
+
+
+### Nested APRX map-layer and standalone-table relationship graph — 2026-12-19
+
+Standalone importer draft PR #3 now resolves ordered top-level and nested CIMGroupLayer/CIMSubtypeGroupLayer references, parent/depth/order paths, per-layer data-source indexes, and map-owned standalone-table references. Exact PR head e62338a6cd7eb084f8f94b773737ec7babf2a8fd passed 37 tests in run 50454656435. Sanitized artifact 17296625445 was downloaded and inspected; it contains only two aggregate JSON inventories and no project/item names, member/workspace paths, connection strings, dataset names, or raw CIM.
+
+Real-fixture results: fixture 1 has 12 top-level map-layer references, all resolved and reachable, with no standalone tables. Fixture 2 has 26 top-level plus 46 nested map-layer references (72 total), all resolved and reachable, plus 14 standalone-table references, all resolved and reachable. Fixture 2 has 75 layer objects; three are not represented in the resolved map-layer reference tree and are not assumed unused. This proves structural membership only; it does not verify feature data loading, geometry/fields, rendering, or project fidelity. The unified plugin port and aggregate report integration remain separate acceptance gates.
