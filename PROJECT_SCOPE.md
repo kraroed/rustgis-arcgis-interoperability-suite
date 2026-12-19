@@ -672,3 +672,9 @@ Future execution must use stable CIM keys for internal associations and RustGIS 
 Importer PR #5 exact head `d78d0a18f96225ec1847ceba888d79e9a0844cea` passed all three CI platforms in [run 50458668434](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50458668434). Stable identities based on CIM part and object path now distinguish maps/layers/groups/tables even when names duplicate; the new regression test verifies children of same-named groups remain distinct.
 
 Windows `17297507835`, macOS `17297887063`, and Linux `17298440539` artifacts were inspected. All ZIP CRC checks passed; all packages include the planner and preview command, with 14/14 Python files compiling. This is still planner and packaging validation only. Do not claim desktop installation, live FileGDB execution, native reconstruction, rollback, or fidelity. The importer must remain usable without ArcGIS Pro, ArcPy, or an Esri license.
+
+### Native group rollback constraint clarified — 2026-12-19
+
+RustGIS v0.11.0 source confirms `group.add` returns a numeric group ID and moves specified layer IDs together in drawing order. `group.setParent` uses group IDs and supports a `before` anchor, but a group anchor resolves to its first child layer; empty groups cannot serve as anchors. `group.remove` recursively removes the group's layers and subgroups, so it is unsafe as a generic rollback operation. The safe rollback boundary is the whole newly created staging map, plus explicitly captured transaction-created project tables by numeric ID.
+
+`info.project` exposes layer IDs, group IDs, parent/child membership, map names, active map, and standalone table IDs. `map.new` returns the unique new map name and activates it; `map.move` takes a zero-based destination index. These semantics narrow the implementation plan but do not prove runtime ordering behavior. Keep empty-group and mixed sibling-order cases as explicit tests/limitations. No executor is implemented yet.
