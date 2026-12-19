@@ -64,7 +64,7 @@ jobs:
               "session-start evidence gate": "Required session-start evidence",
               "cross-repository provenance": "Repository boundaries and source provenance",
               "private fixture protection": "Private fixture and artifact privacy",
-              "skipped fixture tests are not a pass": "not executed and are **not a pass**",
+              "skipped fixture tests are not a pass": "not executed and do not constitute a pass",
               "separate acceptance stages": "Separate acceptance stages; never overstate import completion",
               "no undocumented progress": "No undocumented progress",
           }
