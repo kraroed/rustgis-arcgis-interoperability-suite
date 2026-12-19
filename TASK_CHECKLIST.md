@@ -281,3 +281,18 @@ maps/groups, load feature rows, validate geometry/fields, or translate
 symbology, labels, camera/CRS, or layouts. It must remain independent of
 ArcGIS Pro, ArcPy, Esri SDKs, and Esri licensing. No desktop installation,
 project reconstruction, or fidelity acceptance is claimed.
+
+### Conservative APRX import plan — 2026-12-19
+
+- [x] Build pure import plan from reachable CIM maps, ordered/nested layer graph, map/project standalone tables, and data-source indexes.
+- [x] Classify FileGDB sources as immediately eligible, catalog-verification-required, or unsupported; preserve layer visibility/transparency/scale properties.
+- [x] Validate plan against both private fixtures: fixture 1 — 4 eligible feature layers; fixture 2 — 2 immediately eligible feature layers, 52 feature-dataset sources requiring catalog verification, 14 eligible standalone tables, 12 groups.
+- [x] Pass 41 standalone tests and verify sanitized artifact 17296521913 contains only aggregate counts.
+- [x] Audit RustGIS v0.11.0 FileGDB reader: it selects all catalog entries matching a bare name.
+- [ ] Pass unified PR #5 exact-head cross-platform CI for feature-dataset unique-name policy (head 4b8fabccf5ed7a080e028914a03d3571343b64cb, run 50455727258).
+- [ ] Verify a unique bare-name match in a complete catalog; reject duplicates and truncated catalogs.
+- [ ] Build append-only map/group/layer/table importer using map.new, layer.addData, group.add/layer.group/group.setParent, ordering/visibility/scale APIs.
+- [ ] Convert embedded APRX layouts via a validated CIMLayoutDocument-to-PAGX wrapper and existing layout converter.
+- [ ] Convert supported symbology and validate desktop conversion fidelity.
+
+No project data is loaded by the plan builder. No desktop acceptance is claimed.
