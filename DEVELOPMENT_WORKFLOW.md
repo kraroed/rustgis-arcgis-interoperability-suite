@@ -269,3 +269,8 @@ Unified ArcGIS Import PR #5 adds an optional workspace_offset command parameter.
 - Exact-head PR CI: [run 50453286837](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50453286837), in progress at documentation time.
 - Previous head ba16550fcaf2045caa7709d58d9e277b5fb59c99 passed Windows/Linux/macOS in run 50452878790; Windows artifact 17295516504 was downloaded and inspected. This evidence does not cover the batching changes.
 - Await current exact-head all-platform pass and inspect new Windows artifact. No desktop installation or real catalog read is claimed.
+
+
+### Standalone APRX graph artifact latest PR-run verification — 2026-12-19
+
+The latest standalone graph code head `d94127f4faaa0ee965bf5d697b5982fb6fe5b691` passed 35 tests and real-fixture graph inventory in [PR run 50451576640](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50451576640). Artifact `17294802863`, SHA-256 `d2766cdf25877cf321361a87fb3736087a84a72c21acee7e91fbe5c904062faa`, was downloaded and inspected. It contains exactly two sanitized JSON files (`fixture_1.inventory.json`, `fixture_2.inventory.json`) and the privacy scan found no fixture/project names, workspace paths, connection strings, dataset names, raw CIM, or local paths. Aggregate graph results match the previously recorded counts: 22/24 and 93/95 parts reachable from the two CIMGISProject roots in each package respectively. This remains structural/dependency inventory, not project conversion.
