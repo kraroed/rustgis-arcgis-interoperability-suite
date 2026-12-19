@@ -383,3 +383,8 @@ Candidate failure cleanup: snapshot existing standalone-table IDs and map names;
 ### Structural group-layer planning correction — 2026-12-19
 
 `CIMGroupLayer` nodes are now treated as structural resources (`create_group`) rather than failed data layers when their data-source index list is empty. The plan counts groups separately and preserves the group's order path/name relationship for nested child placement. The nested planner fixture now confirms a data-source-free group is retained while its child feature layer remains eligible. Code commits `9262e597a76f98f6499737ee797cfb019652638e` and `bddd28d4dfbbe5aec3738caf451d3812b48c6166` require a new exact-head Linux/Windows/macOS CI pass. This does not yet execute `group.add` or `group.setParent`.
+
+
+### Native group construction semantics audited — 2026-12-19
+
+RustGIS v0.11.0 `group.add` accepts an optional `name`, optional `parent`, and optional `layers` array. Its `layers` are moved together into the new group in their current drawing order; `group.setParent` can then place a group under another group and optionally position it relative to a layer/group via `before`. This supports a bottom-up reconstruction approach: create data layers, create group nodes with child layer IDs, then establish nested group parents and explicit sibling order. It also means the importer must use returned group IDs, not ambiguous names, for later parenting. Exact command source inspected at `crates/engine/src/cmd/group.rs` on tag `v0.11.0`. Ordering semantics still need executable tests against a live RustGIS session before implementation is accepted.
