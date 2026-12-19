@@ -454,7 +454,7 @@ Unified ArcGIS Import draft PR #5 now adds a Projects & Data command, **Verify E
 
 Native API audit: `info.fileLayers` is present in the published RustGIS `v0.11.0` command surface (`crates/engine/command-surface.txt`, release commit `277d8b3f0a659a79931e0eb1a58276c92b3691a7`). Its implementation in `crates/engine/src/cmd/layer.rs` lists FileGDB entries through `rustgis_data::filegdb::list` first, with GDAL fallback when available; `crates/data/src/filegdb.rs` documents the native catalog reader. This is a supported v0.11.0 API, not a dependency on unpublished upstream main or Esri software.
 
-The command and its mocked host-response regression tests are in unified draft PR #5, latest code head `9037e35747df1b3b46d99eeaf0469d4fdd060475`, under push CI [run 50452464655](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50452464655) and PR CI [run 50452468983](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50452468983). This verifies command wiring and mocked response handling only; actual RustGIS desktop invocation against the extracted real FileGDBs remains a separate acceptance test.
+The command and its mocked host-response regression tests are in unified draft PR #5, latest code head `ad648bbe60c7ba7e8fc4cc4177310c57d78a1dbf`, under PR CI [run 50452744028](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50452744028). This verifies command wiring and mocked response handling only; actual RustGIS desktop invocation against the extracted real FileGDBs remains a separate acceptance test.
 
 
 ## 2Q. Native FileGDB catalog verification — implementation pending CI — 2026-12-19
@@ -492,3 +492,6 @@ The next native reconstruction route is append-only: use layer.addData/map.save 
 ### Unified APRX summary privacy assertion correction — 2026-12-19
 
 The first unified verification-command CI attempt on head `9037e35747df1b3b46d99eeaf0469d4fdd060475` failed one macOS test because the test asserted that the whole local package inventory report omitted package member paths. That local inventory intentionally includes its resource paths; the APRX graph summary is the sanitized component. The assertion now targets only `aprx_inspection` and its privacy flags. Corrected PR #5 head `bedfc95a02f1a6240076195cf72bc0f6cec1fd60` is under Windows/Linux/macOS CI [run 50452638261](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50452638261). No successful unified exact-head CI or live desktop verification is claimed yet.
+
+
+The first unified CI attempt for the new verification command exposed a test-scope error, not a reader/API failure: the test searched the entire local package inventory for `data.gdb`, although that inventory intentionally includes member paths. The test now checks only the APRX graph subsummary for redaction. Documentation now distinguishes the aggregate graph/CI summary from the local user-facing package inventory, which retains paths for inspection.
