@@ -226,3 +226,19 @@ The unified ArcGIS Import plugin now uses the exact CIM `standaloneTables` prope
 - [ ] Translate and validate supported CIM layer ordering, visibility, coordinate systems, renderers/labels, standalone tables, and layout elements. Report unsupported/approximated content.
 
 Latest upstream RustGIS main reviewed at `507819d5c7eface0b07ef919a7d20544ba0e15d8`; no published release newer than the recorded v0.11.0 baseline was established. Its native FileGDB catalog now reports a `leftOut` count after the 512-entry cap; the current verifier detects truncation and classifies affected references as unverified rather than missing.
+
+### Unified APRX graph port — 2026-12-19
+
+- [x] Port license-free APRX reader and typed graph into unified ArcGIS Import.
+- [x] Port ordered top-level and nested group/subtype layer relationships and map-owned standalone-table references.
+- [x] Expose aggregate layer/table relationship counts, reachability, and status counts in Inspect/Extract reports.
+- [x] Pass exact-code-head Windows/Linux/macOS CI run 50454866672 (13 helper tests and 24 unified plugin tests per platform).
+- [x] Download and inspect Windows artifact 17296630917; verify inner .rgplugin SHA-256 a4199d8112c845486d41aa4767edacc476c2d4ecfe9acd6b3d1d9461db98ebf1, 12 Python files compile, manifest min version 0.11.0, files permission only.
+- [ ] User installs this build in RustGIS and confirms the read-only Inspect/Extract and Verify Extracted Project Data workflows.
+- [ ] Build graph-to-import plan and exact source matching; skip ambiguous feature-dataset/duplicate dataset names.
+- [ ] Implement append-only native map/group/layer/table reconstruction and test with the private fixtures.
+- [ ] Reuse the PAGX layout converter for embedded APRX layouts after validating the CIMLayoutDocument wrapper.
+- [ ] Translate supported renderer/symbology and map camera/CRS properties; document unsupported fidelity.
+- [ ] Validate real-world conversion and user acceptance.
+
+No plugin merge/release, RustGIS installation, or real conversion fidelity is claimed.
