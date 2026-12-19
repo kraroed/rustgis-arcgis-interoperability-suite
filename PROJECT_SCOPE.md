@@ -721,3 +721,11 @@ The unified importer PR #5 now adds a synthetic nested-FileGDB 7-Zip regression 
 ### RustGIS source-head refresh — 2026-12-19 17:27Z
 
 The latest published upstream release remains `v0.11.0` (published 2026-12-14; tag `277d8b3f0a659a79931e0eb1a58276c92b3691a7`). Upstream `opengeos/RustGIS` `main` has advanced to `3881536d795b750420fe378db8c53297bc9fc129` (2026-12-19 16:27:18Z). The latest commit changes LAS/Zarr WKT handling to report dropped vertical CRS information; review of its diff found no change to the process-plugin SDK, PPKX package extraction, archive safety, or native package Add Data behavior. The prior unreleased native ArcGIS package Add Data capability remains upstream-only and is not part of the published v0.11.0 target. No importer code or compatibility target change is justified by this source-head update.
+
+## Real-package Import workflow extraction failure — 2026-12-19
+
+The user tested the two-input **Import ArcGIS Project Package** workflow with `Make_a_layout.ppkx` and an empty destination. It failed with `Package path escapes destination: p20/make_a_layout.gdb/a00000001.gdbindexes`. This is the full import/extraction workflow, not the previously accepted Inspect action. The user's UI exposes two required fields (PPKX path and empty destination); do not ask them to find a separate Extract action.
+
+Unified importer fix commits: `719d9c804c043e1d0134775060c9f7676f9517ba` updates destination containment checks to use resolved paths with platform-native `normcase/commonpath`; `2449ff35ac8d984334800952d9380fec571e8127` adds a synthetic 7-Zip nested FileGDB `.gdbindexes` regression. This preserves fail-closed behavior for different roots/drives and does not weaken archive traversal, symlink, junction, collision, special-member, or size protections. The precise platform-specific cause of the false rejection is not yet proven. Exact-head cross-platform CI, Windows artifact inspection, and a user retest remain pending. Private-fixture CI remains unavailable until `ARCGIS_FIXTURES_TOKEN` is configured.
+
+Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource files reported). It does not imply extraction, dataset readability, native project reconstruction, or fidelity acceptance.
