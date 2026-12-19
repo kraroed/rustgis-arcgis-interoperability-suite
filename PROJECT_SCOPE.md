@@ -703,3 +703,10 @@ The symbolic schedule now places top-level and nested groups relative to the nex
 ### APRX schedule validation hardening (2026-12-19)
 
 The importer schedule builder now rejects malformed layer/group sibling-order paths before deriving mixed-outline placement. Order paths must be arrays of non-negative integer indexes; a focused regression test covers malformed input. The previous exact-head run 50460060188 passed all three platforms, but this hardening is newer and requires its own exact-head CI. The preview remains read-only and the schedule remains non-executing. Native transaction execution, resource inventory diffing, rollback, and RustGIS desktop fidelity remain future gates.
+
+### PPKX nested FileGDB extraction regression — 2026-12-19
+The unified ArcGIS Import PPKX inspection path extracts the package into a temporary directory before analyzing embedded APRX content. A user-reported real-world failure occurs in the bounded 7-Zip writer's destination-containment check while creating a nested File Geodatabase member. The exact cause is not yet established, and no relaxation of containment or archive safety is approved.
+
+The unified importer PR #5 now adds a synthetic nested-FileGDB 7-Zip regression test and privacy-preserving extraction tests for the two private PPKX fixtures. Its CI workflow conditionally checks out `kraroed/rustgis-arcgis-test-fixtures` when `ARCGIS_FIXTURES_TOKEN` is configured. The real-fixture tests explicitly skip if the token is unavailable; skipped tests are not acceptance evidence. CI failure messages withhold private member names and paths.
+
+**Next acceptance gate:** inspect the exact-head cross-platform CI logs to confirm fixture checkout and real-fixture test execution; reproduce the failure; implement a narrowly scoped fix preserving traversal, absolute/drive path, symlink/junction, collision, resource-limit, and resolved-destination protections; rerun exact-head CI and inspect the Windows .rgplugin; then request a user desktop retest. This is an archive extraction/inspection defect, not a change to APRX parsing scope or a claim of project reconstruction.
