@@ -595,3 +595,12 @@ the plan and cannot modify the active project. Exact-head cross-platform CI is
 pending for code head
 `e2f970b8bb0ad3c25d56b01067a1e920b1e93c93`; see
 [run 50456203609](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50456203609).
+
+
+### Unified APRX preview CI regression and correction — 2026-12-19
+
+Exact-head run [50456338406](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50456338406) completed with Windows successful and macOS/Linux failing in the unified Python test step. Both failures were isolated to newly added test fixtures: the integration test contained an invalid doubled line-continuation character, and the nested-group planner test omitted the parent layer's own `layer_part` and `layer_object_path` identity. The integration test now uses a parenthesized context manager, and the nested fixture now provides those exact parent identity fields. No production planner behavior was altered to mask the failures.
+
+Corrections were committed as `e79d335f0ca153da213849bb04775af89ea848cf` and `1e9a625d29f58dc5d26c46c3c7b11638746e3ac3`. Exact-head run [50456860150](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50456860150) is queued for PR #5 head `1e9a625d29f58dc5d26c46c3c7b11638746e3ac3`. Previous run evidence does not validate this corrected head. The PR remains draft; no installable artifact, desktop test, project reconstruction, or fidelity acceptance is claimed.
+
+Feature-dataset matching policy: prefer an exact qualified catalog path when exposed. If the complete native catalog exposes only a unique bare dataset-name match, the planner may schedule the dataset but explicitly records that its feature-dataset parent association is unverified and not preserved. Duplicate bare names and incomplete/truncated catalogs are never treated as matches. This matches the audited RustGIS v0.11.0 selector behavior while keeping the fidelity limitation visible.
