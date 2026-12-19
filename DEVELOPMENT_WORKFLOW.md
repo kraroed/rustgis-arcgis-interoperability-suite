@@ -164,3 +164,8 @@ Unified ArcGIS Import PR #5 exact-head CI remains separate. Run `50449891868` wa
 ## Unified resolver integration — current gate (2026-12-18 local)
 
 Unified ArcGIS Import PR #5 current head `eecdc0edfd6463d14c10764ebb50dacb529d0f7f` ports the exact CIMPATH resolver from standalone importer PR #2. It removes basename fallback, distinguishes CIM-part/resource/missing/invalid targets, and adds a unified regression test for a non-CIM binary resource reference. Exact-head cross-platform CI [run 50450370734](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50450370734) is pending at the latest check. Prior PR #5 runs 50449648751, 50449891868, and 50450211839 are incomplete/cancelled and do not satisfy this gate. Require all three platform jobs and inspect the Windows `.rgplugin` artifact before user installation. No RustGIS installation or desktop conversion has been performed.
+
+
+## Latest unified PR #5 CI attempt — 2026-12-18 local
+
+The workflow branch filters were updated so feature and stacked development branches receive CI. This produced a fresh exact-head run for unified PR #5 head `08a96b1bbfa5210dee9acbd02e2d9a305b9df5b0`: [run 50450405594](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50450405594). Windows, Linux, and macOS jobs are now all active. This is the first current run that covers the exact resolver port plus the corrected branch filters. Require all three jobs and package artifacts to complete successfully; do not infer success from the earlier cancelled runs. The PR remains draft and no installation is claimed.
