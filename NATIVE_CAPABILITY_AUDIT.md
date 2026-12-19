@@ -414,3 +414,8 @@ RustGIS v0.11.0 crates/data/src/filegdb.rs confirms that filegdb::layers lists d
 - That `packages.rs` implementation is absent at the published `v0.11.0` tag and is therefore **unreleased**. Do not make the current plugin or user's installed RustGIS depend on it. It is a future native capability to reuse if and when it reaches a published release.
 - The native package Add Data path handles data resources; it is not an APRX CIM parser or a full project/map/layout reconstruction engine. It does not remove the need for the suite's license-free APRX relationship parser or the separate fidelity/acceptance gates.
 - The process-plugin manifest ABI remains `1` in the inspected release and source head. No change to the current v0.11.0 target or this PPKX extraction task is justified by the source-head additions.
+
+
+### RustGIS upstream source-head refresh — 2026-12-19 17:27Z
+
+The latest published release is still `v0.11.0` (tag `277d8b3f0a659a79931e0eb1a58276c92b3691a7`, 2026-12-14). Upstream `opengeos/RustGIS` `main` is now `3881536d795b750420fe378db8c53297bc9fc129` (2026-12-19 16:27:18Z). The latest commit updates LAS and Zarr WKT parsing so dropped vertical CRS information is surfaced with a dedicated loss note. Its diff does not touch the plugin SDK, package commands, PPKX archive handling, FileGDB package extraction, or the native package Add Data implementation previously audited. Therefore it does not change the current RustGIS v0.11.0 compatibility baseline or the PPKX extraction design. The upstream-only native ArcGIS package Add Data capability remains unreleased and must not be treated as available in the installed target.
