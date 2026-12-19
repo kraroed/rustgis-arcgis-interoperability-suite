@@ -344,3 +344,10 @@ The reports show:
 - Fixture 2: 518 archive files, 51,218,368 uncompressed bytes, 2 APRX definitions, and 511 geodatabase member files.
 
 This closes the sanitized aggregate inventory CI step only. It does not close real-package extraction, APRX parsing/reconstruction, dependency resolution, unified plugin fixture execution, RustGIS installation, or desktop conversion/fidelity acceptance. Keep source PR #1 draft and do not merge/release without user approval.
+
+
+### Real private PPKX extraction validation (2026-12-18 local)
+
+Standalone importer implementation head `2bacedf815462c725e10753389dceb90e3d7ecda` passed [CI run 50447923042](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50447923042). The private fixtures were checked out successfully and **12 pytest tests passed**. Both real PPKX fixtures were extracted into isolated temporary directories; every extracted file was checked against the production inspection inventory for exact relative path membership and byte size, with total count/size checks, symlink rejection, and root containment verification. Additional regressions verify that a non-empty destination is rejected without modifying its sentinel file and a non-directory destination is rejected. Extraction now also rejects symlink destinations.
+
+This closes the Linux CI real-fixture extraction gate for the standalone importer. It does not establish Windows behavior, APRX parsing/reconstruction, dependency resolution, unified plugin runtime, RustGIS desktop installation, or conversion fidelity. The latest standalone README-only commit is `6492a3d6492d03e6185ff5d0dee3c2a1aa846d1a`; its exact-head CI run is tracked separately. Keep source PR #1 draft and do not merge/release without explicit user approval.
