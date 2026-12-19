@@ -22,6 +22,7 @@ Use this checklist for every meaningful engineering task. Copy the task record i
 - [ ] Confirm the proposed work is inside approved scope; if not, issue **⚠️ SCOPE CHANGE ALERT** and wait for explicit **Approved**.
 - [ ] Inspect current repository status, recent commits, open PRs, and relevant existing CI.
 - [ ] Check the latest RustGIS release and relevant API/source changes; record exact version and source reference.
+- [ ] Confirm the primary workflow remains usable without ArcGIS Pro, ArcPy, ArcGIS Pro SDK, an Esri license, or any Esri runtime.
 - [ ] Audit relevant native RustGIS functionality and record source evidence in `NATIVE_CAPABILITY_AUDIT.md`.
 - [ ] Identify existing converter code/tests to preserve and reuse.
 - [ ] Define acceptance criteria, affected platforms, tests, fixtures, and manual RustGIS checks.
@@ -31,6 +32,7 @@ Use this checklist for every meaningful engineering task. Copy the task record i
 
 - [ ] Keep the change within approved scope and repository boundaries.
 - [ ] Reuse native RustGIS functionality; avoid duplicate capabilities.
+- [ ] Keep the primary workflow license-free; do not add ArcGIS Pro/ArcPy/Esri runtime dependencies or required fallbacks.
 - [ ] Preserve source files and protect against destructive overwrite.
 - [ ] Report unsupported/approximated/skipped content; do not silently lose information.
 - [ ] Add or update focused automated tests and regression tests.
@@ -53,6 +55,7 @@ Use this checklist for every meaningful engineering task. Copy the task record i
 
 - [ ] Automated build/tests pass on the exact relevant commit.
 - [ ] Required platform/package jobs pass; no required job is skipped or approval-blocked.
+- [ ] Confirm the packaged primary plugin has no required Esri runtime dependency.
 - [ ] Plugin installs in the target RustGIS version (recorded separately).
 - [ ] User launches and exercises the workflow in the actual RustGIS desktop application (recorded separately).
 - [ ] A representative real-world source is converted (recorded separately).
