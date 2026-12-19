@@ -1,6 +1,6 @@
 # PPKX Dependency Analysis Plan
 
-**Status:** ZIP/7-Zip archive support, destination isolation, extraction hardening, and inspection-coverage reporting passed cross-platform CI on unified PR #4 (run [50239657442](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50239657442)). A Windows `.rgplugin` test artifact was built and its ZIP structure/manifest verified. Both real-world PPKX fixtures are verified in the private repository, but importer-driven member inventory/extraction and ArcGIS Pro comparison remain outstanding.  
+**Status:** ZIP/7-Zip archive support, destination isolation, extraction hardening, and inspection-coverage reporting passed cross-platform CI on unified PR #4 (latest corrected run [50346137610](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50346137610)). The replacement Windows `.rgplugin` was downloaded and structurally verified. Both private real-world PPKX fixtures were successfully opened by the standalone package importer's real-fixture CI tests ([50317239557](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50317239557)): private checkout succeeded and all 7 tests passed. Those fixture tests currently assert 7-Zip format and non-empty archive metadata only; a detailed item-by-item inventory report, real extraction verification, unified-plugin fixture execution, and ArcGIS Pro comparison remain outstanding.  
 **Applies to:** The package-aware `.ppkx` workflow in ArcGIS Import.
 
 ## 1. Verified package behavior
@@ -67,8 +67,8 @@ Two user-supplied packages are available for acceptance testing:
 
 | Fixture | Size | Container signature | Member inventory |
 |---|---:|---|---|
-| `Stormwater_Utility_Network.ppkx` | 7,912,361 bytes | 7-Zip signature verified | Not yet independently inspected |
-| `Make_a_layout.ppkx` | 1,532,063 bytes | 7-Zip signature verified | Not yet independently inspected |
+| `Stormwater_Utility_Network.ppkx` | 7,912,361 bytes | 7-Zip signature verified | Standalone importer real-fixture inspection test passed; detailed listing not exported |
+| `Make_a_layout.ppkx` | 1,532,063 bytes | 7-Zip signature verified | Standalone importer real-fixture inspection test passed; detailed listing not exported |
 
 The fixtures are stored in the private repository [kraroed/rustgis-arcgis-test-fixtures](https://github.com/kraroed/rustgis-arcgis-test-fixtures), on `main` at repository root: [Stormwater_Utility_Network.ppkx](https://github.com/kraroed/rustgis-arcgis-test-fixtures/blob/main/Stormwater_Utility_Network.ppkx) (7,912,361 bytes) and [Make_a_layout.ppkx](https://github.com/kraroed/rustgis-arcgis-test-fixtures/blob/main/Make_a_layout.ppkx) (1,532,063 bytes). GitHub's repository contents API confirmed both exact paths and sizes. Their 7-Zip signature was verified in the earlier file review, but archive member counts/resource lists have not yet been independently confirmed. Earlier descriptions of their contents remain provisional until importer-driven inventory is produced.
 
@@ -231,3 +231,10 @@ The unified wrapper ZIP-only guard has been removed and a synthetic 7-Zip inspec
 ## 2J. Corrected unified PPKX dispatch CI and replacement artifact (2026-12-18)
 
 The ZIP-only wrapper preflight correction and both archive-format regression tests are now validated on exact PR #4 head `20958c90b50b148ce4273c0e5050d68d7672c944`. [CI run 50346137610](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50346137610) completed successfully. Linux, Windows, and macOS helper-protocol jobs all passed, including preserved package importer tests, unified plugin tests, and platform `.rgplugin` packaging. The Windows artifact `arcgis-import-windows` (artifact ID `17249121508`) was downloaded and inspected. It contains `arcgis-import-windows.rgplugin` (1,635,486 bytes; SHA-256 `a3072fcee041ac8fb27f2cca31834dac0917b2ca568bec685013a9837a82f260`); the inner archive listing confirms the plugin manifest, unified entry points, package importer adapter, and Windows helper binaries are present. This supersedes the defective earlier artifact described in §2G. The prior ZIP-only rejection should now be corrected in this build. **Not yet verified:** installation of this replacement in RustGIS, inspection/extraction of either private real-world PPKX fixture, and end-to-end output fidelity. Keep PR #4 draft and do not claim those gates passed.
+
+
+## 2K. Standalone importer real-fixture CI (2026-12-18)
+
+The private-fixture CI path is now confirmed working. On standalone importer commit `324d916127f37144d989678928926f9de83a5cb7`, [CI run 50317239557](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50317239557) successfully checked out the private fixture repository at fixture commit `d0abf5a3ed670ce271a30a388d83d6bf83a44576`. The `Check out private ArcGIS test fixtures` step succeeded, the missing-fixtures notice was skipped, `RUSTGIS_FIXTURE_DIR` was set, and `python -m pytest -q` reported **7 passed**. This confirms that both `Make_a_layout.ppkx` and `Stormwater_Utility_Network.ppkx` were opened by the standalone importer's real-fixture tests and passed assertions for 7-Zip container format, positive entry count, and positive uncompressed byte count.
+
+**Evidence boundary:** this test invokes `inspect_package()` only. It does not save or publish the detailed member inventory, verify extraction of the real packages, inspect APRX contents, resolve project dependencies, or run through the unified ArcGIS Import entry point. It is automated real-file archive-inspection evidence, not RustGIS desktop acceptance or conversion/fidelity evidence. The standalone source `main` later advanced to `a7b0438b7697006a9f08a1fea4cd05fa06ef9484` with a packaging-workflow-only commit; the tested importer code remained unchanged.
