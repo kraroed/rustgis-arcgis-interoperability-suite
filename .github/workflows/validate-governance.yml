@@ -61,6 +61,12 @@ jobs:
               "CI-first workflow": "DEVELOPMENT_WORKFLOW.md",
               "post-work documentation": "Mandatory post-work documentation",
               "verification honesty": "Never claim",
+              "session-start evidence gate": "Required session-start evidence",
+              "cross-repository provenance": "Repository boundaries and source provenance",
+              "private fixture protection": "Private fixture and artifact privacy",
+              "skipped fixture tests are not a pass": "not executed and are **not a pass**",
+              "separate acceptance stages": "Separate acceptance stages; never overstate import completion",
+              "no undocumented progress": "No undocumented progress",
           }
           missing_rules = [label for label, phrase in required_rules.items() if phrase not in agents]
           if missing_rules:
@@ -71,6 +77,8 @@ jobs:
               "pre-work gate": checklist,
               "post-work gate": checklist,
               "acceptance evidence": checklist,
+              "session-start gate": checklist,
+              "no undocumented progress": agents,
           }.items():
               if label not in content.lower():
                   print("TASK_CHECKLIST.md is missing:", label)
