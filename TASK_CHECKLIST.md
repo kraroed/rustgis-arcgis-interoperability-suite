@@ -552,3 +552,15 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [ ] Configure private fixture token and run both real-package fixture tests.
 - [ ] User retests the same two-input **Import ArcGIS Project Package** workflow; verify destination contents and nested FileGDB components.
 - [ ] Inspect extracted FileGDB dataset readability separately; file presence alone is not dataset validation.
+
+## Nested FileGDB containment correction — validation results — 2026-12-19
+- [x] Exact PR #5 head `fc978eb8122a2d78876aed71a17e05439e3591ed` passed Windows/Linux/macOS CI run [50515653750](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50515653750).
+- [x] Preserved package importer: 59 passed per platform; one expected duplicate-member warning.
+- [x] Unified plugin foundation: 50 passed; private-fixture inspection test skipped on every platform because `ARCGIS_FIXTURES_TOKEN` is missing (not a pass).
+- [x] Helper protocol: 13 tests per platform; Windows all passed, Linux/macOS each skipped five platform-specific fixtures.
+- [x] Downloaded and inspected Windows artifact 17320737246: ZIP integrity, inner .rgplugin integrity, 20 entries, plugin manifest, requirements, converter binaries, and 15/15 Python compilation passed.
+- [x] Recorded inner .rgplugin SHA-256 `8902df451b25cded04c95fe3e6a551a23e206bab0bad6143382a15779a00af3e`.
+- [ ] User installs the verified Windows artifact and retests the same two-input Import ArcGIS Project Package workflow against Make_a_layout.ppkx and a new empty destination.
+- [ ] Verify destination tree and nested FileGDB members; then separately test dataset readability.
+- [ ] Configure private fixture token and run real-fixture CI tests.
+- [ ] Keep PR #5 draft until the user desktop extraction retest and remaining acceptance gates are resolved.
