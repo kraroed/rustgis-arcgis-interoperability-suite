@@ -140,3 +140,16 @@ Current PR #5 head `95e054d81df37b4708647080211169208324d9ce` contains documenta
 - [ ] Verify map CRS/camera transformation before setting destination extent.
 - [ ] Translate supported renderers/labels and native layout elements; report fidelity losses.
 - [ ] Install and test in RustGIS desktop; real conversion/output review remains user acceptance.
+
+
+### Ambiguity-aware verifier build — 2026-12-19
+
+- [x] Exact unified PR #5 code head e5eb62cc114fd285bc2288405438a8728e1a273e passed Windows/Linux/macOS CI run 50453948232.
+- [x] Each platform ran 13 helper tests and 24 unified plugin tests.
+- [x] Downloaded and inspected Windows artifact 17295628539; inner .rgplugin SHA-256 b70635c2942dc8ed1712a295a190d45ed0aec357ffd8f1746df2242d7bf12489.
+- [x] Confirmed APRX reader/graph modules, package adapter, batch offset, ambiguity handling, manifest command and 12/12 Python compilation.
+- [ ] Latest documentation-aligned PR #5 head 4f3eefbbfeae8291a3d5388ddbc3be4f6ee8a5ee is undergoing CI run 50454291853; code is unchanged from the verified e5eb62c head.
+- [ ] User install in RustGIS v0.11.0 and live native FileGDB catalog test.
+- [ ] Native map/layout reconstruction and real-world conversion/fidelity validation.
+
+Do not call this a complete APRX converter. PR #5 remains draft and unmerged; the verified artifact is a test build.
