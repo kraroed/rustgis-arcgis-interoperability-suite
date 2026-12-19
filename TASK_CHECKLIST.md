@@ -364,3 +364,10 @@ Correction commit: `2e6508137245dc412370e23828d64029fb234448`. PR #5 remains dra
 A further API check against the exact RustGIS `v0.11.0` tag confirms the engine command surface declares `table.remove table` (alongside `info.project` and `layer.addData`). The command surface and engine/UI test code exercise `table.remove` with a table name. This corrects the earlier assumption that no table-removal command had been found. It provides a candidate cleanup operation for temporary project-level tables created during staging.
 
 This is API-surface/source-test verification, not yet an end-to-end plugin transaction test. Before using it in the importer, verify exact name resolution, behavior with duplicate table names, undo/redo interaction, and cleanup after partial import failure. Since tables are project-global rather than map-local, stage only uniquely named importer-owned tables, snapshot the pre-existing table inventory, and remove only tables positively identified as created by the current import attempt. Never delete a pre-existing table to make a name available. No executor is implemented yet.
+
+
+### Corrected import-plan preview CI and Windows package inspection — 2026-12-19
+
+Corrected unified importer PR #5 head `2e6508137245dc412370e23828d64029fb234448` passed all Linux, Windows, and macOS jobs in [run 50457171899](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50457171899). All three completed helper protocol tests, preserved package importer tests, unified plugin tests, and `.rgplugin` packaging.
+
+Windows artifact `17297352270` was downloaded and inspected. The inner `.rgplugin` passes ZIP CRC validation and contains 19 entries, including `arcgis_import/aprx_import_plan.py`, `main.py`, `plugin.json`, and Windows converter binaries; the manifest includes **Preview Native APRX Import Plan**. This confirms package contents, not RustGIS installation, command execution, live catalog behavior, or project reconstruction. PR #5 remains draft and unmerged. Next gate: design and test transaction-safe native map/layer/table reconstruction without any ArcGIS Pro, ArcPy, or Esri-license dependency.
