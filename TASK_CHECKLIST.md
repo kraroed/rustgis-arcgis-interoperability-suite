@@ -411,3 +411,12 @@ Further source inspection against the exact RustGIS `v0.11.0` tag confirms:
 - `group.add` returns a numeric group ID. Its optional `layers` array moves the listed layers together in their existing drawing order. `group.setParent` reparents a group and can place it before a layer/group; the `before` behavior needs executable ordering tests for mixed layer/group siblings.
 
 This narrows the executor design: snapshot the original map names and table IDs; create one uniquely named staging map per planned APRX map; add each selected dataset to that active staging map with an explicit `layer`; inventory-diff and capture every new layer/table ID; construct group IDs and hierarchy only after data additions; validate the staging maps; and on any failure remove only newly created standalone-table IDs and staging maps, then reactivate the original map. Preserve imported map tab order with `map.move` after all staging maps exist. This is still a design, not implemented behavior. The next code should isolate orchestration behind a mockable command interface and test injected failures, unexpected multi-layer adds, duplicate names, group ordering, and preservation of pre-existing maps/tables. No ArcGIS Pro, ArcPy, or Esri license is required or permitted.
+
+
+### Stable CIM object identity for native reconstruction — exact-head CI passed (2026-12-19)
+
+The active unified planner now attaches internal stable keys to map, layer/group, table, and parent-group nodes using the CIM part path plus object path. Names are not identities: two group layers may share the same display name. A new regression fixture contains duplicate-named groups and verifies that each child retains the correct distinct parent key.
+
+Unified PR #5 exact head `d78d0a18f96225ec1847ceba888d79e9a0844cea` passed Windows/macOS/Linux in [run 50458668434](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50458668434). Artifacts Windows `17297507835`, macOS `17297887063`, and Linux `17298440539` were inspected. All outer and inner ZIPs pass CRC validation; each package contains the root dispatcher, planner, preview command, and platform converters; all 14 Python files compile. This validates the read-only planner and packages only, not native execution or desktop fidelity.
+
+The next executor must use these stable CIM keys to map created RustGIS numeric layer/group IDs back to the exact planned nodes. Continue failure-injection tests before enabling execution.
