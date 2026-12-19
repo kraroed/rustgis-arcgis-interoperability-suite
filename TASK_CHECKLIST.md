@@ -251,3 +251,33 @@ Unified ArcGIS Import PR #5 now exposes aggregate map/layer/table relationship r
 Code head 4254d297cfe9a11ad614e7e5129122da17edf733 passed Windows/Linux/macOS in run 50455195467; each platform passed 13 helper-protocol tests and 25 unified plugin tests. Windows artifact 17296348265 was downloaded and inspected: outer ZIP SHA-256 471d1a813fab2c9210f5f93580a10864d60baa8b9d6e30fbfafd1b4d277ef67a; inner .rgplugin SHA-256 b47941817bb73bca3da6b3c3ef31f39e01916e6263fdedc8d04228e3254809aa. It contains both APRX modules, the aggregate adapter, batch/ambiguity-aware verifier, and Windows converter binaries; all packaged Python files compile. This is an installable test artifact, not a release.
 
 The next milestone is native map/layer/table reconstruction using RustGIS v0.11.0 append-only APIs. No RustGIS desktop installation, live native catalog read, feature loading, project reconstruction, or conversion fidelity has yet been validated. Keep PRs draft; do not merge or release without explicit approval.
+
+
+### APRX-to-native import planning prototype — 2026-12-19
+
+Unified ArcGIS Import PR #5 adds a conservative, license-free planning module at
+`arcgis_import/aprx_import_plan.py`. It consumes the existing internal APRX
+object graph and optional native RustGIS FileGDB catalog results to produce an
+append-only map/layer/table plan. It preserves ordered nested layer paths and
+standalone-table order, associates each node with its indexed data connection,
+and distinguishes matched, missing, ambiguous, unsupported, and unverified
+sources. Exact dataset names are required; duplicate names are ambiguous;
+feature-dataset references require an exact qualified catalog name; truncated
+catalogs remain unverified. Planning requires explicit confirmation before any
+future execution and does not modify the active project.
+
+Focused tests cover exact matches, missing catalog entries, truncated catalogs,
+duplicate names, feature-dataset qualification, unresolved references, and
+external workspaces. These tests are included in the existing cross-platform
+workflow. Current PR #5 head
+`354fe192e8c5dd81e751f941503b8a315abbafd7` is awaiting CI run
+[50455879142](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50455879142)
+and companion run
+[50455873731](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50455873731).
+Do not treat the planner as validated until the exact-head checks pass.
+
+This is a planning prototype only: it does not invoke `layer.addData`, create
+maps/groups, load feature rows, validate geometry/fields, or translate
+symbology, labels, camera/CRS, or layouts. It must remain independent of
+ArcGIS Pro, ArcPy, Esri SDKs, and Esri licensing. No desktop installation,
+project reconstruction, or fidelity acceptance is claimed.
