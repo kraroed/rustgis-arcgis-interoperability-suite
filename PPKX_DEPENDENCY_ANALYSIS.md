@@ -686,3 +686,23 @@ Native source inspection corrects the earlier overly conservative feature-datase
 - A qualified path alone is not a native match because the selector compares bare names.
 
 Unified PR #5 verifier has been updated to apply this rule and report dataset_feature_dataset_unique_name_match_count. Its exact current head 4b8fabccf5ed7a080e028914a03d3571343b64cb is under cross-platform CI run 50455727258. The change is not accepted until Windows/Linux/macOS tests pass and the refreshed artifact is inspected.
+
+## 2Z. Selective APRX inspection without full FileGDB extraction — 2026-12-19
+
+The user-reported failure occurred in the **Inspect ArcGIS Project Package** workflow while the adapter was calling the full `extract_package` routine into a temporary directory. That workflow does not need the contents of every FileGDB member: APRX parsing reads the embedded project archive, while package-membership resolution only needs to know whether the exact referenced FileGDB root exists inside the package.
+
+The unified adapter now separates inspection from extraction:
+
+1. Reuse the package inventory and full archive-member preflight; traversal, absolute/drive paths, collisions, symlinks/special members, entry counts, and declared size limits remain checked before selected members are read.
+2. Materialize only the embedded APRX project files into a temporary inspection workspace, using the APRX reader's archive-size limit.
+3. Create empty placeholder directories for the exact FileGDB roots identified by the package inventory. The APRX graph resolver can then classify an exact in-package workspace path without decompressing its component files.
+4. Run the existing license-free APRX parser, graph analyzer, and conservative import-plan summarizer against that workspace.
+5. Report the limitation explicitly: the placeholders establish package membership only; FileGDB components are not extracted, opened, or dataset-verified by Inspect.
+
+The explicit **Extract** operation remains a separate full-extraction workflow and continues to use the bounded 7-Zip writer. This inspection change does not claim that full extraction of either private fixture has passed.
+
+A synthetic regression test verifies that Inspect does not call the full extraction routine, that an embedded APRX is materialized, that the exact FileGDB root is represented by an empty directory, and that a nested FileGDB component is not extracted. A privacy-preserving real-fixture test discovers PPKX files without hardcoding private fixture names and verifies APRX parsing, graph analysis, and report redaction. It runs only when the unified repository's `ARCGIS_FIXTURES_TOKEN` Actions secret is configured; a skipped test is not acceptance.
+
+The first exact-head CI run for this selective-inspection implementation is pending on unified PR #5. The previous exact-head run [50510095346](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50510095346) confirmed that the private fixture secret is absent from the unified repository, so both real-fixture tests were skipped. The secret must be configured with read-only access to the private fixture repository before real-fixture acceptance can be claimed.
+
+**Acceptance boundary:** this change targets the reported Inspect failure. The explicit Extract workflow, actual FileGDB dataset existence/catalog verification, project reconstruction, and RustGIS desktop behavior remain separate gates.
