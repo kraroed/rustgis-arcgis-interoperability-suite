@@ -642,3 +642,19 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [ ] Independently validate representative dataset readability; extraction alone does not establish feature/geometry validity or native project reconstruction.
 - [ ] Configure private-fixture CI access; current private fixture skip remains not accepted.
 - [ ] Keep PR #5 draft pending subsequent data verification and later reconstruction/fidelity gates.
+
+
+## PPKX extraction and FileGDB verification — 2026-12-19
+
+- [x] Real `Make_a_layout.ppkx` extraction completed: 113 resource files.
+- [x] Verify Extracted Project Data returned `status: verified`.
+- [x] Embedded APRX: 2 readable / 2 total; 0 unsupported.
+- [x] FileGDB workspaces: 2 catalogues read / 2 total; 0 skipped, remaining, failed, or truncated.
+- [x] Dataset references: 4 found / 4 package-wide; 0 missing, unverified, or ambiguous.
+- [x] Unresolved FileGDB connections: 0; non-FileGDB connections: 0.
+- [x] Verification method: RustGIS `info.fileLayers` (native FileGDB reader with supported GDAL fallback).
+- [x] Privacy summary: no project names, workspace paths, dataset names, connection strings, or raw CIM included.
+- [ ] Implement and test non-destructive loading of supported referenced datasets into native RustGIS map layers.
+- [ ] Reconstruct map/layer/group/table relationships and supported project state from APRX graph, reporting unsupported/ambiguous items.
+- [ ] Desktop-validate loaded data and reconstructed project separately from catalogue-name verification.
+- [ ] Keep PR #5 draft; catalog verification is not full project import acceptance.
