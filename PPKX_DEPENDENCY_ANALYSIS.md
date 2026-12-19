@@ -495,3 +495,10 @@ The first unified verification-command CI attempt on head `9037e35747df1b3b46d99
 
 
 The first unified CI attempt for the new verification command exposed a test-scope error, not a reader/API failure: the test searched the entire local package inventory for `data.gdb`, although that inventory intentionally includes member paths. The test now checks only the APRX graph subsummary for redaction. Documentation now distinguishes the aggregate graph/CI summary from the local user-facing package inventory, which retains paths for inspection.
+
+
+## 2R. Per-map native RustGIS reconstruction route — design established — 2026-12-19
+
+The target format can be bootstrapped from upstream's valid minimal project fixture `opengeos/RustGIS/schema/fixtures/empty.rgis` (reviewed at source head `22176ca5f91bee746976afce35793508e55499b3`). A converter can generate one empty native `.rgis` project per CIMMap, then call `map.import` to append that map to the user's existing project. `map.import` selects the last imported map as active. The converter can then call `layer.addData` with the extracted PPKX folder and a `layers` array of exact package-relative dataset paths for that map. The native package reader can reuse the extracted folder and add several datasets in one request/undo step. The workflow repeats map by map, preserving the active project and using RustGIS's native data readers.
+
+This is the next implementation target after the catalog-verification command passes. The graph must first map each CIMMap's layer references to the correct ordered CIM layer/table objects and their data connections. Exact paths for feature datasets and standalone tables need explicit tests. Camera, map CRS, layer visibility/order/name, symbology, labeling, layouts, and unsupported content require separate mapping and loss reporting. No native `.rgis` skeleton has yet been generated from an ArcGIS fixture, and no `map.import`/`layer.addData` desktop command has yet been run by ArcGIS Import.
