@@ -674,3 +674,15 @@ Unified ArcGIS Import PR #5 now exposes aggregate map/layer/table relationship r
 Code head 4254d297cfe9a11ad614e7e5129122da17edf733 passed Windows/Linux/macOS in run 50455195467; each platform passed 13 helper-protocol tests and 25 unified plugin tests. Windows artifact 17296348265 was downloaded and inspected: outer ZIP SHA-256 471d1a813fab2c9210f5f93580a10864d60baa8b9d6e30fbfafd1b4d277ef67a; inner .rgplugin SHA-256 b47941817bb73bca3da6b3c3ef31f39e01916e6263fdedc8d04228e3254809aa. It contains both APRX modules, the aggregate adapter, batch/ambiguity-aware verifier, and Windows converter binaries; all packaged Python files compile. This is an installable test artifact, not a release.
 
 The next milestone is native map/layer/table reconstruction using RustGIS v0.11.0 append-only APIs. No RustGIS desktop installation, live native catalog read, feature loading, project reconstruction, or conversion fidelity has yet been validated. Keep PRs draft; do not merge or release without explicit approval.
+
+## 2Y. Conservative APRX import plan and FileGDB name-selection rule — 2026-12-19
+
+Standalone importer PR #3 exact head 72213ccf273ccfc1e20cad4e6bc4b5aeb851db8f passed run 50455758875: **41 tests passed**, all four embedded APRX files graph-analyzed and import-planned, and sanitized artifact 17296521913 verified (SHA-256 c60b32ee90a2292f9b2ec1b3d6e18ab4f2d5a77024427e420579ac05ead692d5). Fixture 1 plan: 4 maps, 4 eligible feature layers, 8 layer objects without supported data sources, no standalone tables. Fixture 2 plan: 2 maps, 72 layer-tree nodes (12 groups), 2 immediately eligible feature layers, 52 feature-dataset sources requiring catalog uniqueness verification, 2 layer objects without sources, 4 unsupported layer types, and 14 eligible standalone tables. The plan builder is pure; it does not call RustGIS or load data. Its sanitized summary exposes counts only.
+
+Native source inspection corrects the earlier overly conservative feature-dataset rule. In v0.11.0 crates/data/src/filegdb.rs, filegdb::layers lists every catalog dataset name, and filegdb::read with a layer filter iterates all catalog tables and keeps every entry whose bare name equals the requested name (case-insensitively). Therefore:
+- A single bare-name match in a complete catalog is safe for the native selector even if the APRX source records a feature-dataset parent.
+- More than one bare-name match is ambiguous because the native selector would load every match; skip it.
+- If the catalog reports leftOut/truncation, uniqueness cannot be proved; leave it unverified.
+- A qualified path alone is not a native match because the selector compares bare names.
+
+Unified PR #5 verifier has been updated to apply this rule and report dataset_feature_dataset_unique_name_match_count. Its exact current head 4b8fabccf5ed7a080e028914a03d3571343b64cb is under cross-platform CI run 50455727258. The change is not accepted until Windows/Linux/macOS tests pass and the refreshed artifact is inspected.
