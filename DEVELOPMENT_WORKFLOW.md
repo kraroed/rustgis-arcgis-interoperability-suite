@@ -418,3 +418,12 @@ Unified importer PR #5 exact head `fc978eb8122a2d78876aed71a17e05439e3591ed` pas
 Windows artifact `17320737246` was downloaded and inspected: outer and inner ZIP integrity passed; 20 plugin entries; `plugin.json`, requirements, 15 Python modules, and both Windows converter binaries present; all 15 Python modules compile. Inner `.rgplugin` SHA-256 `8902df451b25cded04c95fe3e6a551a23e206bab0bad6143382a15779a00af3e`. Manifest targets RustGIS `0.11.0` and requests `files` permission only. The artifact is structurally verified but not desktop-installed or real-fixture-tested.
 
 The Windows artifact is ready for the user's retest of the same two-input **Import ArcGIS Project Package** workflow with `Make_a_layout.ppkx` and a newly empty destination. Inspect acceptance remains distinct and already passed (113 resource files reported). Successful extraction must be followed by a destination-content check and separate dataset-readability verification. PR #5 remains draft; no full project reconstruction or fidelity acceptance is claimed.
+
+
+### Follow-up PPKX thumbnail containment correction — 2026-12-19
+
+The user's desktop retest failed on the valid relative package member `esriinfo/thumbnail/thumbnail.png`. Source review found a residual `Path.parents` check after 7-Zip parent-directory creation; the earlier change had migrated only the pre-creation containment check. Commit `17b42f3ade195a97167f5932f98a9851fcbbbcd1` replaces that remaining comparison with the resolved `normcase/commonpath` helper. The ZIP writer now also rechecks resolved containment after creating parent directories. Regression tests for the exact thumbnail member were added in `7dbdfdc79088bc186fdb8ffe6a82094b511541a3`, covering both ZIP and 7-Zip. Existing archive preflight and safety limits remain unchanged.
+
+| Repository / PR | Commit | Run | State | Blocker / next action |
+|---|---|---|---|---|
+| Unified ArcGIS Import PR #5 | `7dbdfdc79088bc186fdb8ffe6a82094b511541a3` | [50516608253](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50516608253), [50516605595](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50516605595) | Queued at documentation update | Await exact-head Windows/Linux/macOS results; inspect fresh Windows artifact; then user repeats the same two-input Import workflow. PR remains draft. Private fixture CI still requires `ARCGIS_FIXTURES_TOKEN`. |
