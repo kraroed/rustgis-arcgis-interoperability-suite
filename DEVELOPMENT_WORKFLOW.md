@@ -76,6 +76,8 @@ Maintain a concise live register in progress updates and project notes. For ever
 
 | Unified ArcGIS Import PR #5 — documentation/provenance synchronization | `95f8c192228a7beeea8d179d5e6aa2e5b4f37726` | [50512211782](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50512211782) | In progress | Documentation-only follow-up to the code head `34698a4c1647d9ee9b7171017e8fb6f2185995fb`, which passed run 50511679413. No implementation files changed after that tested code head. Await exact PR-head CI before closing the documentation gate. |
 
+| Unified ArcGIS Import PR #5 — user desktop acceptance of selective PPKX Inspect | `95f8c192228a7beeea8d179d5e6aa2e5b4f37726` | [50512211782](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50512211782) | Inspect passed on real fixture | User installed the supplied Windows test artifact 17319865062 (inner `.rgplugin` SHA-256 `fb877856b3144bedbc91c524d5e4be8e03a0bdb9338917053b4b32e727dd20c8`) and reported `Completed — Inspected Make_a_layout.ppkx: 113 resource file(s) found.` Latest branch CI passed all three platforms. This closes the Inspect desktop gate only; explicit Extract, dataset verification, and reconstruction remain separate. Private-fixture CI is still skipped pending `ARCGIS_FIXTURES_TOKEN`. |
+
 Update or remove entries when their status changes. A passed companion-repository run does not satisfy a separate core or end-to-end acceptance gate. The superseded PPKX inventory run [50227546572](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50227546572) is not evidence for the current head.
 
 
