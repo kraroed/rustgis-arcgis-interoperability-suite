@@ -350,3 +350,10 @@ The previous exact-head run [50456338406](https://github.com/kraroed/rustgis-arc
 Fix commits: `e79d335f0ca153da213849bb04775af89ea848cf` and `1e9a625d29f58dc5d26c46c3c7b11638746e3ac3`. Current PR #5 head is `1e9a625d29f58dc5d26c46c3c7b11638746e3ac3`; exact-head cross-platform CI run [50456860150](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50456860150) is queued. Do not treat the earlier Windows-only pass as cross-platform validation, and do not package, install, merge, or release until the new run and Windows artifact inspection pass.
 
 Feature-dataset policy clarification: a complete native catalog with exactly one bare dataset-name match is eligible for loading, but the plan flags the unverified parent association because the catalog does not expose the parent. Exact qualified paths are accepted when returned; duplicate bare names and incomplete/truncated catalogs remain ambiguous or unverified. This is a documented fidelity limitation, not a reason to reject every unique bare-name match.
+
+
+### Nested APRX group-parent fixture correction — 2026-12-19
+
+The follow-up exact-head CI run [50456860150](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50456860150) confirmed the prior syntax error was fixed, and all three platforms passed converter builds, helper protocol tests, and the preserved package importer tests. Linux and macOS then exposed one remaining planner-test fixture error: the child reference's `parent_layer_object_path` incorrectly pointed to the child's path rather than the group's path. The production parent lookup correctly returned no parent for that inconsistent fixture. The fixture now points to the group's exact `layer_part` + `layer_object_path`; no production behavior was weakened.
+
+Correction commit: `2e6508137245dc412370e23828d64029fb234448`. PR #5 remains draft. Exact-head CI run [50457171899](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50457171899) is queued. Do not treat run 50456860150 as passing; it failed the same planner test on Linux and macOS. Package inspection and desktop acceptance remain blocked on the corrected head.
