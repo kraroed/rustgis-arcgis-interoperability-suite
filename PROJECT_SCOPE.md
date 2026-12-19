@@ -618,3 +618,10 @@ Correction commit: `2e6508137245dc412370e23828d64029fb234448`. PR #5 remains dra
 A further API check against the exact RustGIS `v0.11.0` tag confirms the engine command surface declares `table.remove table` (alongside `info.project` and `layer.addData`). The command surface and engine/UI test code exercise `table.remove` with a table name. This corrects the earlier assumption that no table-removal command had been found. It provides a candidate cleanup operation for temporary project-level tables created during staging.
 
 This is API-surface/source-test verification, not yet an end-to-end plugin transaction test. Before using it in the importer, verify exact name resolution, behavior with duplicate table names, undo/redo interaction, and cleanup after partial import failure. Since tables are project-global rather than map-local, stage only uniquely named importer-owned tables, snapshot the pre-existing table inventory, and remove only tables positively identified as created by the current import attempt. Never delete a pre-existing table to make a name available. No executor is implemented yet.
+
+
+### Corrected APRX preview CI and package verification — 2026-12-19
+
+Unified importer PR #5 head `2e6508137245dc412370e23828d64029fb234448` passed the complete Linux, Windows, and macOS workflow in [run 50457171899](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50457171899). The Windows `.rgplugin` artifact `17297352270` was inspected; the archive passed ZIP CRC validation and includes the planner module, manifest command, and Windows converter binaries. These checks validate CI and package structure only. They do not claim desktop installation, runtime execution, live FileGDB reads, or native project reconstruction.
+
+The PR remains draft and unmerged. The next implementation milestone is an append-only reconstruction engine with explicit transaction boundaries, safe rollback of importer-owned resources, and tests proving pre-existing project content survives failures. ArcGIS Pro, ArcPy, and Esri licensing remain prohibited as primary-workflow prerequisites.
