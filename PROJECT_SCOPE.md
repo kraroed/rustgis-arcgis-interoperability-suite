@@ -458,7 +458,7 @@ The direct extracted-FileGDB handoff must use `layer.addData` with `path` set to
 
 The read-only Verify Extracted Project Data command now supports batches of up to 64 distinct in-package FileGDB workspaces. The user can run the first batch with offset 0 and use workspace_catalog_next_offset from the report to request the next batch. The command rejects negative, fractional, boolean and nonnumeric offsets; it still returns aggregate-only counts and never modifies the current project. Separate batch reports are not automatically merged. Tests cover first and subsequent batches and invalid offsets.
 
-Validated code head `42a6c5d999b1d5707a2e708931e77c39391ef920` passed exact-head CI run `50453347326`. Batch-enabled Windows artifact `17295712420` was inspected and contains both APRX modules plus the numeric `workspace_offset` form. Current PR head `a7012f95d0f7efbcdde378cb280ed35bef89e5a5` contains documentation-only updates. No desktop installation, live FileGDB catalog read, map reconstruction or fidelity acceptance has occurred.
+Validated code head `e5eb62cc114fd285bc2288405438a8728e1a273e` passed exact-head CI run `50453948232`. Batch-enabled Windows artifact `17295628539` was inspected and contains both APRX modules plus the numeric `workspace_offset` form; SHA-256 `b70635c2942dc8ed1712a295a190d45ed0aec357ffd8f1746df2242d7bf12489`. Current PR head `a7012f95d0f7efbcdde378cb280ed35bef89e5a5` contains documentation-only updates. No desktop installation, live FileGDB catalog read, map reconstruction or fidelity acceptance has occurred.
 
 
 ### Batched native FileGDB catalog verification — 2026-12-19
