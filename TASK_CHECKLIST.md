@@ -509,7 +509,9 @@ Complete this section at the beginning of every new conversation about the RustG
 - [x] Added privacy-preserving real-fixture extraction tests for the private PPKX repository.
 - [x] Added conditional private-fixture checkout to unified cross-platform CI; skipped fixtures are explicitly not a pass.
 - [x] Updated importer README and PROTOTYPE_STATUS.md to record the regression and limits.
-- [ ] Confirm private fixture checkout and actual test execution in exact-head CI run 50510095346 (head e358c1c31bab8e2842f7bd77256449f1cec871c4).
+- [x] Exact-head CI run 50510095346 passed Windows/Linux/macOS; the synthetic nested FileGDB extraction regression passed (57 passed, 2 skipped, 1 warning per platform).
+- [x] Windows artifact 17318627195 passed ZIP integrity inspection; inner .rgplugin SHA-256 dcb07854cd9ac6183e22bb156f3442a20572c74d798c30f598e311c66fd863de; 20 entries and 15/15 Python files compile.
+- [ ] Configure the unified repository's ARCGIS_FIXTURES_TOKEN Actions secret and rerun exact-head CI. Both real-fixture tests were skipped on all platforms because the secret is missing; this is not acceptance.
 - [ ] Reproduce and fix the real-fixture extraction failure without weakening path/archive safety.
 - [ ] Add regression coverage for the demonstrated failure and rerun exact-head Windows/Linux/macOS CI.
 - [ ] Inspect the new Windows .rgplugin and verify runtime module/package contents.
