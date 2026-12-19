@@ -101,7 +101,7 @@ Keep statements evidence-based. A pending or approval-blocked workflow must rema
 This is the agreed development practice, not an always-on monitoring service. Do not imply that CI is watched continuously or checked in the background between conversations. Check runs when actively working, at natural checkpoints, and whenever the user asks for a status update.
 
 
-| PPKX project model | Embedded .aprx file(s) are the authoritative project definitions; standalone .lyrx and .mapx files are optional extras and are not expected for every layer/map. Inventory every APRX compatibility variant; do not flag absent standalone files as missing. Full dependency parsing must target APRX via a supported route, not undocumented SQLite tables. |
+| PPKX project model | Embedded .aprx file(s) are the authoritative project definitions; standalone .lyrx and .mapx files are optional extras and are not expected for every layer/map. Inventory every APRX compatibility variant; do not flag absent standalone files as missing. Full dependency parsing must target APRX CIM XML/JSON and project relationships through the bounded license-free parser, not undocumented SQLite tables. |
 
 
 ## Mandatory governance preflight
