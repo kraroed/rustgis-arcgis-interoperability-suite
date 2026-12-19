@@ -276,3 +276,18 @@ Current unified PR #5 head `9037e35747df1b3b46d99eeaf0469d4fdd060475`; exact-hea
 Unified ArcGIS Import PR #5 now adds a command-form workflow, `Verify Extracted Project Data`, which accepts the extracted PPKX folder and calls RustGIS `info.fileLayers` through the process-plugin command API. It uses the host's native FileGDB catalog reader (with the native command's supported GDAL fallback), batches one catalog read per distinct in-package workspace, and compares referenced dataset names exactly. For a CIM feature dataset, a bare matching dataset name is deliberately **not** counted as verified; only an exact qualified `feature-dataset/dataset` catalog name is accepted. Missing, unresolved, truncated, unsupported and catalog-read-failure cases are reported separately as aggregate counts. Names and paths are not serialized. The command does not add layers or convert data.
 
 The command uses the plugin's existing `files` permission and `commands[].form` folder picker, available in the published RustGIS v0.11.0 plugin contract. Synthetic regression tests cover exact matches, missing datasets, feature-dataset false-positive prevention, and qualified feature-dataset matches. Current PR head `9037e35747df1b3b46d99eeaf0469d4fdd060475` is under Windows/Linux/macOS CI [run 50452468983](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50452468983); CI is not yet complete. No live RustGIS execution of the command has been performed.
+
+
+### Published v0.11.0 FileGDB catalog and append-only project import APIs — 2026-12-19
+
+Rechecked the exact published release commit 277d8b3f0a659a79931e0eb1a58276c92b3691a7, not just upstream main:
+
+- info.fileLayers is present with Effect::Files. Its FileGDB branch calls rustgis_data::filegdb::list and returns the catalog's layer/table names (count, layers, and optional rasters) without opening or modifying the project.
+- layer.addData is present with Effect::Files; its FileGDB path uses RustGIS's native filegdb::read_dir reader. It can stage supported feature classes/tables without ArcGIS Pro or Esri components.
+- map.save writes a native .rgismap file; map.import accepts .rgismap, .rgis, or .rgispkg and appends maps to the current project. It does not replace the project.
+- style.import accepts native layer/map/project files and extracts renderer/label styles from their feature layers.
+- layout.save writes .rgislayout; layout.import accepts .rgislayout and appends the layout.
+- layer.remove has no additional effect permission, so a process plugin can remove temporary staging layers after saving map files. These operations can use the existing files permission; no broad edit permission or project-replacement command is needed.
+- The plugin policy explicitly prohibits plugins from replacing the current project. The correct workflow is therefore append-only: stage supported data with native FileGDB commands, save native map files, remove temporary layers, then call map.import/style.import/layout.import. The plugin must not call project.open or project.openText.
+
+This confirms an in-scope native handoff path for the next reconstruction milestone on the user's published v0.11.0 baseline. The current unified PR #5 implements graph inspection and read-only catalog verification only; native map/layout reconstruction is not yet implemented or desktop-tested.
