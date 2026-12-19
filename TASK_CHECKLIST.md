@@ -516,3 +516,18 @@ Complete this section at the beginning of every new conversation about the RustG
 - [ ] Add regression coverage for the demonstrated failure and rerun exact-head Windows/Linux/macOS CI.
 - [ ] Inspect the new Windows .rgplugin and verify runtime module/package contents.
 - [ ] User installs and retests Inspect ArcGIS Project Package in RustGIS Desktop; record exact version and result.
+
+## Selective APRX inspection and nested FileGDB failure — 2026-12-19
+
+- [x] Trace the user-reported Inspect failure to the adapter's full-package temporary extraction call.
+- [x] Change Inspect to materialize only embedded APRX files, not every FileGDB component.
+- [x] Create empty placeholders for exact in-package FileGDB workspace roots so graph resolution can still classify package membership.
+- [x] Preserve full archive preflight and explicitly report that workspace placeholders do not verify datasets.
+- [x] Add a synthetic adapter regression proving Inspect does not call full extraction and does not materialize a nested FileGDB component.
+- [x] Add a privacy-preserving real-fixture inspection test that discovers private PPKX files without embedding their names in public code.
+- [x] Pass the private fixture directory into the unified test suite only when the repository secret is available.
+- [ ] Complete exact-head Windows/Linux/macOS CI run 50511226846 on head 4daf653881e3b50ddab00e9a228eee84216c9dd3.
+- [ ] Configure ARCGIS_FIXTURES_TOKEN in the unified repository and execute real-fixture APRX inspection tests; skipped tests are not passes.
+- [ ] Download and inspect the new exact-head Windows artifact after CI passes.
+- [ ] User installs and retests Inspect ArcGIS Project Package in RustGIS Desktop; record the exact artifact and result.
+- [ ] Validate explicit full Extract against the real PPKX fixtures separately; this selective Inspect change does not prove full extraction.
