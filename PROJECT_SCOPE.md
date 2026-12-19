@@ -486,3 +486,10 @@ Unified PR #5 code head `e5eb62cc114fd285bc2288405438a8728e1a273e` passed Window
 ### Ambiguity-aware verifier evidence — 2026-12-19
 
 Unified PR #5 code head `e5eb62cc114fd285bc2288405438a8728e1a273e` passed Windows/Linux/macOS CI run 50453948232, with 13 helper tests and 24 unified plugin tests per platform. Its Windows `.rgplugin` artifact 17295628539 was inspected (SHA-256 `b70635c2942dc8ed1712a295a190d45ed0aec357ffd8f1746df2242d7bf12489`); it contains both APRX modules, the adapter, batched verifier and ambiguity reporting, and all 12 Python sources compile. The latest branch head `4f3eefbbfeae8291a3d5388ddbc3be4f6ee8a5ee` is documentation-only beyond that tested code and is in exact-head CI run 50454291853. No desktop install or live native catalog verification has occurred.
+
+
+### Ordered APRX map/layer/table graph port — 2026-12-19
+
+Unified draft PR #5 now ports the standalone APRX graph's ordered `map_layer_references` and `map_table_references`. Each layer record carries map identity, layer order path, nesting depth, parent layer relationship, exact resolved CIM layer object, resolution status, and associated data-source indexes. The resolver follows direct CIMMap references and nested group/subtype layer collections, and supports inline layer objects. Standalone table references are associated with their owning map and data-source indexes. Sanitized summaries expose counts/statuses only; raw CIM object references and project names remain internal to conversion logic.
+
+The code and regression tests were ported from standalone PR #3 head `107b0348cb6551d024c2d2c5ebed7104a3486227` into unified PR #5 commits `a0756e8b11d5529c6d43a87393d91124458727ba` and `b5e134fc3bc151b83a5cd180c9b7ff7828c95df4`. Exact unified CI run `50454347341` was pending/in progress. Next step is to join ordered layer references to exact source records and reject duplicate/ambiguous dataset selection before invoking RustGIS `layer.addData`. Group hierarchy preservation, source-to-dataset matching, CRS/camera conversion, renderer/label mapping, and layout reconstruction remain open. No desktop import or conversion fidelity is claimed.
