@@ -579,3 +579,18 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [ ] If extraction succeeds, inspect the destination tree and separately verify FileGDB dataset readability.
 - [ ] Configure private fixture CI token and run real-package tests; skipped private-fixture tests are not acceptance.
 - [ ] Keep PR #5 draft until desktop extraction and remaining acceptance gates pass.
+
+
+## Follow-up PPKX thumbnail containment fix — CI and artifact acceptance — 2026-12-19
+
+- [x] Cross-platform CI passed on regression-test commit `7dbdfdc79088bc186fdb8ffe6a82094b511541a3`: [run 50516605595](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50516605595).
+- [x] Windows preserved package importer suite: 61 passed, one expected duplicate-member warning.
+- [x] Windows unified plugin foundation: 50 passed, one skipped private real-fixture inspection test.
+- [x] Windows helper protocol: 13 tests ran; five POSIX-only fixtures skipped and Windows process-tree tests passed.
+- [x] Windows, Linux, and macOS converter builds, plugin checks, and packaging completed successfully.
+- [x] Downloaded and integrity-checked Windows artifact `17320853753`; outer ZIP SHA-256 `ed31c6470cc48416d7ceaf2853693896b17eb891bc842a59a9eee8c48230636e`; inner plugin SHA-256 `d1126d0029c48cbdddc09948b290823ccaebe88770949e12d61a49254474e93b`.
+- [x] Confirmed 20 inner package entries and successful compilation of all 15 Python modules; manifest requires RustGIS 0.11.0 and only the `files` permission.
+- [ ] User installs the newly verified Windows artifact and repeats the two-input Import ArcGIS Project Package workflow with `Make_a_layout.ppkx` and a newly empty destination.
+- [ ] If extraction succeeds, inspect extracted members and separately verify FileGDB dataset readability.
+- [ ] Configure `ARCGIS_FIXTURES_TOKEN` and run private real-fixture CI; current skipped fixture test is not acceptance.
+- [ ] Keep PR #5 draft until desktop extraction and remaining acceptance gates pass.
