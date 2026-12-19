@@ -78,3 +78,15 @@ A task may be useful and complete as an implementation step while acceptance rem
 - [ ] User desktop acceptance and real-world conversion/fidelity report.
 
 The standalone graph analyzer's sanitized fixture counts are documented in PPKX_DEPENDENCY_ANALYSIS.md. Two unreachable CIM parts per fixture are not assumed unused. The native source-verification command checks catalog names only; it does not load or convert datasets.
+
+
+### Unified graph and source-verification package — 2026-12-19
+
+- [x] Unified PR #5 exact head ba16550fcaf2045caa7709d58d9e277b5fb59c99 passed Windows/Linux/macOS CI run 50452878790.
+- [x] Windows .rgplugin artifact 17295516504 downloaded and verified; inner package SHA-256 15611e05b58db0fc1205316e12adfdbbec70924f8a52c7245fd03647319a847f.
+- [x] Verified package includes aprx_reader.py, aprx_graph.py, package adapter, and verify-extracted-data command; all 12 packaged Python files compile.
+- [ ] Install in RustGIS desktop and run Verify Extracted Data against the extracted private fixtures; live native catalog verification is still pending.
+- [ ] Implement append-only map/layout reconstruction through map.import, style.import, and layout.import.
+- [ ] Validate layer data, supported symbology, layouts, and conversion fidelity in desktop.
+
+The new artifact is a structural inspection and source-catalog verification build, not a complete APRX project converter. PR #5 remains draft and unmerged.
