@@ -296,3 +296,14 @@ project reconstruction, or fidelity acceptance is claimed.
 - [ ] Convert supported symbology and validate desktop conversion fidelity.
 
 No project data is loaded by the plan builder. No desktop acceptance is claimed.
+
+
+Planner packaging follow-up (2026-12-19): the .rgplugin packager now explicitly
+requires `arcgis_import/aprx_import_plan.py`, rather than relying only on the
+recursive Python-source inclusion rule. This makes omission a hard packaging
+failure. Current unified PR #5 head is
+`598b00021f12314871c3a6eebdc4af7ddd77443a`; exact-head cross-platform CI is
+pending at
+[50455997519](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50455997519).
+Earlier rapid-push runs were cancelled by the workflow concurrency policy and
+are not passing evidence.
