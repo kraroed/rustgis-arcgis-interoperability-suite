@@ -688,3 +688,8 @@ A pure schedule builder now exists in the unified importer branch. It turns a fu
 ### Nested group schedule correction — 2026-12-19
 
 The validation-only APRX schedule now represents nested group parenting with explicit symbolic `group.setParent` operations after group creation, keyed by stable CIM identities, and rejects cyclic parent graphs. This is not runtime execution: numeric RustGIS IDs are not resolved, no mutation command is called, and no rollback has been tested. Empty groups and mixed sibling ordering remain fidelity risks. Keep execution disabled pending exact-head CI, a mockable transaction runner with failure injection, and RustGIS desktop validation.
+
+
+### FileGDB Add Data partial-result constraint — 2026-12-19
+
+RustGIS v0.11.0 `layer.addData` may return a combined `layers`/`tables` response after multiple FileGDB reads. Individual failures can be reported while other datasets are still added, so a successful command response is not sufficient evidence that the requested catalog item was the only resource created. Any future runner must diff full `info.project` inventories before and after every add, accept only the exact expected new layer/table IDs, treat partial or extra results as transaction failure, and roll back importer-created resources only. This behavior is source-audited in `crates/engine/src/cmd/layer.rs` at RustGIS tag `v0.11.0`; live runtime confirmation remains required.
