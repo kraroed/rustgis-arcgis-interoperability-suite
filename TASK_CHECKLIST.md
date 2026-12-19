@@ -334,3 +334,10 @@ No native maps/layers/tables are created yet. This preview is not project
 reconstruction, feature loading, geometry/field validation, or fidelity
 acceptance. The primary workflow remains independent of ArcGIS Pro, ArcPy and
 Esri licensing.
+
+
+Final preview completeness guard: the plan preview now reports partial when any
+embedded APRX cannot be parsed, rather than allowing the remaining readable
+projects to make the whole preview appear ready. It reports total, readable,
+and unsupported project counts separately. Unified PR #5 code head is now
+`3fed1aaad03ef8743b5fbce3c0030307f27ff11c`; exact-head CI is pending.
