@@ -112,3 +112,60 @@ At the start of **every new conversation** about this suite, and before resuming
 6. Complete the applicable pre-work checklist before editing code, requesting user testing, or making a status claim. If essential documentation or repository evidence cannot be accessed, say so and do not guess.
 
 This is a **per-conversation gate**, not a one-time onboarding step. Conversation memory is a reminder only; the repository documentation and live repository state are authoritative. Do not ask the user to repeat information that is already available in the documented project repositories or supporting fixture repositories.
+
+## 11. Cross-repository rules consolidated from the full project audit
+
+The following controls apply across the unified plugin, preserved converter repositories, RustGIS core work, and private fixtures. They supplement (and do not weaken) the rules above.
+
+### 11.1 Repository boundaries and source provenance
+
+- The unified `kraroed/rustgis-arcgis-import` repository is the intended installable product. Standalone style, layout, and project-package repositories remain preserved source histories/reference implementations unless an explicit documented maintenance decision changes that policy.
+- During initial consolidation, treat source repositories as read-only references. Do not rewrite, delete, archive, repurpose, or independently release them as part of unified-plugin work without an approved and documented decision.
+- Pin exact source revisions used by the unified plugin. Update `SOURCE_PROVENANCE.md` whenever a source revision is intentionally changed; preserve relevant regression tests and record why the pin changed.
+- Discover supporting repositories from the master architecture, provenance records, and fixture references; do not rely on a hard-coded list or assume all relevant data is in the active repository.
+
+### 11.2 Separate acceptance stages; never overstate import completion
+
+- Treat archive inventory, safe extraction, project/APRX parsing, dependency resolution, source-data verification, individual resource conversion, native project reconstruction, and visual/fidelity acceptance as distinct capabilities and acceptance gates.
+- Successful inspection or extraction is not successful project import. A parsed graph is not proof that its datasets load. A generated native file is not proof of visual fidelity.
+- Do not mark a milestone accepted merely because code compiles, automated tests pass, a package artifact exists, or the plugin installs. Apply every relevant phase gate in `PROJECT_SCOPE.md`.
+- Preserve original source resources for unsupported content and recovery. Reports must distinguish preserved, converted, approximated, skipped, missing, unsupported, and failed items, with actionable warnings.
+
+### 11.3 Private fixture and artifact privacy
+
+- The ArcGIS fixture repository is private test material. Never commit fixture files or disclose their contents, project/item names, paths, connection strings, credentials, or raw CIM in logs, reports, screenshots, or downloadable artifacts.
+- Use sanitized aggregate reports for CI artifacts. Verify privacy properties before sharing or retaining artifacts.
+- If a workflow conditionally checks out private fixtures and the required token is absent, fixture-dependent tests that are skipped are **not executed and are not a pass**. Record the missing prerequisite and keep real-fixture acceptance pending.
+- A synthetic-fixture pass must not be described as a real-world fixture pass. State exactly which fixture classes ran and which were skipped.
+
+### 11.4 Compatibility and optional bridges
+
+- Review RustGIS releases on the weekly cadence in `PROJECT_SCOPE.md`, and sooner when a change may affect plugin APIs or target behavior. Distinguish published releases from unreleased upstream source commits; an upstream capability is not available to users until it is in a supported published release and validated.
+- Record the exact RustGIS release/version and source revision used for each compatibility assessment. Reassess whether native RustGIS capabilities make plugin code redundant before implementing or retaining a duplicate.
+- Optional ArcGIS Pro/ArcPy bridge code may exist only as a genuinely optional migration aid. It must never be required, bundled as a prerequisite, silently invoked, or used to block/replace the license-free primary workflow.
+- RustGIS core changes are exceptional: first prove a native limitation through the capability audit, keep the change narrowly scoped to interoperability, develop it in the user's existing fork, and consider upstream contribution. Do not modify core for convenience.
+
+### 11.5 Archive safety and non-destructive behavior
+
+- Validate all archive members before writing; reject traversal, absolute/drive paths, unsafe names, symlinks, collisions, and resource-limit violations. Recheck resolved destinations and do not weaken containment checks to make a fixture pass.
+- Require a new or empty extraction destination where specified. Never overwrite user data silently; where replacement is supported, require confirmation and a recoverable backup.
+- Keep source files read-only. Treat package-internal paths such as nested FileGDB members as legitimate only when they remain contained and pass all other validation.
+
+### 11.6 User-facing workflow and platform boundaries
+
+- Keep one coherent ArcGIS Import tab with focused workflow groups. Avoid disconnected or confusing popups where an integrated workflow is feasible.
+- Target the RustGIS desktop/process-plugin contract. Do not assume QGIS, RustGIS Web, or iOS is part of the supported plugin runtime unless the authoritative scope is explicitly changed.
+- Make workflow boundaries, prerequisites, supported content, and next actions clear to users. Do not label extraction or inventory as full import.
+
+### 11.7 Required session-start evidence
+
+- The session-start gate in Section 10 must run before any project-specific status claim, recommendation, code edit, test request, or release action—not merely before code changes.
+- The startup report must identify the repositories and documents actually reviewed, their branch/ref and current commit SHA, active PR/branch heads, latest relevant CI run(s), artifact state, RustGIS release/source version checked, latest user test evidence, and unresolved blockers.
+- The repository set is discovered from current master documentation, source provenance, active work, and supporting fixtures. Include all relevant repositories, not just the active implementation repository.
+- If a required document, private fixture reference, repository, or live GitHub state cannot be accessed, mark that gate blocked and state what is unavailable. Do not silently substitute memory, stale conversation notes, or an unrelated branch.
+- The startup report is evidence of the gate; a statement such as "I remember the project" or "I reviewed it" without repository-specific evidence does not satisfy it.
+
+### 11.8 No undocumented progress
+
+"No undocumented progress" is a mandatory completion condition. Every meaningful implementation, fix, discovery, limitation, test result, compatibility review, artifact change, and user test must be recorded in the same work cycle in the affected module documentation and applicable master records. Do not defer documentation to a later session. A task is not complete until its documentation and checklist are synchronized.
+
