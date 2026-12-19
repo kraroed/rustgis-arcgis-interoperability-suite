@@ -439,3 +439,10 @@ A closer read of RustGIS v0.11.0 command implementations confirms the exact resp
 - `map.move` uses a zero-based target index and adjusts the active-map index when the map moves.
 
 Implementation consequence: capture map names and table IDs before any mutation; create each map in isolation; add only selected datasets; create groups using captured layer IDs; capture each returned group ID; establish nesting using group IDs; verify the final inventory; and roll back by removing only transaction-created tables and whole staging maps. Do not call `group.remove` for rollback. Keep map ordering and group sibling ordering behind explicit verification tests. This remains source-audited design; no executor or desktop runtime validation exists yet.
+
+
+### APRX execution-schedule prototype — 2026-12-19
+
+The current unified PR #5 branch now contains `arcgis_import/aprx_import_executor.py` with a pure `build_execution_schedule` function and focused tests. It validates a ready append-only plan, requires stable CIM map/layer/group/table keys, rejects unverified sources and path traversal outside the extracted package, orders data-layer additions before group creation, and deduplicates project-global table sources. The schedule explicitly reports `execution_enabled: false`; it does not call RustGIS commands or mutate the project.
+
+Review found an important remaining gap before any execution work: nested group parentage is validated but the schedule does not yet emit the required `group.setParent` operations. Mixed sibling order, empty groups, map-tab order, actual returned RustGIS IDs, table inventory diffs, and rollback also remain unverified. Next work is to correct and test the symbolic group-operation schedule, then separately implement a mockable transaction runner with injected failures. Do not expose an execution command or enable execution yet. Current PR #5 head is `d19cbcb21ae75bb0dbbb87b8967667a77e3c6252`; exact-head CI runs `50459071551` and `50459067707` are in progress. Earlier successful package evidence at `d78d0a18f96225ec1847ceba888d79e9a0844cea` does not validate this newer head.
