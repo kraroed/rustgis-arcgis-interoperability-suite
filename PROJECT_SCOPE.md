@@ -698,3 +698,8 @@ RustGIS v0.11.0 `layer.addData` may return a combined `layers`/`tables` response
 ### APRX mixed outline order and empty-group limitation — 2026-12-19
 
 The symbolic schedule now places top-level and nested groups relative to the next mixed sibling via `group.setParent` and stable node keys. Empty groups cannot serve as `before` anchors in RustGIS v0.11.0, so the scheduler refuses a sequence that requires such an anchor instead of silently producing a wrong outline. This is still validation-only and has not been run against a live project. Exact sibling order, empty-group support, and transaction rollback remain gated.
+
+
+### APRX schedule validation hardening (2026-12-19)
+
+The importer schedule builder now rejects malformed layer/group sibling-order paths before deriving mixed-outline placement. Order paths must be arrays of non-negative integer indexes; a focused regression test covers malformed input. The previous exact-head run 50460060188 passed all three platforms, but this hardening is newer and requires its own exact-head CI. The preview remains read-only and the schedule remains non-executing. Native transaction execution, resource inventory diffing, rollback, and RustGIS desktop fidelity remain future gates.
