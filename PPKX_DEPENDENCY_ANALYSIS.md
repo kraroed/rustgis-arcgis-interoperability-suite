@@ -462,3 +462,28 @@ The command and its mocked host-response regression tests are in unified draft P
 Unified ArcGIS Import draft PR #5 adds the `Verify Extracted Project Data` command for a user-selected extracted PPKX folder. It builds the local APRX graph, groups exact in-package FileGDB workspaces, and calls RustGIS `info.fileLayers` from a process-plugin command to read each workspace's native catalog. It compares dataset identifiers without fuzzy/basename matching. For a connection naming a feature dataset, only the exact qualified `feature-dataset/dataset` catalog name is accepted; a matching bare dataset name is counted as unverified because `info.fileLayers` does not expose parent feature-dataset paths separately. Missing names, unresolved workspaces, non-FileGDB connections, truncated catalogs, and catalog failures remain distinct in aggregate reports. No names, paths, connection strings or raw CIM are emitted.
 
 Synthetic tests cover exact match, absent dataset, feature-dataset false-positive prevention, and exact qualified feature-dataset match. Current unified PR #5 head `9037e35747df1b3b46d99eeaf0469d4fdd060475` is under all-platform CI [run 50452468983](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50452468983). This is source-level implementation only until exact-head CI passes and the command is exercised in RustGIS desktop. It verifies FileGDB catalog names only; it does not read the actual feature records or add layers to maps.
+
+
+## 2P. APRX object graph and data-source inventory — 2026-12-19
+
+Standalone importer draft PR #3 code head d94127f4faaa0ee965bf5d697b5982fb6fe5b691 passed 35 tests and sanitized real-fixture inventory in runs 50451573613 and 50451576640. Artifact 17294746972 contains two aggregate JSON reports and no project/item names, member paths, workspace paths, connection strings, dataset names, or raw CIM.
+
+| Aggregate | Fixture 1 | Fixture 2 |
+|---|---:|---:|
+| Recognized project roots | 2 | 2 |
+| Map objects | 4 | 2 |
+| Layout objects | 2 | 0 |
+| Layer objects | 14 | 75 |
+| Standalone tables | 0 | 14 |
+| Reachable CIM parts | 22 | 93 |
+| Unreachable CIM parts | 2 | 2 |
+| Unique part graph edges | 54 | 209 |
+| Data connections | 4 | 86 |
+| FileGDB workspaces resolved inside package | 4 | 84 |
+| Other connection types | 0 | 2 |
+
+CIMPATH references: fixture 1 — 64 parsed CIM parts, 22 other package resources, 2 missing, 2 invalid; fixture 2 — 237 parsed CIM parts, 80 other package resources, 0 missing, 4 invalid. Reachability is structural traversal from recognized CIMProject/CIMGISProject roots through CIMPATH part references; the two unreachable parts are not assumed unused. A resolved FileGDB workspace only confirms that the exact directory exists inside the package; it does not prove each named feature class/table exists.
+
+Unified ArcGIS Import PR #5 ports the graph analyzer and adds a read-only verify-extracted-data command that queries the published RustGIS v0.11.0 info.fileLayers native catalog API. It compares dataset names without basename guessing. Because info.fileLayers does not expose parent feature-dataset paths, a bare-name match for a source with a feature-dataset context is reported as unverified unless the catalog returns a qualified name. The command does not load feature records or convert layers. Exact-head CI is in progress on unified PR #5 head 9037e35747df1b3b46d99eeaf0469d4fdd060475, run 50452468983. The .rgplugin is not accepted for this newer graph/verification code until that run passes and the packaged reader, graph module, and command manifest are verified.
+
+The next native reconstruction route is append-only: use layer.addData/map.save to stage native FileGDB-backed layers, then map.import/style.import/layout.import to append converted objects. This avoids the plugin-prohibited project-replacement path. No actual native catalog match, desktop import, or conversion fidelity has yet been demonstrated.
