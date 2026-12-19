@@ -377,3 +377,8 @@ Standalone importer draft PR #2 current head `a23824630cb637b79552f0dbcec44060e7
 ### Unified ArcGIS Import CIMPATH resolver integration (2026-12-18 local)
 
 The exact archive-root CIMPATH resolver validated in standalone importer PR #2 has been ported into unified ArcGIS Import draft PR #5. The unified adapter now exposes aggregate CIM-part, other-resource, missing, and invalid target counts, and the unified regression fixture covers both a map/layer CIM part and a non-CIM binary resource. Parser regression tests have been ported. Current unified PR #5 head `eecdc0edfd6463d14c10764ebb50dacb529d0f7f` is under exact-head cross-platform CI [run 50450370734](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50450370734). This integration is not accepted until Windows, macOS, and Linux checks plus `.rgplugin` artifact verification pass. It remains structural inspection, not project reconstruction or conversion. Keep the PR draft.
+
+
+### Unified APRX resolver CI refresh (2026-12-18 local)
+
+The current unified ArcGIS Import PR #5 head is `08a96b1bbfa5210dee9acbd02e2d9a305b9df5b0`. It contains the exact CIMPATH resolver port, target-category report aggregation, and a non-CIM resource regression test. Cross-platform CI [run 50450405594](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50450405594) is active on Windows, Linux, and macOS after the workflow was updated to include feature/stacked branches. Earlier attempts were cancelled and are not acceptance evidence. Keep PR #5 draft until all required jobs and package artifact verification pass.
