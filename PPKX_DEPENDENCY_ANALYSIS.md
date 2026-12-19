@@ -277,3 +277,21 @@ The extraction function was also hardened to reject a symlink destination, an ex
 The same CI run regenerated and uploaded sanitized inventories. Artifact `sanitized-ppkx-inventories` (ID `17293766180`, 1,108 bytes) was downloaded and inspected; it contains exactly `fixture_1.inventory.json` and `fixture_2.inventory.json`, with privacy flags confirming no member paths, source paths, connection strings, or package contents. Aggregate counts remain 113 and 518 entries respectively.
 
 **Evidence boundary:** this establishes full-member extraction and inventory/size agreement for the two private real-world PPKX files in Ubuntu GitHub Actions. It does not verify Windows extraction behavior, APRX interpretation, map/layer/layout reconstruction, external dependency resolution, unified plugin runtime, RustGIS installation, or conversion fidelity. PR #1 remains draft; do not merge or release without user approval.
+
+
+## 2F. License-free APRX CIM reader prototype — 2026-12-19
+
+A bounded, read-only native APRX reader has been added to draft standalone importer PR #1. It does not invoke ArcGIS Pro, ArcPy, the ArcGIS Pro SDK, or any Esri runtime. It uses Python's standard library to read ZIP-contained CIM XML/JSON parts, normalize XML/JSON object keys, count CIM object types, and inspect CIMPATH references. It rejects non-ZIP APRX files, unsafe archive paths, symlink members, duplicate normalized CIM-part names, oversized parts/archives, and XML entity declarations. Reports contain aggregate counts only; member names, item names, paths, connection strings, and CIM payloads are excluded.
+
+The MIT-licensed [uhsear/cimscan](https://github.com/uhsear/cimscan) was examined as a research lead. Its README documents APRX XML and JSON generations and a standard-library-only approach. The current importer reader is independently written; no cimscan source is copied or installed as a dependency. The [Esri CIM specification](https://github.com/Esri/cim-spec) supplies the public object-model reference.
+
+**Real-fixture evidence:** exact tested importer head `e5be03ce97c04d467da89dc9a1e776a95badeba8` passed [CI run 50448997473](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50448997473). The run reported **18 pytest tests passed**, extracted both private PPKX fixtures, inspected all four embedded APRX files, and uploaded sanitized artifact [17293797535](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50448997473/artifacts/17293797535). The artifact was downloaded and checked: exactly two JSON inventory files, no private member paths/project names/source paths/connection strings, and aggregate CIM object counts only.
+
+| Private fixture | APRX files recognized | CIM parts | XML parts | JSON parts | Maps | Layouts | Layer objects | Standalone tables | CIMPATH refs | Unresolved refs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fixture 1 | 2 | 24 | 12 | 12 | 4 | 2 | 14 | 0 | 90 | 26 |
+| Fixture 2 | 2 | 95 | 48 | 47 | 2 | 0 | 75 | 14 | 321 | 84 |
+
+All four APRX files were recognized as containing CIM parts. The XML/JSON mix is confirmed in both supplied real-world package fixtures. The unresolved-reference counts are intentionally visible; they mean the reader has not yet established the full project graph. The counts are not proof that all unresolved references are broken: some may target non-CIM package resources or require source-part-relative resolution. The next task is to classify reference targets, implement the project index/relationship model, and verify every project object is accounted for.
+
+**Evidence boundary:** this is real-world, license-free APRX structural inspection in Ubuntu GitHub Actions. It does not yet prove complete project-object coverage, correct dependency resolution, conversion of maps/layers/layouts, RustGIS installation, Windows runtime behavior, or fidelity. The prototype is not yet part of a released plugin. Later commits harden reference handling and JSON report output; exact latest-head CI is tracked separately in the workflow register. PR #1 remains draft.
