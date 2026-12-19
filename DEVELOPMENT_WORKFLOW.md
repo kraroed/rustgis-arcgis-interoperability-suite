@@ -259,3 +259,13 @@ Corrected native handoff semantics: use `layer.addData` with the extracted `.gdb
 ### Final graph-enabled unified plugin artifact — CI passed (2026-12-19)
 
 Unified ArcGIS Import code head `ba16550fcaf2045caa7709d58d9e277b5fb59c99` passed Windows, Linux, and macOS in [run 50452878790](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50452878790). Windows artifact `17295516504` was downloaded and inspected. Inner `.rgplugin` SHA-256: `15611e05b58db0fc1205316e12adfdbbec70924f8a52c7245fd03647319a847f`; 17 archive entries. Verified both `aprx_reader.py` and `aprx_graph.py`, adapter, Windows style/layout binaries, manifest `verify-extracted-data` command and folder form, and `files`-only permission. All 12 packaged Python sources compile. No ArcPy/Esri imports. This is a test build, not a release. No RustGIS desktop installation or real catalog validation has been performed.
+
+
+## FileGDB verification batching — 2026-12-19
+
+Unified ArcGIS Import PR #5 adds an optional workspace_offset command parameter. The native catalog verification command now processes at most 64 distinct workspaces per run and returns workspace_catalog_next_offset so the user can run later batches without repeatedly checking only the first 64. It reports the number of workspaces not checked in the current invocation and explicitly states that reports are independent. Regression tests cover offset 0, offset 64, and invalid offsets.
+
+- Current PR #5 head: 0d4f1f696bcad04c060cad8cb3e40c53c5f9b91c.
+- Exact-head PR CI: [run 50453286837](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50453286837), in progress at documentation time.
+- Previous head ba16550fcaf2045caa7709d58d9e277b5fb59c99 passed Windows/Linux/macOS in run 50452878790; Windows artifact 17295516504 was downloaded and inspected. This evidence does not cover the batching changes.
+- Await current exact-head all-platform pass and inspect new Windows artifact. No desktop installation or real catalog read is claimed.
