@@ -291,3 +291,15 @@ Rechecked the exact published release commit 277d8b3f0a659a79931e0eb1a58276c92b3
 - The plugin policy explicitly prohibits plugins from replacing the current project. The correct workflow is therefore append-only: stage supported data with native FileGDB commands, save native map files, remove temporary layers, then call map.import/style.import/layout.import. The plugin must not call project.open or project.openText.
 
 This confirms an in-scope native handoff path for the next reconstruction milestone on the user's published v0.11.0 baseline. The current unified PR #5 implements graph inspection and read-only catalog verification only; native map/layout reconstruction is not yet implemented or desktop-tested.
+
+
+### Native project skeleton and per-map data handoff — source head 2026-12-19
+
+A concrete non-destructive reconstruction route is now identified in upstream source:
+
+- `schema/fixtures/empty.rgis` is a valid minimal native RustGIS project document with one empty map, current map camera/basemap defaults, `active_map`, and default project collections. A converter can use this schema fixture as a template, replace the project/map names, and emit one native `.rgis` skeleton per ArcGIS CIM map. Use the current project format version and keep the document limited to supported native fields.
+- `map.import` accepts a `.rgis` project and appends its maps to the current project. Its implementation sets the last imported map active; it does not replace the active project. This allows a command to import one empty native map, then populate that active map, repeating for each ArcGIS map.
+- `layer.addData` supports ArcGIS packages and their already-unpacked folder. Its documented `layers` array accepts several dataset paths within the package in one call, and the package reader adds supported datasets in one request/undo step. The path may reuse a folder unpacked earlier. `info.fileLayers` supplies the catalog dataset names used to validate candidates first.
+- A candidate per-map sequence is therefore: resolve the map's layer/data-connection references; generate and import a one-map `.rgis` skeleton; call `layer.addData` with the exact package-relative dataset paths for that map; record any failed/unsupported datasets; continue to the next map. This avoids needing a plugin to replace the active project and uses native readers rather than duplicating FileGDB parsing.
+
+**Not yet implemented or proven:** correct CIMMap-to-layer ownership/order mapping, exact package-relative dataset path conventions for feature datasets, adding standalone tables, map camera/CRS transfer, and actual desktop execution. The current `verify-extracted-data` command only calls `info.fileLayers`; it does not import maps or layers. Treat this as the next architecture candidate, not completed conversion.
