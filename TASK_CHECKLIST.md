@@ -186,3 +186,17 @@ Standalone importer PR #3 exact head `e62338a6cd7eb084f8f94b773737ec7babf2a8fd` 
 ### CIM standalone-table pointer correction — 2026-12-19
 
 The first unified graph-port run `50454347341` failed on both Linux and macOS: 49 tests passed and the nested-group/map-standalone-table test failed because the standalone-table object path did not match the parser's exact property spelling. The source implementation was corrected to use the actual property key (`standaloneTables` when present, with lowercase fallback) for both lookup and pointer construction. The standalone importer correction passed its test workflow (`50454565627`; 7 tests passed). Unified PR #5 current head `a1d9b5146104ab3b5282e80ff3ddb8faf3d77d27` is under fresh cross-platform CI run `50454637261`; do not accept or package the graph-port build until this exact head passes and its Windows artifact is inspected.
+
+### Nested APRX map/layer/table relationship graph — 2026-12-19
+
+- [x] Preserve ordered top-level map-layer references and recursively resolve nested group/subtype layer children.
+- [x] Preserve parent/order paths and exact data-source indexes for each layer tree node.
+- [x] Resolve map-owned standalone-table references and link their data-source indexes.
+- [x] Validate standalone graph against both private fixtures: fixture 1 has 12 resolved layer refs; fixture 2 has 72 resolved layer refs (26 top-level + 46 nested) and 14 resolved map-owned table refs.
+- [x] Pass 37 standalone graph tests and verify sanitized artifact 17296625445 contains no private names, paths, connections, dataset names, or raw CIM.
+- [ ] Pass unified PR #5 exact-head Windows/Linux/macOS CI for current head a1d9b5146104ab3b5282e80ff3ddb8faf3d77d27 (run 50454637261).
+- [ ] Inspect refreshed Windows .rgplugin and verify the ported graph modules compile.
+- [ ] Join each ordered layer/table reference to exact FileGDB sources; skip duplicate/ambiguous dataset names.
+- [ ] Create maps append-only with map.new/map.activate, load supported sources via layer.addData, preserve order/visibility, then convert layouts/symbology.
+
+No RustGIS installation, live FileGDB read, map import, or conversion fidelity is claimed.
