@@ -299,3 +299,10 @@ Unified PR #5 code head `e5eb62cc114fd285bc2288405438a8728e1a273e` passed all th
 ### Ambiguity-aware verifier test build — 2026-12-19
 
 Unified ArcGIS Import PR #5 code head `e5eb62cc114fd285bc2288405438a8728e1a273e` passed exact-head [run 50453948232](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50453948232), with Windows/Linux/macOS success; each platform ran 13 helper tests and 24 unified plugin tests. Windows artifact `17295628539` was downloaded and inspected. Outer ZIP SHA-256 `540a4de47e0a818839a6c409d330a514d2d78f6b58a3fb7849c90b35601288cb`; inner `.rgplugin` SHA-256 `b70635c2942dc8ed1712a295a190d45ed0aec357ffd8f1746df2242d7bf12489`. It has 17 entries, both APRX modules, adapter, batch/ambiguity-aware verifier, manifest command, and 12/12 Python sources compile. Latest branch head `4f3eefbbfeae8291a3d5388ddbc3be4f6ee8a5ee` contains documentation-only updates and is undergoing exact-head PR run 50454291853; the tested code is unchanged. No RustGIS installation or live FileGDB catalog call has occurred.
+
+
+### Unified APRX map/layer/table graph port — 2026-12-19
+
+Ported the standalone graph implementation from `kraroed/rustgis-arcgis-project-importer` PR #3 head `107b0348cb6551d024c2d2c5ebed7104a3486227` into unified ArcGIS Import PR #5. Code commit `a0756e8b11d5529c6d43a87393d91124458727ba`; regression-test commit `b5e134fc3bc151b83a5cd180c9b7ff7828c95df4`. The port adds ordered CIMMap layer references, nested CIMGroupLayer/CIMSubtypeGroupLayer child resolution, inline child objects, parent/order paths, source-index links, and owning-map standalone-table references. Sanitized aggregate summaries include counts/statuses only.
+
+Exact unified PR CI run `50454347341` on head `b5e134fc3bc151b83a5cd180c9b7ff7828c95df4` was queued/in progress at documentation time. Require Windows/Linux/macOS pass, then inspect Windows artifact for both APRX modules and verify all packaged Python sources compile. The previous batch-enabled artifact is not this graph-port build. No RustGIS desktop test or conversion acceptance has occurred.
