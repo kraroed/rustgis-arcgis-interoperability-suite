@@ -605,3 +605,11 @@ Standalone importer PR #3 exact head `e62338a6cd7eb084f8f94b773737ec7babf2a8fd` 
 ### 2V. Standalone-table pointer correction and unified CI rerun — 2026-12-19
 
 The first unified port test run caught a synthetic graph bug: the table list was found, but its reference edge could not be resolved because the object-pointer path used a fixed property spelling rather than the actual parsed key. The resolver now reads `standaloneTables` when present, falls back to the lowercase normalized key, and builds the pointer from the exact selected key. Standalone importer test run `50454565627` passed (7 tests). Unified PR #5 head `a1d9b5146104ab3b5282e80ff3ddb8faf3d77d27` is under fresh cross-platform CI run `50454637261`; results are pending. The previous failed run `50454347341` is explicitly not acceptance evidence.
+
+## 2V. Nested map-layer tree and map-owned standalone tables — 2026-12-19
+
+Standalone importer PR #3 exact head e62338a6cd7eb084f8f94b773737ec7babf2a8fd passed CI run 50454656435: 37 tests passed, both private PPKX fixtures extracted, all four embedded APRX variants analyzed, and sanitized artifact 17296625445 downloaded and verified (SHA-256 31766f8de9b889f28f03d6a3362c05c4ab35fdbe8f2d86fec6e6ce2544403808). It contains two aggregate JSON files only; no project/item names, paths, connection strings, dataset names, or raw CIM.
+
+The current graph recursively resolves direct and nested CIMGroupLayer/CIMSubtypeGroupLayer children, preserves parent/order paths, links exact data-source indexes, and resolves map-owned standalone-table references. Fixture 1: 12 layer references (12 top-level, 0 nested), all resolved; 0 map-owned standalone-table references. Fixture 2: 72 layer references (26 top-level, 46 nested), all resolved; 14 map-owned standalone-table references, all resolved. All these map references are project-root reachable. This supersedes the earlier direct-only counts and the earlier note that no map-table references were observed.
+
+The graph remains structural; it does not read feature rows or reconstruct RustGIS maps/layouts. Unified PR #5 is porting this graph; its exact-head cross-platform CI run 50454637261 is in progress on head a1d9b5146104ab3b5282e80ff3ddb8faf3d77d27. No unified artifact or desktop acceptance is claimed yet.
