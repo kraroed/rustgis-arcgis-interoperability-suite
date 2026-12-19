@@ -688,3 +688,15 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [ ] Expand plan validation to reject duplicate or malformed transaction identities and confirm operation ranges exclude global table work.
 - [ ] Build the fake-host command adapter with deterministic failure injection; real host mutation remains disabled.
 - [ ] Complete disposable-project and desktop append acceptance before enabling reconstruction.
+
+
+## Standalone table schedule correction — 2026-12-19
+
+- [x] Mark resolved standalone-table references as explicitly deferred with a stable unsupported-capability reason.
+- [x] Remove table `layer.addData` operations from the pure command schedule.
+- [x] Keep deferred table references outside per-map executable operation ranges.
+- [x] Add regression assertions that table references remain visible in deferred inventory and generate no executable table operation.
+- [ ] Verify the new code head with Windows/Linux/macOS CI; do not claim success while pending.
+- [ ] Verify operation ranges are contiguous, non-overlapping, and contain only supported map operations.
+- [ ] Build the fake-host adapter and deterministic fault-injection suite; real host mutation remains disabled.
+- [ ] Keep PR #5 draft until all required CI, artifact, desktop, and fidelity gates are independently accepted.
