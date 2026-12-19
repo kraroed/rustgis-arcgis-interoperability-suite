@@ -665,3 +665,12 @@ Unified PR #5 code head ef5d179f9521dcab5500ecb3f079deba8d74024e passed Windows,
 Standalone real-fixture graph evidence remains: fixture 1 — 12 resolved layer refs (12 top-level, 0 nested), 0 map tables; fixture 2 — 72 resolved layer refs (26 top-level, 46 nested), 14 resolved map-owned table refs. This is structural relationship coverage, not native data loading or reconstruction.
 
 Next step is a plan builder that joins graph references to exact package FileGDB sources and marks unsupported/ambiguous references. Native append-only construction uses map.new/map.activate, layer.addData, group.add/layer.group/group.setParent, group.move/layer.move, and info.project table deduplication. Keep PR #5 draft and unmerged. No desktop acceptance.
+
+
+### Unified aggregate APRX relationship report — 2026-12-19
+
+Unified ArcGIS Import PR #5 now exposes aggregate map/layer/table relationship results in the Inspect/Extract report. The adapter publishes top-level/nested map-layer counts, map-owned standalone-table counts, reachability, and resolved/unresolved status counts. The raw graph, object names, dataset names, member/workspace paths, connection strings and raw CIM remain internal. It marks inspection partial when map-layer or table references are unresolved.
+
+Code head 4254d297cfe9a11ad614e7e5129122da17edf733 passed Windows/Linux/macOS in run 50455195467; each platform passed 13 helper-protocol tests and 25 unified plugin tests. Windows artifact 17296348265 was downloaded and inspected: outer ZIP SHA-256 471d1a813fab2c9210f5f93580a10864d60baa8b9d6e30fbfafd1b4d277ef67a; inner .rgplugin SHA-256 b47941817bb73bca3da6b3c3ef31f39e01916e6263fdedc8d04228e3254809aa. It contains both APRX modules, the aggregate adapter, batch/ambiguity-aware verifier, and Windows converter binaries; all packaged Python files compile. This is an installable test artifact, not a release.
+
+The next milestone is native map/layer/table reconstruction using RustGIS v0.11.0 append-only APIs. No RustGIS desktop installation, live native catalog read, feature loading, project reconstruction, or conversion fidelity has yet been validated. Keep PRs draft; do not merge or release without explicit approval.
