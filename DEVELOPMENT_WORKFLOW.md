@@ -63,12 +63,12 @@ Update or remove entries when their status changes. A passed companion-repositor
 
 
 
-## RustGIS upstream source review — 2026-12-18
+## RustGIS upstream source review — 2026-12-19
 
-- Latest published release checked: `v0.11.0`, published 2026-12-14, tag `277d8b3f0a659a79931e0eb1a58276c92b3691a7`.
-- Upstream `main` checked: `8e0353a6476ba085878a02d79cd91a6091cbac33`, 250 commits ahead of the release tag.
-- Relevant change: [1cc17f86](https://github.com/opengeos/RustGIS/commit/1cc17f86c0a61be33a49fd99f837f063463b3039) adds native desktop Add Data for ArcGIS package types with safe 7-Zip unpacking and contained dataset addition. It is not part of published v0.11.0 and leaves APRX/project/map/layer/style/layout/toolbox conversion to other workflows.
-- Impact: keep the plugin's own safe package path for the v0.11.0 target. Reassess and reuse native package unpack/data-add behavior when a published RustGIS release includes it; do not duplicate the core implementation. APRX interpretation and project reconstruction remain outstanding.
+- Latest published release rechecked: `v0.11.0`, published 2026-12-14, tag `277d8b3f0a659a79931e0eb1a58276c92b3691a7`. This remains the plugin compatibility target.
+- Upstream `main` rechecked: `b3c2ea2714e2089480b1a934187e299b8635d570` (2026-12-19). The latest commit changes only `crates/ui-egui/src/table.rs` for attribute-table Shift-click row selection; no APRX parser or plugin API change was identified in that commit.
+- Relevant native package capability remains [commit 1cc17f86](https://github.com/opengeos/RustGIS/commit/1cc17f86c0a61be33a49fd99f837f063463b3039), which adds native desktop Add Data for ArcGIS package types with safe 7-Zip unpacking and contained dataset addition. It is not in published v0.11.0 and does not reconstruct APRX project maps/layers/layouts or resolve project dependencies.
+- Impact: keep the plugin's own safe package path for the v0.11.0 target. Reassess and reuse native package unpack/data-add behavior when a published RustGIS release includes it; do not duplicate native functionality. The license-free APRX CIM XML/JSON parser remains a plugin responsibility.
 - Evidence is source inspection only. No build from upstream main, newer release installation, or runtime package test was performed.
 - Style capability PR #4910 remains draft and its latest workflow [50231896550](https://github.com/opengeos/RustGIS/actions/runs/50231896550) is `action_required`; no corrected-head Rust test jobs have run.
 
