@@ -394,3 +394,17 @@ Unified PR #5 CI [run 50450405594](https://github.com/kraroed/rustgis-arcgis-imp
 ### Unified plugin package artifact verification (2026-12-19)
 
 Cross-platform code and package-build CI passed for unified PR #5 code head `bb2069b2a78bcc7b767bff4694876df741250d0e` in [run 50450780629](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50450780629). Manual Windows artifact inspection then found that the package omitted `source/package/plugin/aprx_reader.py`, a runtime dependency dynamically loaded by `arcgis_import/package_import.py`. This means the artifact was defective despite CI success. The packager was corrected in commit `67a9c0bb24a410048582c984b2f206ba692d3319`; require a fresh exact-head cross-platform run and verify the reader is inside the Windows `.rgplugin` before installation. Do not treat the prior artifact as installable.
+
+
+### APRX project graph and dependency inventory milestone (2026-12-19)
+
+Standalone draft PR #3 now implements a local typed CIM object graph, CIMPATH edges, layer/table data-connection extraction, and exact relative FileGDB workspace-directory matching. Exact-head CI [run 50451491020](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50451491020) passed the Python test suite, private-fixture analysis, sanitized artifact generation, and manifest validation on head `b198c2b089a6aca9f5983d513b26afaf20de27e3`. The sanitized real-fixture artifact [17295106695](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50451491020) reports:
+
+- `Make_a_layout.ppkx`: 2 APRX projects; 24 CIM parts; 4 maps; 2 layouts; 14 layer objects; 4 data connections; 64 CIM-part reference edges; 22 package-resource edges; 2 missing and 2 invalid references; all 4 FileGDB workspace directories found inside the extracted package.
+- `Stormwater_Utility_Network.ppkx`: 2 APRX projects; 95 CIM parts; 2 maps; 0 layouts; 75 layer objects; 14 standalone tables; 86 data connections; 237 CIM-part edges; 80 package-resource edges; 0 missing and 4 invalid references; 84 FileGDB workspace directories found inside the package, plus 2 non-FileGDB connections.
+
+These are aggregate parser results only. “Inside package” proves an exact workspace directory exists, not that a named feature class/table exists or is readable. The detailed local graph contains names and paths and is not published. This milestone does not reconstruct a RustGIS project or convert data.
+
+The graph analyzer and its tests are being ported into unified ArcGIS Import PR #5; current unified CI is pending. See `PPKX_DEPENDENCY_ANALYSIS.md` §2P.
+
+**Project handoff constraint:** latest upstream RustGIS plugin docs say no plugin may replace the active project. Although `project.openText` exists, it has `Effect::Replaces` and is not a valid process-plugin host request under current policy. Full project reconstruction must therefore either produce a separate native `.rgis` output for normal user opening or use a narrowly scoped approved native append/import capability. Do not bypass the host restriction. Detailed latest-release/API review is in `NATIVE_CAPABILITY_AUDIT.md` §1.5.
