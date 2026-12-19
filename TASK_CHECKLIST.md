@@ -388,3 +388,10 @@ Candidate failure cleanup: snapshot existing standalone-table IDs and map names;
 ### Native group construction semantics audited — 2026-12-19
 
 RustGIS v0.11.0 `group.add` accepts an optional `name`, optional `parent`, and optional `layers` array. Its `layers` are moved together into the new group in their current drawing order; `group.setParent` can then place a group under another group and optionally position it relative to a layer/group via `before`. This supports a bottom-up reconstruction approach: create data layers, create group nodes with child layer IDs, then establish nested group parents and explicit sibling order. It also means the importer must use returned group IDs, not ambiguous names, for later parenting. Exact command source inspected at `crates/engine/src/cmd/group.rs` on tag `v0.11.0`. Ordering semantics still need executable tests against a live RustGIS session before implementation is accepted.
+
+
+### Exact-head native APRX plan CI and platform artifacts verified — 2026-12-19
+
+Unified ArcGIS Import PR #5 head `9f0127f5fab28ad35340655a17365ca75bc58d8a` passed all three platform jobs in [CI run 50457888488](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50457888488). Windows artifact `17297482009`, macOS artifact `17297806176`, and Linux artifact `17297885615` were downloaded and inspected. All outer ZIPs and inner `.rgplugin` files pass CRC validation. Each package contains 19 entries, the root dispatcher, APRX planner, preview command manifest, and matching platform converter binaries; all 14 packaged Python files compile on inspection.
+
+This closes the exact-head cross-platform CI and package-structure gates for the read-only planner. It does not close desktop installation, live FileGDB, native reconstruction, rollback, or fidelity acceptance. PR #5 remains draft. Continue with the isolated staging-map executor design and failure-injection tests; do not introduce ArcGIS Pro, ArcPy, or Esri licensing as prerequisites.
