@@ -135,7 +135,7 @@ The following controls apply across the unified plugin, preserved converter repo
 
 - The ArcGIS fixture repository is private test material. Never commit fixture files or disclose their contents, project/item names, paths, connection strings, credentials, or raw CIM in logs, reports, screenshots, or downloadable artifacts.
 - Use sanitized aggregate reports for CI artifacts. Verify privacy properties before sharing or retaining artifacts.
-- If a workflow conditionally checks out private fixtures and the required token is absent, fixture-dependent tests that are skipped are **not executed and are not a pass**. Record the missing prerequisite and keep real-fixture acceptance pending.
+- If a workflow conditionally checks out private fixtures and the required token is absent, fixture-dependent tests that are skipped are not executed and do not constitute a pass. Record the missing prerequisite and keep real-fixture acceptance pending.
 - A synthetic-fixture pass must not be described as a real-world fixture pass. State exactly which fixture classes ran and which were skipped.
 
 ### 11.4 Compatibility and optional bridges
