@@ -104,4 +104,4 @@ The new artifact is a structural inspection and source-catalog verification buil
 - [ ] Pass exact-head Windows/Linux/macOS CI and inspect the updated Windows .rgplugin.
 - [ ] Run Verify Extracted Project Data in RustGIS v0.11.0 against the real extracted PPKX fixture.
 
-Unified ArcGIS Import PR #5 current code/documentation head 0d4f1f696bcad04c060cad8cb3e40c53c5f9b91c; exact-head PR CI run 50453286837 is in progress. Prior head ba16550fcaf2045caa7709d58d9e277b5fb59c99 passed all three platforms and its Windows artifact was inspected, but it does not contain the batching enhancement. Keep PR draft; no installation or conversion acceptance claimed.
+Unified ArcGIS Import PR #5 current code/documentation head 42a6c5d999b1d5707a2e708931e77c39391ef920; exact-head PR CI run 50453347326 is in progress. Prior head ba16550fcaf2045caa7709d58d9e277b5fb59c99 passed all three platforms and its Windows artifact was inspected, but it does not contain the batching enhancement. Keep PR draft; no installation or conversion acceptance claimed.
