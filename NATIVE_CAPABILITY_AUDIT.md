@@ -199,3 +199,8 @@ Standalone importer PR #2 exact head `a23824630cb637b79552f0dbcec44060e7119c24` 
 ### Unified ArcGIS Import resolver integration (2026-12-18 local)
 
 The standalone reader's exact CIMPATH archive-member resolver is now ported into unified PR #5. The adapter aggregates references to parsed CIM parts, other package resources, missing targets, and invalid paths. A unified synthetic package test covers both a CIM target and a non-CIM binary resource. The current head `eecdc0edfd6463d14c10764ebb50dacb529d0f7f` is under cross-platform CI [run 50450370734](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50450370734). This does not change the native RustGIS capability assessment: APRX project reconstruction remains a missing native capability and the plugin remains responsible for ArcGIS-specific parsing/mapping. Unified integration acceptance is pending CI and desktop validation.
+
+
+### Current unified APRX resolver CI head (2026-12-18 local)
+
+The unified plugin now carries the exact archive-root CIMPATH resolver and four-way reference classification from standalone PR #2. Latest head `08a96b1bbfa5210dee9acbd02e2d9a305b9df5b0` is under cross-platform CI [run 50450405594](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50450405594). Windows, Linux, and macOS are active. This is still plugin-level structural inspection; native RustGIS does not yet reconstruct APRX project graphs or layouts.
