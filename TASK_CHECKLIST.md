@@ -629,3 +629,16 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [ ] If extraction completes, inspect extracted resource tree and run Verify Extracted Project Data; do not infer native project reconstruction.
 - [ ] Configure private fixture CI access and run real-PPKX regression; current skip is not acceptance.
 - [ ] Keep PR #5 draft until real-package extraction and subsequent data verification gates pass.
+
+
+## Successful real-package PPKX extraction — 2026-12-19
+
+- [x] User installed the Windows artifact built from code commit `3c59723b92c1eec156c28cff59bf055990335ab8`.
+- [x] User ran the same two-input **Import ArcGIS Project Package** action with `Make_a_layout.ppkx` and a newly empty destination.
+- [x] User-reported result: `Completed — Extracted 113 resource file(s)`.
+- [x] Real-package desktop extraction acceptance is now passed for this package.
+- [ ] Inspect the extracted resource tree and run **Verify Extracted Project Data** in RustGIS v0.11.0.
+- [ ] Record the exact verifier report, including checked and remaining workspace counts and ambiguous/missing/unreadable datasets.
+- [ ] Independently validate representative dataset readability; extraction alone does not establish feature/geometry validity or native project reconstruction.
+- [ ] Configure private-fixture CI access; current private fixture skip remains not accepted.
+- [ ] Keep PR #5 draft pending subsequent data verification and later reconstruction/fidelity gates.
