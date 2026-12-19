@@ -419,3 +419,12 @@ RustGIS v0.11.0 crates/data/src/filegdb.rs confirms that filegdb::layers lists d
 ### RustGIS upstream source-head refresh — 2026-12-19 17:27Z
 
 The latest published release is still `v0.11.0` (tag `277d8b3f0a659a79931e0eb1a58276c92b3691a7`, 2026-12-14). Upstream `opengeos/RustGIS` `main` is now `3881536d795b750420fe378db8c53297bc9fc129` (2026-12-19 16:27:18Z). The latest commit updates LAS and Zarr WKT parsing so dropped vertical CRS information is surfaced with a dedicated loss note. Its diff does not touch the plugin SDK, package commands, PPKX archive handling, FileGDB package extraction, or the native package Add Data implementation previously audited. Therefore it does not change the current RustGIS v0.11.0 compatibility baseline or the PPKX extraction design. The upstream-only native ArcGIS package Add Data capability remains unreleased and must not be treated as available in the installed target.
+
+
+### Upstream compatibility refresh and APRX reconstruction design — 2026-12-19
+
+The published release check still identifies RustGIS `v0.11.0` at tag commit `277d8b3f0a659a79931e0eb1a58276c92b3691a7` as the applicable released baseline. A fresh upstream `opengeos/RustGIS` main-branch check now resolves to `e3a8957fc825423e012f8c42dd0f21ea4e82ffd0` (2026-12-19 22:57:15Z). Its latest commit concerns keyless streamed-view revision tracking and numeric Size-by range scanning; it does not change the plugin SDK, FileGDB, APRX, map import, or project reconstruction commands reviewed here. This is unreleased source-head evidence and does not change the v0.11.0 target.
+
+The user's fork `kraroed/RustGIS` main was not re-read in this pass; its last verified SHA in this audit remains `507819d5c7eface0b07ef919a7d20544ba0e15d8` from 2026-12-17. Do not conflate that fork with upstream main or imply the fork has advanced.
+
+The new unified-plugin design document `NATIVE_APRX_RECONSTRUCTION_DESIGN.md` records a conservative staged approach: read-only preflight, exact catalog/identity validation, transaction-owned staging maps, native map/layer/group construction, save-and-append commit, per-map partial-commit reporting, and fault-injected cleanup. It explicitly forbids project replacement, broad rollback by name, unverified dataset selection, and silent approximation. This is a design gate only; no host-mutation implementation or desktop reconstruction has been demonstrated.
