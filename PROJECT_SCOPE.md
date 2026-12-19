@@ -693,3 +693,8 @@ The validation-only APRX schedule now represents nested group parenting with exp
 ### FileGDB Add Data partial-result constraint — 2026-12-19
 
 RustGIS v0.11.0 `layer.addData` may return a combined `layers`/`tables` response after multiple FileGDB reads. Individual failures can be reported while other datasets are still added, so a successful command response is not sufficient evidence that the requested catalog item was the only resource created. Any future runner must diff full `info.project` inventories before and after every add, accept only the exact expected new layer/table IDs, treat partial or extra results as transaction failure, and roll back importer-created resources only. This behavior is source-audited in `crates/engine/src/cmd/layer.rs` at RustGIS tag `v0.11.0`; live runtime confirmation remains required.
+
+
+### APRX mixed outline order and empty-group limitation — 2026-12-19
+
+The symbolic schedule now places top-level and nested groups relative to the next mixed sibling via `group.setParent` and stable node keys. Empty groups cannot serve as `before` anchors in RustGIS v0.11.0, so the scheduler refuses a sequence that requires such an anchor instead of silently producing a wrong outline. This is still validation-only and has not been run against a live project. Exact sibling order, empty-group support, and transaction rollback remain gated.
