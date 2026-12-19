@@ -57,7 +57,7 @@ The first adapter is implemented in `arcgis_import/lyrx_dependencies.py` and int
 
 ## 2A. ArcGIS package archive containers
 
-The two user-supplied real-world packages, `Stormwater_Utility_Network.ppkx` and `Make_a_layout.ppkx`, have the 7-Zip signature `37 7A BC AF 27 1C`; they are not ZIP files. The original importer was ZIP-only and rejected both before inventory.
+The two user-supplied real-world packages, `Fixture B` and `Fixture A`, have the 7-Zip signature `37 7A BC AF 27 1C`; they are not ZIP files. The original importer was ZIP-only and rejected both before inventory.
 
 The current PPKX branch adds pinned `py7zr==1.1.4` support while retaining ZIP compatibility. Member metadata from both formats passes the same cross-platform path normalization, collision, special-member, symlink, entry-count, per-file-size, and total-uncompressed-size checks. For 7z, extraction uses py7zr's `max_extract_size` and sets `enable_symlink=False`. Project and layer member inspection extracts only the selected preflighted member into a temporary directory; oversized members are not inspected. The library version is pinned to 1.1.4, which includes fixes for archive path-write, crafted-header memory-exhaustion, and crafted-stream hang issues.
 
@@ -71,10 +71,10 @@ Two user-supplied packages are available for acceptance testing:
 
 | Fixture | Size | Container signature | Member inventory |
 |---|---:|---|---|
-| `Stormwater_Utility_Network.ppkx` | 7,912,361 bytes | 7-Zip signature verified | Standalone importer real-fixture inspection test passed; detailed listing not exported |
-| `Make_a_layout.ppkx` | 1,532,063 bytes | 7-Zip signature verified | Standalone importer real-fixture inspection test passed; detailed listing not exported |
+| `Fixture B` | 7,912,361 bytes | 7-Zip signature verified | Standalone importer real-fixture inspection test passed; detailed listing not exported |
+| `Fixture A` | 1,532,063 bytes | 7-Zip signature verified | Standalone importer real-fixture inspection test passed; detailed listing not exported |
 
-The fixtures are stored in the private repository [kraroed/rustgis-arcgis-test-fixtures](https://github.com/kraroed/rustgis-arcgis-test-fixtures), on `main` at repository root: [Stormwater_Utility_Network.ppkx](https://github.com/kraroed/rustgis-arcgis-test-fixtures/blob/main/Stormwater_Utility_Network.ppkx) (7,912,361 bytes) and [Make_a_layout.ppkx](https://github.com/kraroed/rustgis-arcgis-test-fixtures/blob/main/Make_a_layout.ppkx) (1,532,063 bytes). GitHub's repository contents API confirmed both exact paths and sizes. Their 7-Zip signature was verified in the earlier file review, but archive member counts/resource lists have not yet been independently confirmed. Earlier descriptions of their contents remain provisional until importer-driven inventory is produced.
+The fixtures are stored in the private repository [kraroed/rustgis-arcgis-test-fixtures](https://github.com/kraroed/rustgis-arcgis-test-fixtures), on `main` at repository root: [Fixture B](https://github.com/kraroed/rustgis-arcgis-test-fixtures/blob/main/Fixture B) (7,912,361 bytes) and [Fixture A](https://github.com/kraroed/rustgis-arcgis-test-fixtures/blob/main/Fixture A) (1,532,063 bytes). GitHub's repository contents API confirmed both exact paths and sizes. Their 7-Zip signature was verified in the earlier file review, but archive member counts/resource lists have not yet been independently confirmed. Earlier descriptions of their contents remain provisional until importer-driven inventory is produced.
 
 The latest cross-platform CI run uses synthetic 7z archives only; it does not contain these private samples. The next real-world acceptance pass must use the Windows plugin artifact from [CI run 50233914503](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50233914503) or a subsequent test build:
 
@@ -245,7 +245,7 @@ The ZIP-only wrapper preflight correction and both archive-format regression tes
 
 ## 2K. Standalone importer real-fixture CI (2026-12-18)
 
-The private-fixture CI path is now confirmed working. On standalone importer commit `324d916127f37144d989678928926f9de83a5cb7`, [CI run 50317239557](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50317239557) successfully checked out the private fixture repository at fixture commit `d0abf5a3ed670ce271a30a388d83d6bf83a44576`. The `Check out private ArcGIS test fixtures` step succeeded, the missing-fixtures notice was skipped, `RUSTGIS_FIXTURE_DIR` was set, and `python -m pytest -q` reported **7 passed**. This confirms that both `Make_a_layout.ppkx` and `Stormwater_Utility_Network.ppkx` were opened by the standalone importer's real-fixture tests and passed assertions for 7-Zip container format, positive entry count, and positive uncompressed byte count.
+The private-fixture CI path is now confirmed working. On standalone importer commit `324d916127f37144d989678928926f9de83a5cb7`, [CI run 50317239557](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50317239557) successfully checked out the private fixture repository at fixture commit `d0abf5a3ed670ce271a30a388d83d6bf83a44576`. The `Check out private ArcGIS test fixtures` step succeeded, the missing-fixtures notice was skipped, `RUSTGIS_FIXTURE_DIR` was set, and `python -m pytest -q` reported **7 passed**. This confirms that both `Fixture A` and `Fixture B` were opened by the standalone importer's real-fixture tests and passed assertions for 7-Zip container format, positive entry count, and positive uncompressed byte count.
 
 **Evidence boundary:** this test invokes `inspect_package()` only. It does not save or publish the detailed member inventory, verify extraction of the real packages, inspect APRX contents, resolve project dependencies, or run through the unified ArcGIS Import entry point. It is automated real-file archive-inspection evidence, not RustGIS desktop acceptance or conversion/fidelity evidence. The standalone source `main` later advanced to `a7b0438b7697006a9f08a1fea4cd05fa06ef9484` with a packaging-workflow-only commit; the tested importer code remained unchanged.
 
@@ -376,7 +376,7 @@ Standalone importer draft PR #3 [Build APRX CIM project graph and data-source in
 
 Exact-head run [50451491020](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50451491020) passed the full Python test suite, both private fixture inspections, graph inventory generation, sanitized artifact upload, and manifest validation on head `b198c2b089a6aca9f5983d513b26afaf20de27e3`. Artifact [17295106695](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50451491020) contains two sanitized reports:
 
-| Aggregate | Make_a_layout | Stormwater_Utility_Network |
+| Aggregate | Fixture A | Fixture B |
 |---|---:|---:|
 | APRX projects | 2 | 2 |
 | CIM parts | 24 | 95 |
@@ -438,7 +438,7 @@ The next native dataset-verification step can use RustGIS `info.fileLayers` from
 
 ### Part-level project-root reachability evidence (2026-12-19)
 
-Latest standalone PR #3 head `ed389ec8fbdcc995d3e135af64634483492a993b` passed in [run 50451778433](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50451778433); sanitized artifact `17294508854` (SHA-256 `83f66ed699bb7ec00a817133badc53c7bf1a6853ccc0e7c7e1a6c768ca368aef`) was downloaded and leak-scanned. The reader recognizes `CIMGISProject` as the project root type used in both real fixtures. Make_a_layout: 2 roots, 24 parsed CIM parts, 22 reachable, 2 unreferenced, 54 directed CIM-part edges. Stormwater: 2 roots, 95 parsed CIM parts, 93 reachable, 2 unreferenced, 209 directed CIM-part edges. All four APRX projects were graph-analyzed. The 2 unreferenced parts per package are reported, not presumed erroneous; they may be optional/metadata items. This reachability graph follows explicit CIMPATH references only; it does not yet resolve every in-object CIM identity or prove semantic completeness.
+Latest standalone PR #3 head `ed389ec8fbdcc995d3e135af64634483492a993b` passed in [run 50451778433](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50451778433); sanitized artifact `17294508854` (SHA-256 `83f66ed699bb7ec00a817133badc53c7bf1a6853ccc0e7c7e1a6c768ca368aef`) was downloaded and leak-scanned. The reader recognizes `CIMGISProject` as the project root type used in both real fixtures. Fixture A: 2 roots, 24 parsed CIM parts, 22 reachable, 2 unreferenced, 54 directed CIM-part edges. Stormwater: 2 roots, 95 parsed CIM parts, 93 reachable, 2 unreferenced, 209 directed CIM-part edges. All four APRX projects were graph-analyzed. The 2 unreferenced parts per package are reported, not presumed erroneous; they may be optional/metadata items. This reachability graph follows explicit CIMPATH references only; it does not yet resolve every in-object CIM identity or prove semantic completeness.
 
 
 ## 2R. Native FileGDB catalog verification command implementation — 2026-12-19
