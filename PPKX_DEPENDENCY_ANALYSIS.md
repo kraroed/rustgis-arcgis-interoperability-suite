@@ -252,3 +252,18 @@ Aggregate findings:
 - Both containers are 7-Zip. Reports show aggregate extensions and resource categories only; they do not reveal internal member names.
 
 **Evidence boundary:** this confirms real-fixture archive inspection and sanitized report generation, not extraction. It does not inspect APRX project databases, enumerate maps/layers/layouts inside APRX, resolve dependencies, convert resources, run the unified plugin, or establish RustGIS desktop installation/acceptance. PR #1 remains draft; do not merge or release without the user's approval.
+
+
+## 2M. Real private PPKX extraction verification (2026-12-18 local)
+
+Standalone importer branch `feature/sanitized-real-fixture-inventory`, implementation head `2bacedf815462c725e10753389dceb90e3d7ecda`, passed [CI run 50447923042](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50447923042). The private fixture checkout succeeded and pytest reported **12 passed**. The two real-fixture extraction tests each:
+- extracted the complete package to a fresh temporary directory;
+- compared every extracted relative member path and byte size with the production inspection inventory;
+- checked the extracted file count and total uncompressed byte count;
+- rejected symlinks and verified resolved paths remained within the extraction root.
+
+The extraction function was also hardened to reject a symlink destination, an existing non-directory destination, or a non-empty directory before writing. Regression tests confirmed a pre-existing sentinel file remains unchanged and a file destination is rejected.
+
+The same CI run regenerated and uploaded sanitized inventories. Artifact `sanitized-ppkx-inventories` (ID `17293766180`, 1,108 bytes) was downloaded and inspected; it contains exactly `fixture_1.inventory.json` and `fixture_2.inventory.json`, with privacy flags confirming no member paths, source paths, connection strings, or package contents. Aggregate counts remain 113 and 518 entries respectively.
+
+**Evidence boundary:** this establishes full-member extraction and inventory/size agreement for the two private real-world PPKX files in Ubuntu GitHub Actions. It does not verify Windows extraction behavior, APRX interpretation, map/layer/layout reconstruction, external dependency resolution, unified plugin runtime, RustGIS installation, or conversion fidelity. PR #1 remains draft; do not merge or release without user approval.
