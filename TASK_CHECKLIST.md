@@ -90,3 +90,15 @@ The standalone graph analyzer's sanitized fixture counts are documented in PPKX_
 - [ ] Validate layer data, supported symbology, layouts, and conversion fidelity in desktop.
 
 The new artifact is a structural inspection and source-catalog verification build, not a complete APRX project converter. PR #5 remains draft and unmerged.
+
+
+### FileGDB catalog verification batching — 2026-12-19
+
+- [x] Add a bounded 64-workspace batch to the read-only native catalog verification command.
+- [x] Add optional workspace_offset parameter and phone-friendly number field to select subsequent batches.
+- [x] Return current offset, batch limit, not-checked count, remaining count, and next offset in the aggregate report.
+- [x] Add tests for first batch, second batch, and invalid negative/fractional/boolean/non-numeric offsets.
+- [ ] Pass exact-head Windows/Linux/macOS CI and inspect the updated Windows .rgplugin.
+- [ ] Run Verify Extracted Project Data in RustGIS v0.11.0 against the real extracted PPKX fixture.
+
+Unified ArcGIS Import PR #5 current code/documentation head 0d4f1f696bcad04c060cad8cb3e40c53c5f9b91c; exact-head PR CI run 50453286837 is in progress. Prior head ba16550fcaf2045caa7709d58d9e277b5fb59c99 passed all three platforms and its Windows artifact was inspected, but it does not contain the batching enhancement. Keep PR draft; no installation or conversion acceptance claimed.
