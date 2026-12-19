@@ -604,3 +604,10 @@ Exact-head run [50456338406](https://github.com/kraroed/rustgis-arcgis-import/ac
 Corrections were committed as `e79d335f0ca153da213849bb04775af89ea848cf` and `1e9a625d29f58dc5d26c46c3c7b11638746e3ac3`. Exact-head run [50456860150](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50456860150) is queued for PR #5 head `1e9a625d29f58dc5d26c46c3c7b11638746e3ac3`. Previous run evidence does not validate this corrected head. The PR remains draft; no installable artifact, desktop test, project reconstruction, or fidelity acceptance is claimed.
 
 Feature-dataset matching policy: prefer an exact qualified catalog path when exposed. If the complete native catalog exposes only a unique bare dataset-name match, the planner may schedule the dataset but explicitly records that its feature-dataset parent association is unverified and not preserved. Duplicate bare names and incomplete/truncated catalogs are never treated as matches. This matches the audited RustGIS v0.11.0 selector behavior while keeping the fidelity limitation visible.
+
+
+### Nested APRX group-parent fixture correction — 2026-12-19
+
+The follow-up exact-head CI run [50456860150](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50456860150) confirmed the prior syntax error was fixed, and all three platforms passed converter builds, helper protocol tests, and the preserved package importer tests. Linux and macOS then exposed one remaining planner-test fixture error: the child reference's `parent_layer_object_path` incorrectly pointed to the child's path rather than the group's path. The production parent lookup correctly returned no parent for that inconsistent fixture. The fixture now points to the group's exact `layer_part` + `layer_object_path`; no production behavior was weakened.
+
+Correction commit: `2e6508137245dc412370e23828d64029fb234448`. PR #5 remains draft. Exact-head CI run [50457171899](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50457171899) is queued. Do not treat run 50456860150 as passing; it failed the same planner test on Linux and macOS. Package inspection and desktop acceptance remain blocked on the corrected head.
