@@ -535,3 +535,20 @@ Complete this section at the beginning of every new conversation about the RustG
 - [ ] User tests the separate Extract ArcGIS Project Package action against `Make_a_layout.ppkx`; verify destination creation, nested FileGDB structure, no path-safety error, and no partial output.
 - [ ] Validate explicit full Extract against the real PPKX fixtures separately; this selective Inspect change does not prove full extraction.
 - [x] Latest branch documentation CI run 50512211782 passed Windows/Linux/macOS on head 95f8c192228a7beeea8d179d5e6aa2e5b4f37726; PR #5 remains draft.
+
+## Real-package Import workflow extraction failure — 2026-12-19
+
+The user tested the two-input **Import ArcGIS Project Package** workflow with `Make_a_layout.ppkx` and an empty destination. It failed with `Package path escapes destination: p20/make_a_layout.gdb/a00000001.gdbindexes`. This is the full import/extraction workflow, not the previously accepted Inspect action. The user's UI exposes two required fields (PPKX path and empty destination); do not ask them to find a separate Extract action.
+
+Unified importer fix commits: `719d9c804c043e1d0134775060c9f7676f9517ba` updates destination containment checks to use resolved paths with platform-native `normcase/commonpath`; `2449ff35ac8d984334800952d9380fec571e8127` adds a synthetic 7-Zip nested FileGDB `.gdbindexes` regression. This preserves fail-closed behavior for different roots/drives and does not weaken archive traversal, symlink, junction, collision, special-member, or size protections. The precise platform-specific cause of the false rejection is not yet proven. Exact-head cross-platform CI, Windows artifact inspection, and a user retest remain pending. Private-fixture CI remains unavailable until `ARCGIS_FIXTURES_TOKEN` is configured.
+
+Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource files reported). It does not imply extraction, dataset readability, native project reconstruction, or fidelity acceptance.
+
+- [x] Reproduced user-reported full Import workflow failure on nested FileGDB `.gdbindexes` member.
+- [x] Replaced platform-fragile path-ancestry containment checks with resolved `commonpath`/`normcase` checks; fail closed on incomparable roots.
+- [x] Added synthetic nested `.gdbindexes` 7-Zip extraction regression.
+- [ ] Exact-head Windows/Linux/macOS CI passes on the updated importer branch.
+- [ ] Inspect Windows `.rgplugin` artifact contents and integrity.
+- [ ] Configure private fixture token and run both real-package fixture tests.
+- [ ] User retests the same two-input **Import ArcGIS Project Package** workflow; verify destination contents and nested FileGDB components.
+- [ ] Inspect extracted FileGDB dataset readability separately; file presence alone is not dataset validation.
