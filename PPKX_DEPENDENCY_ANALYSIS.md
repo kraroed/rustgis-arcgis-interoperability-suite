@@ -18,21 +18,25 @@ Source:
 
 ## 2. Parser strategy by resource
 
-### `.aprx` project databases
+### APRX project archives — license-free CIM route
 
-- Treat `.aprx` as an opaque project container until a supported parser/API is selected.
-- The current importer may identify the `p20` / `p30` compatibility folder and inspect only the fixed SQLite file signature. This is container identification, not project parsing.
-- Do not query undocumented internal SQLite tables or infer project dependencies from private database implementation details.
-- Esri's documented `arcpy.mp.ArcGISProject` API can open an `.aprx` by disk path and inspect/manage project items, including maps, layouts, layers, and data sources, without requiring the ArcGIS Pro application window to be open. However, `arcpy.mp` is part of the ArcPy site package installed with ArcGIS Pro; it is not a standalone parser that can be bundled independently with RustGIS. This makes it a possible opt-in bridge on machines that already have a compatible ArcGIS Pro installation, not a suitable mandatory dependency.
-- Esri's ArcGIS Pro SDK also exposes a documented project object model (including `Project.OpenAsync` for projects and project packages), but it is an ArcGIS Pro SDK integration route rather than a documented vendor-neutral APRX file parser. Do not treat it as a runtime-independent alternative for RustGIS.
-- No documented, standalone, vendor-neutral APRX reader has been identified in this research pass. Do not implement an APRX parser by reverse-engineering or querying undocumented SQLite tables.
-- If an optional `arcpy.mp` bridge is ever pursued, it must be separately detected, explicitly enabled, version-checked, run out-of-process with bounded execution, and return a sanitized interchange report. Its absence must not block native package inspection/extraction. This is a design option only; no bridge or ArcGIS Pro runtime dependency is approved or implemented by this finding.
-- Without a validated project API, mark project-level dependencies as `not_inspected` and preserve the original `.aprx` files.
+**Product requirement:** APRX inspection and PPKX project import must run without ArcGIS Pro, ArcPy, the ArcGIS Pro SDK, or an Esri license. This is mandatory for users who cannot afford or access Esri software.
+
+- Treat APRX as a structured archive, not as a SQLite database. Do not query undocumented SQLite tables.
+- Inspect the archive's actual members and compatibility variants. Available format research identifies older APRX projects with CIM XML parts and newer projects with CIM JSON parts; confirm serialization and naming against our private real fixtures before making format assumptions.
+- Normalize CIM XML and JSON into one internal object representation. Preserve part identity, member order where meaningful, CIM object types, and CIMPATH relationships. Resolve references case-insensitively because member/reference casing can vary.
+- Separate archive safety, CIM decoding, project-index/reference resolution, maps/layers/tables/layout discovery, data-source normalization/redaction, and RustGIS conversion.
+- Bound member count, per-part size, total decompressed bytes, nesting depth, and parser work. Reject unsafe paths, symlinks, duplicate normalized names, malformed structures, and entity declarations. Never treat an unreadable part as a clean/empty project.
+- Preserve unknown CIM object types and source files. Report unknown, unresolved, and unsupported structures explicitly; never silently drop them.
+- Keep package compatibility variants distinct during inspection but avoid presenting a p20/p30 pair as two unrelated user projects.
+- The MIT-licensed [uhsear/cimscan](https://github.com/uhsear/cimscan) demonstrates license-free reading of APRX CIM XML/JSON and reference traversal using Python's standard library. It is a research/reference implementation, not an automatically approved dependency. Our implementation must undergo independent security review, test coverage, real-fixture validation, and attribution/license review before any code reuse.
+- Optional comparison by maintainers who already have ArcGIS Pro may be supplementary only. It must never be a product runtime, distribution, CI, or user-acceptance prerequisite.
 
 Research references:
-- [Esri: What is the Mapping module (`arcpy.mp`)](https://doc.esri.com/en/arcgis-pro/latest/arcpy/mapping/introduction-to-arcpy-mp.html) — describes `arcpy.mp` as part of ArcPy, installed with ArcGIS Pro, and documents project-file inspection/management workflows.
-- [Esri: ArcGISProject](https://doc.esri.com/en/arcgis-pro/latest/arcpy/mapping/arcgisproject.html) — documents opening an `.aprx` by full path outside an ArcGIS Pro session.
-- [Esri: ArcGIS Pro SDK `Project.OpenAsync`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9199.html) — documents the SDK project/package object model.
+- [Esri CIM specification](https://github.com/Esri/cim-spec) — describes CIM as the JSON object model for maps, scenes, layouts, layers, symbols, and styles; versioned specification documents.
+- [uhsear/cimscan](https://github.com/uhsear/cimscan) — MIT-licensed implementation demonstrating older XML and newer JSON APRX CIM-part inspection without ArcGIS licensing.
+- [Esri: ArcGIS Pro project files and packages](https://doc.esri.com/en/arcgis-pro/latest/help/projects/what-is-a-project.html) — describes APRX project content and external data connections.
+- [Esri: project package structure](https://doc.esri.com/en/arcgis-pro/latest/help/projects/terminology-for-working-with-projects.html) — documents p20/p30 project compatibility variants in project packages.
 
 ### `.lyrx` layer documents
 
@@ -118,7 +122,7 @@ Connection strings can contain usernames, passwords, tokens, keys, or authentica
 1. **Current inventory foundation:** archive safety, resource groups, geodatabase roots, and p20/p30 project-variant identification. The supplied real-world packages use 7-Zip, so the importer now supports ZIP and 7z through the pinned py7zr 1.1.4 library. The same member-name/collision/size preflight is applied to both; 7z extraction sets a total extraction-size ceiling. Symlink and special-file members are rejected during preflight before any extraction; the stable py7zr 1.1.4 API does not expose the newer enable_symlink argument. Synthetic 7z inspect/extract tests are in CI, but the two supplied packages have not yet been successfully inspected or extracted by the importer. Do not overstate dependency resolution.
 2. **Initial `.lyrx` adapter:** implemented with bounded JSON traversal, documented connection fields, credential-safe summaries, exact package-path matching, and synthetic/integration tests. Current-head cross-platform CI passed in [run 50229373442](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50229373442) on Windows, Linux, and macOS. Real-world ArcGIS Pro fixture validation remains open. Real-world fixture validation remains open.
 3. **`.mapx` adapter:** proceed only after representative fixtures and verified structure are available.
-4. **Project-level `.aprx` access:** evaluate a supported API/bridge; otherwise report `not_inspected` and preserve source.
+4. **Project-level APRX access:** implement the bounded, license-free CIM XML/JSON parser and reference resolver; preserve source and report unsupported structures.
 5. **Package dependency graph:** connect project/map/layer references to package resources; report missing, external, unsupported, and matched packaged resources with evidence.
 6. **Conversion routing:** send only validated, supported resources to the relevant data/style/layout converters. Keep package extraction separate from project reconstruction.
 
@@ -151,7 +155,7 @@ Standalone .lyrx and .mapx files may still appear as explicitly added package re
 
 1. **Treat embedded APRX as the primary project definition.** Inventory every embedded APRX compatibility variant when present, select/label them by compatibility, and do not double-count a pair of variants as two different projects.
 2. **Do not require .lyrx or .mapx members.** Keep their standalone adapters as optional paths for actual members only. An empty group is informational, not a warning.
-3. **Move project dependency discovery to APRX.** The existing .lyrx JSON adapter remains useful for standalone .lyrx members, but it cannot discover the package's complete map/layer graph. APRX inspection needs a supported, documented route. Do not query undocumented SQLite tables or infer layer definitions from file names.
+3. **Move project dependency discovery to APRX.** The existing .lyrx JSON adapter remains useful for standalone .lyrx members, but it cannot discover the package's complete map/layer graph. APRX inspection needs a bounded, license-free CIM XML/JSON parser and project-reference resolver. Do not query undocumented SQLite tables or infer layer definitions from file names.
 4. **Separate project structure from datasets.** Once a supported APRX reader exists, report maps, layers, tables, layouts, renderer/symbol references, and data connections as project objects linked to package resources or external sources. Do not mistake a dataset being present in the archive for proof that a particular project layer references it.
 5. **Keep extraction and reconstruction claims distinct.** Safely extracting the package preserves the APRX, but it does not import the APRX's map/layer definitions into RustGIS. Until reconstruction is implemented, report the project definition as preserved but not interpreted/reconstructed.
 6. **Validate with real projects without Esri prerequisites.** Use the supplied real PPKX fixtures, sanitized structural assertions, synthetic XML/JSON CIM cases, and independent parser cross-checks where available. ArcGIS Pro may be used by maintainers for supplemental comparison if they already have access, but its absence must not block implementation, CI, or acceptance.
