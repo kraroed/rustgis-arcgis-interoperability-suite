@@ -641,3 +641,19 @@ This refines the implementation sequence: create a new map; build groups parent-
 ### Unified plugin CIM relationship fix — exact-head cross-platform build verified (2026-12-19)
 
 The unified ArcGIS Import plugin now uses the exact CIM `standaloneTables` property spelling when constructing its graph reference path, matching the standalone source fix. This resolves the earlier false-unresolved table reference case. Unified PR #5 head `ef5d179f9521dcab5500ecb3f079deba8d74024e` passed Windows/Linux/macOS in [run 50454866672](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50454866672); each platform ran 13 helper tests and 24 unified tests. Windows artifact `17296630917` was downloaded and inspected: outer ZIP SHA-256 `567157c35a72c95806b63fc349c64a9c85d1c9af9362908ef0b9f0c0d6397508`; inner `.rgplugin` SHA-256 `a4199d8112c845486d41aa4767edacc476c2d4ecfe9acd6b3d1d9461db98ebf1`. It contains 17 entries, both APRX modules, the graph adapter, batch/ambiguity-aware verifier, and the `verify-extracted-data` command with `files`-only permission; all 12 Python files compile. The build is ready for manual RustGIS v0.11.0 installation testing. No desktop installation, live catalog call, map/table loading, project reconstruction, or conversion fidelity is claimed.
+
+
+## 2Q. Ordered APRX object relationships and native reconstruction handoff — 2026-12-19
+
+The graph resolver now inventories ordered map-layer references, nested group/subtype members, parent relationships, map-owned standalone tables, and associated source indexes. The standalone importer PR #3 provides the independent implementation; the unified plugin port is in draft PR #5. A CIM property-path case mismatch in `CIMMap.standaloneTables` was corrected by retaining the exact property spelling found in the source object. Corrected private-fixture aggregate results:
+
+| Relationship check | Fixture 1 | Fixture 2 |
+|---|---:|---:|
+| Map-layer references resolved | 12/12 | 72/72 |
+| Map-owned standalone-table references resolved | 0/0 | 14/14 |
+
+The 72 fixture-2 map-layer references include nested group/subtype members. These are graph relationship results only; they do not demonstrate feature/table reads, conversion, or visual fidelity. Two CIM parts in each fixture remain unreachable from recognized project roots and are not assumed unused.
+
+Unified PR #5 exact head `ef5d179f9521dcab5500ecb3f079deba8d74024e` passed Windows/Linux/macOS CI [50454866672](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50454866672), 13 helper protocol tests and 24 plugin tests per platform. The Windows test package artifact `17296630917` was downloaded and inspected; outer ZIP SHA-256 `567157c35a72c95806b63fc349c64a9c85d1c9af9362908ef0b9f0c0d6397508`; inner `.rgplugin` SHA-256 `a4199d8112c845486d41aa4767edacc476c2d4ecfe9acd6b3d1d9461db98ebf1`. Both APRX modules and the verification command are present; all 12 Python files compile.
+
+Native reconstruction can use an isolated staging map with RustGIS's existing `map.new` → `layer.addData` → `map.save` → `map.remove` sequence, then `map.import` to append the generated map. Native style/layout append commands are `style.import` and `layout.import`. This approach preserves the user's existing map/project and avoids a plugin-forbidden project replacement. It remains to be implemented and tested in the desktop app.
