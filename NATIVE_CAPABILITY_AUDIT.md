@@ -405,3 +405,12 @@ Latest upstream main changed native FileGDB catalog listing: `filegdb::list` now
 ### FileGDB feature-dataset name selection — source-level confirmation (2026-12-19)
 
 RustGIS v0.11.0 crates/data/src/filegdb.rs confirms that filegdb::layers lists dataset names from the geodatabase catalog, while filegdb::read iterates all own catalog tables and, when a layer name is supplied, retains every table whose bare name matches case-insensitively. It does not use a feature-dataset parent path to disambiguate. This means a unique bare-name match in a complete catalog is safe for the native selector even when CIM records a feature-dataset parent. Multiple same-name catalog entries would all be loaded and are therefore ambiguous; a truncated catalog cannot establish uniqueness. A qualified-only string is not a match for the native selector. The verifier must enforce these exact semantics and never proceed on duplicates or truncated catalogs.
+
+### RustGIS source review refresh — 2026-12-19
+
+- Latest published upstream release remains `v0.11.0`, tag commit `277d8b3f0a659a79931e0eb1a58276c92b3691a7`, published 2026-12-14. This remains the user's installed compatibility baseline.
+- User fork `kraroed/RustGIS` `main` remains at `507819d5c7eface0b07ef919a7d20544ba0e15d8` (2026-12-17); it is not the same as upstream `main`.
+- Upstream `opengeos/RustGIS` `main` is now `95b0b15d517cde16bebb15961b2f10b88a2be331` (2026-12-19), 36 commits ahead of the previously reviewed `b3c2ea2714e2089480b1a934187e299b8635d570`. The relevant new source-head addition is `crates/engine/src/cmd/packages.rs`: native Add Data can unpack ArcGIS package formats (.ppkx, .mpkx, .lpkx, .mpk, .lpk), enumerate package datasets through `info.fileLayers`, and add supported datasets. The command surface documents package-path and dataset-layer selection.
+- That `packages.rs` implementation is absent at the published `v0.11.0` tag and is therefore **unreleased**. Do not make the current plugin or user's installed RustGIS depend on it. It is a future native capability to reuse if and when it reaches a published release.
+- The native package Add Data path handles data resources; it is not an APRX CIM parser or a full project/map/layout reconstruction engine. It does not remove the need for the suite's license-free APRX relationship parser or the separate fidelity/acceptance gates.
+- The process-plugin manifest ABI remains `1` in the inspected release and source head. No change to the current v0.11.0 target or this PPKX extraction task is justified by the source-head additions.
