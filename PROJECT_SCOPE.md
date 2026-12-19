@@ -435,3 +435,8 @@ The next in-scope implementation uses RustGIS's append-only native APIs (map.imp
 
 
 **Unified APRX verification test correction (2026-12-19):** PR #5 head `9037e35747df1b3b46d99eeaf0469d4fdd060475` exposed one macOS test failure because a privacy assertion incorrectly checked the entire local package inventory, which intentionally lists package member paths. The graph-summary privacy boundary is the APRX summary only. The test now checks that scope and the explicit graph privacy flags. Corrected PR #5 head `bedfc95a02f1a6240076195cf72bc0f6cec1fd60` is under exact-head cross-platform CI [run 50452638261](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50452638261). Do not count the prior run as a pass; desktop command execution and installation remain pending.
+
+
+### Native project reconstruction route — design established (2026-12-19)
+
+Upstream RustGIS provides a concrete non-destructive path: build a minimal native `.rgis` project from the `schema/fixtures/empty.rgis` map/project structure; use `map.import` to append one map skeleton and make it active; then use `layer.addData` with the already-extracted PPKX folder and exact package-relative dataset paths to add supported datasets to that map. Repeat for each CIMMap. `layer.addData`'s package `layers` array can add several datasets in one call/undo step. `info.fileLayers` remains the native catalog verification stage. This reuses RustGIS's FileGDB reader and preserves the active project. It is a design-level route only; map-to-layer ownership/order, feature-dataset paths, standalone tables, camera/CRS, symbology/layouts, and desktop acceptance remain open. See `NATIVE_CAPABILITY_AUDIT.md` §1.7.
