@@ -175,3 +175,12 @@ The unified manifest should declare one plugin id, one ArcGIS Import tab, and ne
 6. Create the unified plugin skeleton only after the helper harness passes; then consolidate modules with regression tests.
 
 **M1 status remains in progress.** No milestone is marked complete, no existing source repository has been modified, and no converter has been consolidated or re-released by this audit.
+
+
+## 1.3 APRX/CIM project-relationship capability (2026-12-19)
+
+The published RustGIS target remains v0.11.0 and has no native APRX/CIM project parser or project-package reconstruction path. Current upstream package Add Data is a separate source-head capability and does not replace this work. The suite's standard-library APRX reader is therefore an ArcGIS-specific plugin capability, not a duplicate of a native RustGIS parser.
+
+The reader now distinguishes references to parsed CIM XML/JSON parts from references to other archive resources (including binary resources), missing archive members, and invalid paths. It uses archive-root CIMPATH matching; it does not resolve paths relative to the source CIM file and no longer treats a unique basename as sufficient evidence. It rejects case-folded/Unicode-normalized duplicate archive member paths, traversal/absolute/drive paths, and malformed path segments. This is structural relationship classification only; it does not establish semantic project graph completeness or create RustGIS maps/layers/layouts.
+
+The new resolver implementation is in draft standalone importer PR [#2](https://github.com/kraroed/rustgis-arcgis-project-importer/pull/2), stacked as an independent branch against the existing APRX reader. Synthetic regression coverage is added; exact-head CI and real-fixture aggregate classification are pending. No RustGIS installation, desktop test, or conversion is claimed.
