@@ -613,3 +613,13 @@ Standalone importer PR #3 exact head e62338a6cd7eb084f8f94b773737ec7babf2a8fd pa
 The current graph recursively resolves direct and nested CIMGroupLayer/CIMSubtypeGroupLayer children, preserves parent/order paths, links exact data-source indexes, and resolves map-owned standalone-table references. Fixture 1: 12 layer references (12 top-level, 0 nested), all resolved; 0 map-owned standalone-table references. Fixture 2: 72 layer references (26 top-level, 46 nested), all resolved; 14 map-owned standalone-table references, all resolved. All these map references are project-root reachable. This supersedes the earlier direct-only counts and the earlier note that no map-table references were observed.
 
 The graph remains structural; it does not read feature rows or reconstruct RustGIS maps/layouts. Unified PR #5 is porting this graph; its exact-head cross-platform CI run 50454637261 is in progress on head a1d9b5146104ab3b5282e80ff3ddb8faf3d77d27. No unified artifact or desktop acceptance is claimed yet.
+
+
+## 2T. Nested CIM map-layer trees and standalone-table relationships — standalone prototype passed — 2026-12-19
+
+The standalone graph analyzer now recursively resolves nested CIMGroupLayer and subtype-group layer references, preserves sibling order/depth, and maps CIMMap standalone-table references to their CIMStandaloneTable objects and data-source indexes. Exact standalone code head `e62338a6cd7eb084f8f94b773737ec7babf2a8fd` passed all platform-independent tests and private-fixture analysis in [run 50454656435](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50454656435). Sanitized artifact `17296625445` (SHA-256 `31766f8de9b889f28f03d6a3362c05c4ab35fdbe8f2d86fec6e6ce2544403808`) was downloaded and inspected; no project/layer names or paths were present.
+
+- Fixture 1: 12 total map-layer references, all 12 top-level and resolved; no standalone tables.
+- Fixture 2: 72 total map-layer references, all resolved (26 top-level plus 46 nested group/subtype references); 14 standalone-table references, all 14 resolved to table objects and their data-source indexes.
+
+The earlier fixture 2 count of 26 represented top-level map layers only; it is superseded by 72 total references after nested group-layer expansion. This is still a CIM reference/object graph, not a rendered RustGIS project. It does not convert the group layer hierarchy, symbology, labeling, map extent, standalone table view configuration, or layout frames. The graph module and tests are being ported into unified PR #5; the latest unified standalone-table test exposed a CIM property-path casing issue and is being corrected before exact-head CI passes.
