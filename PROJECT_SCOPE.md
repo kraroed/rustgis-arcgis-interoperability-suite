@@ -666,3 +666,9 @@ The active unified import planner now includes internal object keys derived from
 Exact unified PR #5 head `d78d0a18f96225ec1847ceba888d79e9a0844cea` passed Windows, macOS, and Linux in [CI run 50458668434](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50458668434). Artifacts Windows `17297507835`, macOS `17297887063`, and Linux `17298440539` passed outer/inner ZIP CRC checks; each contains the planner, preview command, root dispatcher, and platform-specific converter binaries; all 14 Python files compile. These are package checks, not desktop runtime or reconstruction acceptance.
 
 Future execution must use stable CIM keys for internal associations and RustGIS numeric IDs for created resources. Map tab order is not yet preserved by the planner; this must be implemented or explicitly reported before fidelity claims. Native group ordering, mixed empty/non-empty groups, rollback, and live FileGDB behavior still require executable tests.
+
+### Stable CIM identity validation — 2026-12-19
+
+Importer PR #5 exact head `d78d0a18f96225ec1847ceba888d79e9a0844cea` passed all three CI platforms in [run 50458668434](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50458668434). Stable identities based on CIM part and object path now distinguish maps/layers/groups/tables even when names duplicate; the new regression test verifies children of same-named groups remain distinct.
+
+Windows `17297507835`, macOS `17297887063`, and Linux `17298440539` artifacts were inspected. All ZIP CRC checks passed; all packages include the planner and preview command, with 14/14 Python files compiling. This is still planner and packaging validation only. Do not claim desktop installation, live FileGDB execution, native reconstruction, rollback, or fidelity. The importer must remain usable without ArcGIS Pro, ArcPy, or an Esri license.
