@@ -617,3 +617,15 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [ ] If containment still fails, use the phase-specific message to isolate the failing check; do not weaken path safety.
 - [ ] Configure private fixture CI access and run real-package regression; skipped fixture tests are not passes.
 - [ ] Keep PR #5 draft until real-package extraction acceptance.
+
+
+## PPKX validation gate results — 2026-12-19
+
+- [x] Exact-head Windows/Linux/macOS CI passed: [run 50518091190](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50518091190), commit `3c59723b92c1eec156c28cff59bf055990335ab8`.
+- [x] Package importer tests: 62 passed, 1 warning on each platform.
+- [x] Unified plugin foundation suite completed successfully on all platforms.
+- [x] Downloaded and inspected Windows artifact `17321648351`; outer digest matched, inner archive integrity passed, 20 entries, 15 Python modules compiled, manifest/permissions verified.
+- [ ] User desktop retest of the same two-input Import ArcGIS Project Package action with `Make_a_layout.ppkx` and a newly empty destination.
+- [ ] If extraction completes, inspect extracted resource tree and run Verify Extracted Project Data; do not infer native project reconstruction.
+- [ ] Configure private fixture CI access and run real-PPKX regression; current skip is not acceptance.
+- [ ] Keep PR #5 draft until real-package extraction and subsequent data verification gates pass.
