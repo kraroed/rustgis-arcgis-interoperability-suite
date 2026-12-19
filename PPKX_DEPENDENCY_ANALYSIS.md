@@ -342,3 +342,10 @@ The current standalone importer PR #2 head `a23824630cb637b79552f0dbcec44060e711
 | Fixture 2 | 321 | 237 | 80 | 0 | 4 | 317 |
 
 This is a meaningful improvement over the prior reader's unresolved counts (26 and 84) because references to existing non-CIM package resources are no longer incorrectly treated as unresolved. The remaining 4 references in each fixture are explicitly split between missing and invalid paths. These counts still do not prove semantic graph completeness: an existing member match is only a structural target classification. Full project-object relationship modeling, data-source resolution, conversion, and RustGIS desktop acceptance remain open. PR #2 stays draft and unmerged pending explicit user approval.
+
+
+## 2L. Exact CIMPATH resolver ported into unified ArcGIS Import — 2026-12-18 local
+
+The exact archive-root CIMPATH resolver from standalone importer PR #2 head `a23824630cb637b79552f0dbcec44060e7119c24` has now been ported into the unified ArcGIS Import PR #5 branch. The unified adapter adds aggregate counts for CIM-part targets, other package-resource targets, missing targets, and invalid paths. The unified regression test now includes a CIM map/layer target plus a non-CIM binary thumbnail resource and asserts both target categories separately. The parser's focused tests were also ported, including percent encoding, case/Unicode normalization, traversal/absolute paths, malformed segments, and duplicate normalized member rejection.
+
+Unified PR #5 current head is `eecdc0edfd6463d14c10764ebb50dacb529d0f7f`; exact-head cross-platform CI [run 50450370734](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50450370734) has been triggered and is pending. This supersedes the prior basename-fallback adapter description. The standalone exact resolver has passed 28 tests and real-fixture classification (see §2K), but the unified port must pass its own tests and Windows/Linux/macOS package build. No plugin artifact, RustGIS installation, project reconstruction, or desktop acceptance is claimed yet. Keep PR #5 draft.
