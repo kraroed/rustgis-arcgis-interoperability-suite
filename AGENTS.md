@@ -98,3 +98,17 @@ If no code was changed, say so. If a check was not run or could not be observed,
 ## 9. Conflict handling
 
 If any instruction in a related repository, workflow, prior conversation, or task request conflicts with this master governance, stop and resolve the conflict against `PROJECT_SCOPE.md`. Do not silently follow the conflicting local instruction. If resolving it requires a scope change, use the approval process in Section 3.
+
+
+## 10. Mandatory new-conversation and session-resumption protocol
+
+At the start of **every new conversation** about this suite, and before resuming meaningful work after a context gap:
+
+1. Read the suite-root `README.md`, `AGENTS.md`, `PROJECT_SCOPE.md`, `TASK_CHECKLIST.md`, and the relevant sections of `DEVELOPMENT_WORKFLOW.md`.
+2. Identify the exact active project/repository from the user's request. Read that repository's `README.md`, current status/progress document (for example `PROTOTYPE_STATUS.md`), relevant strategy/design documents, and current open PR/branch state.
+3. Check supporting repositories and fixtures referenced by the documentation, including `kraroed/rustgis-arcgis-test-fixtures` when package fixtures are relevant. Do not assume test data lives in the implementation repository.
+4. Reconcile documentation against live GitHub state: branch heads, commits, PRs, workflow runs, artifacts, and any user-reported installation or desktop test. Prefer current evidence over stale notes or conversation summaries.
+5. Create a concise internal session baseline: current goal, approved scope, current implementation state, last verified commit/CI/artifact, unresolved issue, next acceptance gate, and documents that must change.
+6. Complete the applicable pre-work checklist before editing code, requesting user testing, or making a status claim. If essential documentation or repository evidence cannot be accessed, say so and do not guess.
+
+This is a **per-conversation gate**, not a one-time onboarding step. Conversation memory is a reminder only; the repository documentation and live repository state are authoritative. Do not ask the user to repeat information that is already available in the documented project repositories or supporting fixture repositories.
