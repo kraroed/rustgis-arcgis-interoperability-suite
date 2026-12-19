@@ -57,6 +57,7 @@ Use this checklist for every meaningful engineering task. Copy the task record i
 
 ## Post-work gate
 
+- [ ] **No undocumented progress:** record every meaningful implementation, fix, discovery, limitation, test result, compatibility review, artifact change, and user test in the affected documentation and applicable master records during this same work cycle. Do not defer it; do not mark the task complete until documentation and checklists are synchronized.
 - [ ] Review the diff and confirm only intended files changed.
 - [ ] Run relevant local checks where available and record exact commands/results.
 - [ ] Inspect existing CI for the exact commit before triggering runs.
