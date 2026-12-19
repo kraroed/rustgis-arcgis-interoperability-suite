@@ -121,9 +121,9 @@ The earlier successful artifact at ba16550fcaf2045caa7709d58d9e277b5fb59c99 pred
 
 ### Batch-enabled APRX verification artifact — 2026-12-19
 
-- [x] Exact code head `42a6c5d999b1d5707a2e708931e77c39391ef920` passed Windows/Linux/macOS in [run 50453347326](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50453347326).
-- [x] Windows artifact `17295712420` downloaded; inner `.rgplugin` contains `aprx_reader.py`, `aprx_graph.py`, and `verify-extracted-data` with `workspace_offset` form input.
-- [x] All 12 packaged Python files compiled; SHA-256 `cd8b013ef75c779078fa5047d208a87219d5652ee8626f73f37200d356c80a8e`.
+- [x] Exact code head `e5eb62cc114fd285bc2288405438a8728e1a273e` passed Windows/Linux/macOS in [run 50453948232](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50453948232).
+- [x] Windows artifact `17295628539` downloaded; inner `.rgplugin` contains `aprx_reader.py`, `aprx_graph.py`, and `verify-extracted-data` with `workspace_offset` form input.
+- [x] All 12 packaged Python files compiled; SHA-256 `b70635c2942dc8ed1712a295a190d45ed0aec357ffd8f1746df2242d7bf12489`.
 - [ ] Install in RustGIS v0.11.0 and run the command against the extracted private fixtures. Host responses are currently mocked in CI.
 - [ ] Inspect dataset-level results, then implement append-only native map/layer/layout reconstruction and real-world fidelity checks.
 
