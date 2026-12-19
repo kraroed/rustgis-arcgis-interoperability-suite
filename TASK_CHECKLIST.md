@@ -501,3 +501,16 @@ Complete this section at the beginning of every new conversation about the RustG
 - [ ] If any required source is inaccessible or contradictory, disclose the gap and resolve it before making assumptions.
 
 **Session rule:** Repeat this gate in every new project conversation. Do not rely on prior chat summaries as the source of truth. Update affected documentation in the same work cycle as every meaningful implementation, test, CI, fixture, or acceptance change.
+
+## PPKX nested FileGDB inspection-extraction regression — 2026-12-19
+- [x] Confirmed Inspect uses a temporary extraction directory before embedded APRX inspection.
+- [x] Located the reported containment failure in the bounded 7-Zip writer path; exact root cause remains unproven.
+- [x] Added a synthetic nested FileGDB 7-Zip extraction regression test.
+- [x] Added privacy-preserving real-fixture extraction tests for the private PPKX repository.
+- [x] Added conditional private-fixture checkout to unified cross-platform CI; skipped fixtures are explicitly not a pass.
+- [x] Updated importer README and PROTOTYPE_STATUS.md to record the regression and limits.
+- [ ] Confirm private fixture checkout and actual test execution in exact-head CI run 50510095346 (head e358c1c31bab8e2842f7bd77256449f1cec871c4).
+- [ ] Reproduce and fix the real-fixture extraction failure without weakening path/archive safety.
+- [ ] Add regression coverage for the demonstrated failure and rerun exact-head Windows/Linux/macOS CI.
+- [ ] Inspect the new Windows .rgplugin and verify runtime module/package contents.
+- [ ] User installs and retests Inspect ArcGIS Project Package in RustGIS Desktop; record exact version and result.
