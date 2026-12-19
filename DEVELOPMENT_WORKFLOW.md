@@ -478,3 +478,15 @@ Docs-only PR run [50520990949](https://github.com/kraroed/rustgis-arcgis-import/
 Following the successful real-package extraction (113 resource files), the user ran **Verify Extracted Project Data**. The reported result was `status: verified`: both embedded APRX documents readable (2/2); both FileGDB workspace catalogues read (2/2); all four package dataset references resolved and found (4/4); zero unsupported APRX documents, skipped/remaining/failed/truncated workspaces, unresolved FileGDB connections, missing/unverified/ambiguous datasets, or non-FileGDB connections. The check used RustGIS `info.fileLayers` (native FileGDB reader with supported GDAL fallback), batch offset 0 and limit 64. The privacy summary confirmed that project names, workspace paths, dataset names, connection strings, and raw CIM were excluded.
 
 This closes the package's read-only **catalog-name verification** gate. It does not load data into map layers or validate feature rows, geometry, fields, reconstructed project structure, or visual fidelity. Next milestone: implement and test non-destructive native data loading and project reconstruction against published RustGIS v0.11.0 capabilities. Ambiguous or unsupported references must be reported, never guessed. PR #5 remains draft; do not conflate successful extraction/catalogue verification with full import acceptance.
+
+
+## APRX reconstruction design work — 2026-12-19
+
+The design-only artifact `NATIVE_APRX_RECONSTRUCTION_DESIGN.md` was added to the unified importer branch. It does not alter the runtime code tested by the preceding code-head CI, but a new documentation commit may trigger a new workflow and must be checked before relying on current PR-tip status.
+
+| Repository / PR | Commit at review | Run | State | Blocker / next action |
+|---|---|---|---|---|
+| Unified ArcGIS Import PR #5 | `ebf4e3754c3beed6fff8a99634da0cabb10f3bf7` | [50555410372](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50555410372) | In progress at review | Check all Windows/Linux/macOS jobs and artifact packaging. Private fixture checkout was skipped because `ARCGIS_FIXTURES_TOKEN` was unavailable; this is not real-fixture CI coverage. The documentation-only design commit that follows requires its own exact-head check if CI is triggered. |
+| Unified ArcGIS Import PR #5 — preceding docs run | `678f811accfe503e92abb0bb74bdfe5f914017da` | [50555205852](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50555205852) | Cancelled | Platform jobs had completed successfully before cancellation; do not describe the overall run as passed. Private fixture checkout was skipped. Prefer the newer exact-head run. |
+
+The next implementation work is independent of the pending documentation CI: strengthen the pure plan/schedule contract, then build a fake-host adapter with deterministic fault injection. Do not enable real `host.run` mutations until those tests pass. Keep PR #5 draft.
