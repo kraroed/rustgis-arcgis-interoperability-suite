@@ -420,3 +420,9 @@ The active unified planner now attaches internal stable keys to map, layer/group
 Unified PR #5 exact head `d78d0a18f96225ec1847ceba888d79e9a0844cea` passed Windows/macOS/Linux in [run 50458668434](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50458668434). Artifacts Windows `17297507835`, macOS `17297887063`, and Linux `17298440539` were inspected. All outer and inner ZIPs pass CRC validation; each package contains the root dispatcher, planner, preview command, and platform converters; all 14 Python files compile. This validates the read-only planner and packages only, not native execution or desktop fidelity.
 
 The next executor must use these stable CIM keys to map created RustGIS numeric layer/group IDs back to the exact planned nodes. Continue failure-injection tests before enabling execution.
+
+### Stable CIM identities and duplicate group-name regression verified — 2026-12-19
+
+Importer PR #5 exact head `d78d0a18f96225ec1847ceba888d79e9a0844cea` passed Windows, macOS, and Linux in [CI run 50458668434](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50458668434). The planner retains stable part/object-path identities for maps, layers, groups, and tables; parent associations do not depend on duplicate display names. A regression test covers two same-named groups.
+
+Artifacts inspected: Windows `17297507835`, macOS `17297887063`, Linux `17298440539`. All outer archives and inner `.rgplugin` files pass CRC validation. Each package contains 19 entries; all 14 Python files compile and the planner/preview command are present. This closes the duplicate-name planner regression and cross-platform packaging gate only. Desktop runtime, live FileGDB import, native resource creation, rollback, and fidelity remain open. PR #5 remains draft.
