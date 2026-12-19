@@ -128,3 +128,15 @@ The earlier successful artifact at ba16550fcaf2045caa7709d58d9e277b5fb59c99 pred
 - [ ] Inspect dataset-level results, then implement append-only native map/layer/layout reconstruction and real-world fidelity checks.
 
 Current PR #5 head `95e054d81df37b4708647080211169208324d9ce` contains documentation-only updates after the validated code head. PR remains draft and unmerged.
+
+
+### APRX map relationship and reconstruction gates — 2026-12-19
+
+- [x] Record ordered CIM map-to-layer references and source-data indexes in standalone graph analysis.
+- [x] Verify exact standalone PR #3 head 2d7b772332326836f90c68cbf8265fef0d884207; 36 tests passed and sanitized fixture artifact 17296370022 inspected.
+- [x] Audit published v0.11.0 native commands for append-only map/layer/layout creation.
+- [ ] Join each ordered map-layer reference to its exact data source and reject ambiguous duplicate FileGDB dataset names.
+- [ ] Build the first native map import with `map.new` and `layer.addData`; validate layer order and report partial/unsupported items.
+- [ ] Verify map CRS/camera transformation before setting destination extent.
+- [ ] Translate supported renderers/labels and native layout elements; report fidelity losses.
+- [ ] Install and test in RustGIS desktop; real conversion/output review remains user acceptance.
