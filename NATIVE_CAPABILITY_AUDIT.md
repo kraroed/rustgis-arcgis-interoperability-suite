@@ -328,3 +328,19 @@ The verification command now supports bounded pagination: `workspace_offset` sel
 **Evidence:** The unified plugin's mocked host-response tests passed on PR #5 code head `ba16550fcaf2045caa7709d58d9e277b5fb59c99`, [Windows/Linux/macOS CI run 50452878790](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50452878790). This confirms command wiring and response handling, not actual desktop invocation. Real extracted FileGDB catalog reads and dataset-level verification remain pending user acceptance.
 
 **Design decision:** Do not implement a second FileGDB reader in the plugin. Use the published RustGIS catalog command; keep APRX-specific parsing and source-to-destination mapping in the interoperability plugin.
+
+
+## Native APRX reconstruction primitives confirmed — 2026-12-19
+
+The published RustGIS v0.11.0 source provides a license-free construction path without replacing the open project:
+
+- `map.new` appends a new map to the current project and returns its unique name; `map.activate` selects it.
+- `layer.addData` accepts a path and optional exact dataset name. Its FileGDB branch calls `rustgis_data::filegdb::read_dir(path, layer)` and uses RustGIS's native reader; the `.gdb` directory is passed directly, not the original `.ppkx`.
+- `layer.move` supports explicit layer ordering within the new map.
+- `map.zoomToExtent` accepts a longitude/latitude bounding box; `map.goToXY` can set a center and scale when a verified coordinate transformation is available.
+- `map.save` writes a native `.rgismap`; `map.import` reads a map file and appends it. It does not replace the current project.
+- `layout.new` creates a native layout (including blank or map-template page presets); `layout.addElement` creates native frames, text and surrounds; `layout.save` writes `.rgislayout`; `layout.import` appends it.
+
+The correct implementation is incremental and append-only: create each destination map with `map.new`, add only verified supported datasets using the extracted `.gdb` directory and exact catalog name, restore layer order with `layer.move`, set the extent only when its CRS conversion is validated, and create supported layout elements through native layout commands. Preserve unsupported CIM properties in a conversion report rather than guessing. Do not call `project.open`/`project.openText`, and do not duplicate the native FileGDB reader.
+
+This is a source/API capability audit, not a completed implementation or desktop test. Duplicate dataset names across feature datasets remain ambiguous because the native selector is name-only. Map coordinate transformation, renderer/label translation, standalone table loading, and full layout element mapping require separate tests.
