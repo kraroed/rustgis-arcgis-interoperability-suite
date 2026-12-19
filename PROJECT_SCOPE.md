@@ -683,3 +683,8 @@ RustGIS v0.11.0 source confirms `group.add` returns a numeric group ID and moves
 ### APRX execution schedule: validation-only stage — 2026-12-19
 
 A pure schedule builder now exists in the unified importer branch. It turns a fully ready append-only plan into symbolic native-command operations, validates stable CIM identities and package-contained FileGDB paths, and deduplicates project-global tables. It is intentionally non-executing (`execution_enabled: false`). The first review identified that nested group parent links still need explicit `group.setParent` schedule entries; no transaction runner, live command invocation, or rollback has been implemented. Keep the read-only preview as the only user-facing workflow until schedule correctness, mock transaction/failure tests, exact-head cross-platform CI, and eventual RustGIS desktop tests are complete.
+
+
+### Nested group schedule correction — 2026-12-19
+
+The validation-only APRX schedule now represents nested group parenting with explicit symbolic `group.setParent` operations after group creation, keyed by stable CIM identities, and rejects cyclic parent graphs. This is not runtime execution: numeric RustGIS IDs are not resolved, no mutation command is called, and no rollback has been tested. Empty groups and mixed sibling ordering remain fidelity risks. Keep execution disabled pending exact-head CI, a mockable transaction runner with failure injection, and RustGIS desktop validation.
