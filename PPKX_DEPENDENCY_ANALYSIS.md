@@ -330,3 +330,15 @@ The reader now indexes every APRX archive member, not only CIM XML/JSON parts, a
 Exact latest standalone importer head `07c446ffbba7c6e06c2d11ee40ff6a287e8797c3` passed [CI run 50450021979](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50450021979): **22 tests passed**, both real PPKX packages extracted, all four APRX files inspected, and sanitized artifact `17293688576` was downloaded and checked. It contains exactly two valid JSON files and no private member names, paths, connection strings, or raw package content.
 
 Archive-wide matching reduced unresolved CIMPATH references from 26 to **4** in fixture 1 and from 84 to **4** in fixture 2. This is a major improvement, but the remaining four references per fixture are still unresolved and must be classified before the project graph can be considered complete. Maps/layouts/layers/tables are currently structural counts, not reconstructed RustGIS objects.
+
+
+## 2K. Exact-head CIMPATH classification results — 2026-12-18 local
+
+The current standalone importer PR #2 head `a23824630cb637b79552f0dbcec44060e7119c24` passed [CI run 50450098879](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50450098879). The private fixture checkout succeeded; **28 tests passed**; both PPKX fixtures were extracted; all four APRX files were inspected; sanitized report generation, upload, and manifest validation passed. Artifact `17294331712` was downloaded and inspected. It contains exactly two JSON reports and no private member names, project names, paths, connection strings, or raw CIM payloads.
+
+| Fixture | CIMPATH refs | Parsed CIM part targets | Other package resource targets | Missing targets | Invalid paths | Resolved |
+|---|---:|---:|---:|---:|---:|---:|
+| Fixture 1 | 90 | 64 | 22 | 2 | 2 | 86 |
+| Fixture 2 | 321 | 237 | 80 | 0 | 4 | 317 |
+
+This is a meaningful improvement over the prior reader's unresolved counts (26 and 84) because references to existing non-CIM package resources are no longer incorrectly treated as unresolved. The remaining 4 references in each fixture are explicitly split between missing and invalid paths. These counts still do not prove semantic graph completeness: an existing member match is only a structural target classification. Full project-object relationship modeling, data-source resolution, conversion, and RustGIS desktop acceptance remain open. PR #2 stays draft and unmerged pending explicit user approval.
