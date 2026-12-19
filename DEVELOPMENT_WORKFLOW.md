@@ -445,3 +445,8 @@ Windows artifact `17320853753` was downloaded and inspected. Outer ZIP SHA-256 `
 | Native project reconstruction/fidelity | Not implemented/accepted | Pending | Separate later milestones |
 
 PR #5 remains draft. Do not claim that the artifact's structural checks prove real PPKX extraction, dataset readability, or native project reconstruction.
+
+
+## PPKX extraction retest update — 2026-12-19
+
+The user installed the corrected Windows `.rgplugin` and repeated the two-input Import ArcGIS Project Package workflow with `Make_a_layout.ppkx`. The attempt progressed beyond the earlier `esriinfo/thumbnail/thumbnail.png` failure but failed at `p20/make_a_layout.gdb/a00000001.TablesByName.atx` with `Package path escapes destination`. This remains a real-package extraction failure. Synthetic Windows tests for the thumbnail and nested FileGDB member paths are not sufficient evidence for this package. The next engineering gate is to isolate the exact containment check and reproduce the real 7-Zip/FileGDB path behavior while retaining all archive safety checks. PR #5 stays draft; no extraction or project-import acceptance is claimed.
