@@ -12,6 +12,10 @@ This workflow applies to the unified ArcGIS Import plugin, its converter modules
 - Before any project-specific status claim, recommendation, code edit, test request, or release action in a new conversation, complete the **Session-start gate** in `TASK_CHECKLIST.md` under the authority of `AGENTS.md`. Produce the evidence-based startup report; do not substitute memory or stale notes.
 - Apply **No undocumented progress** to every meaningful milestone. Update module documentation and the applicable master records in the same work cycle; documentation is part of the task's completion criteria, not deferred cleanup.
 
+## Conversation handoff and continuity
+
+When a long project conversation approaches a point where continuity may be at risk, proactively suggest a fresh conversation with a complete handoff. Include (1) a suggested conversation title and (2) one copy-ready first message beginning with `Refresh memory —` that names the exact active work path, repositories/branch/PR, unresolved issue, and next acceptance criterion. The user should only need to copy the prompt and apply the suggested title if the ChatGPT interface does not set it automatically. Do not imply that the assistant can rename the conversation directly or monitor the exact context-window threshold.
+
 ## Standard milestone loop
 
 At each meaningful implementation milestone:
