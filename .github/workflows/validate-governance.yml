@@ -78,7 +78,7 @@ jobs:
               "post-work gate": checklist,
               "acceptance evidence": checklist,
               "session-start gate": checklist,
-              "no undocumented progress": agents,
+              "no undocumented progress": checklist,
           }.items():
               if label not in content.lower():
                   print("TASK_CHECKLIST.md is missing:", label)
