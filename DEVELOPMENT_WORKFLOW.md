@@ -289,3 +289,8 @@ Unified ArcGIS Import PR #5 code head `42a6c5d999b1d5707a2e708931e77c39391ef920`
 ### Standalone APRX map-layer reference milestone — 2026-12-19
 
 Standalone importer PR #3 head `2d7b772332326836f90c68cbf8265fef0d884207` passed exact-head CI [50453795254](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50453795254). It now emits ordered top-level CIMMap layer references with unique resolved layer-object pointers and data-source indexes. Sanitized artifact `17296370022`, SHA-256 `dda2a6df95fa36489eeaf85d96b3b36e55076ccf3ef950a50a414d6fe51f5c32`, was downloaded and checked for name/path leakage. Real-fixture aggregate: 12/12 map-layer refs resolved in fixture 1; 26/26 in fixture 2. This does not yet map nested group-layer children or standalone tables to maps. Port this helper and aggregate counts to unified PR #5 before project reconstruction.
+
+
+### Duplicate-safe batched verification exact code-head result — 2026-12-19
+
+Unified PR #5 code head `e5eb62cc114fd285bc2288405438a8728e1a273e` passed all three platforms in [run 50453948232](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50453948232). Windows artifact `17295628539` was downloaded and inspected: inner `.rgplugin` SHA-256 `b70635c2942dc8ed1712a295a190d45ed0aec357ffd8f1746df2242d7bf12489`, 17 entries, both APRX modules, batch-offset command, all 12 packaged Python sources compile. The verification command now reports batch-local results and classifies duplicate dataset names as ambiguous/unverified. PR head `30aa17622ae485c24df0f3b28611b22f128788f4` contains documentation/provenance updates only; exact-head CI rerun is pending. No RustGIS desktop install or live catalog execution is claimed.
