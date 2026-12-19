@@ -464,3 +464,8 @@ Validated code head `42a6c5d999b1d5707a2e708931e77c39391ef920` passed exact-head
 ### Batched native FileGDB catalog verification — 2026-12-19
 
 Unified ArcGIS Import PR #5 adds repeatable pagination to the read-only native FileGDB catalog verifier. It accepts workspace_offset, checks up to 64 sorted workspaces per run, and returns workspace_catalog_next_offset when more remain. The command remains read-only; separate batch reports are not automatically combined. The manifest exposes the offset as a numeric command-dialog field. Regression coverage includes first/next batch and invalid offsets. Exact code head `42a6c5d999b1d5707a2e708931e77c39391ef920` passed all-platform CI run `50453347326`; batch-enabled artifact `17295712420` was inspected and verified. No live RustGIS desktop run or dataset catalog verification has occurred.
+
+
+### APRX map-to-layer relationship milestone — standalone prototype passed (2026-12-19)
+
+Standalone graph PR #3 now extracts ordered top-level CIMMap layer references, resolves each reference to a unique layer object, and records the corresponding data-source indexes. Exact-head CI [50453795254](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50453795254) passed; sanitized artifact `17296370022` was downloaded and inspected. The real fixtures show 12/12 map-layer references resolved in fixture 1 and 26/26 in fixture 2. This is the first direct mapping from an ArcGIS map to the data connections needed to populate a native RustGIS map. It is not complete hierarchy: group-layer children and standalone-table-to-map associations remain open. The feature is currently in standalone PR #3 and must be ported to unified PR #5 before installation. See `PPKX_DEPENDENCY_ANALYSIS.md` §2S.
