@@ -366,3 +366,17 @@ A further source audit of the published v0.11.0 command surface confirms `group.
 `map.new` appends a new map but inherits the current active map's basemap/paper and may inherit its camera/projection in the project's coordinate system. It is not a clean ArcGIS camera import. APRX map spatial reference, extent, rotation, and scale must be parsed and transformed explicitly; only set a RustGIS extent/center after validating the source CRS transformation. If that cannot be established, preserve the safe default view and report the omitted extent rather than misplacing data.
 
 This expands the native construction audit only; no group or camera conversion code has been implemented or desktop-tested.
+
+### Native group hierarchy and project-table APIs — 2026-12-19
+
+The v0.11.0 command registry confirms the native primitives needed to preserve the APRX layer tree without inventing a second group model:
+
+- map.new creates a uniquely named map and makes it active; map.activate selects an existing map by name.
+- layer.addData loads a specific FileGDB dataset by exact bare dataset name from the extracted .gdb directory.
+- group.add creates a group, optionally under a parent group and/or with existing layer IDs.
+- layer.group moves a layer into/out of a group and supports a before placement; group.setParent nests a group and supports before placement.
+- group.set preserves group name, visibility and transparency; group.scaleRange preserves min/max scale visibility.
+- group.move and layer.move preserve the layer-tree drawing order.
+- info.project returns project map names, the active map's layers/groups, and the project-level tables list. Use includeFields=false to keep the response small; this can be used to avoid adding the same standalone table twice across map imports.
+
+These commands have no edit permission effect; they append/organize content in the active project. The planned importer should build groups parent-first, add exact supported data sources, move each layer into its group in source order, then apply visibility/transparency/scale ranges. It must skip ambiguous dataset names and preserve unsupported CIM properties in the report. This is source/API inspection only; no desktop import test has been performed.
