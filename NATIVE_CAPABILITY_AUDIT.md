@@ -194,3 +194,8 @@ The independent APRX reader's exact archive-root resolver passed 20 synthetic/fi
 ### Exact-head CIMPATH classification results (2026-12-18 local)
 
 Standalone importer PR #2 exact head `a23824630cb637b79552f0dbcec44060e7119c24` passed [CI run 50450098879](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50450098879): 28 tests passed, private fixtures checked out, both PPKX files extracted, all four APRX files inspected, and sanitized artifact `17294331712` verified. Fixture 1: 64 CIM-part targets, 22 other package resources, 2 missing, 2 invalid (90 total). Fixture 2: 237 CIM-part targets, 80 other package resources, 0 missing, 4 invalid (321 total). This validates the parser's structural target classification on the supplied fixtures; it does not demonstrate native RustGIS project support or semantic relationship completeness.
+
+
+### Unified ArcGIS Import resolver integration (2026-12-18 local)
+
+The standalone reader's exact CIMPATH archive-member resolver is now ported into unified PR #5. The adapter aggregates references to parsed CIM parts, other package resources, missing targets, and invalid paths. A unified synthetic package test covers both a CIM target and a non-CIM binary resource. The current head `eecdc0edfd6463d14c10764ebb50dacb529d0f7f` is under cross-platform CI [run 50450370734](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50450370734). This does not change the native RustGIS capability assessment: APRX project reconstruction remains a missing native capability and the plugin remains responsible for ArcGIS-specific parsing/mapping. Unified integration acceptance is pending CI and desktop validation.
