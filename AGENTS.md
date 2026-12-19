@@ -50,6 +50,14 @@ Before implementing or changing any reader, writer, renderer, project/layout/sty
 - Inspect archive/path handling and dependency behavior carefully; do not weaken safety checks to make a fixture pass.
 - Avoid unnecessary dependencies and document platform, licensing, and runtime requirements.
 
+### 5.1 Non-negotiable license-free primary workflow
+
+- The primary ArcGIS Import product must be usable by people who do not own, install, or have access to ArcGIS Pro.
+- Never require ArcGIS Pro, ArcPy, ArcGIS Pro SDK, an Esri license, or any Esri runtime for the primary package/project inspection, extraction, or conversion workflow.
+- An optional Esri-assisted bridge may be documented as an optional extra only if it is completely non-required, never blocks the license-free path, and does not change the primary support promise.
+- Prefer public/inspectable file formats, standard-library/open-source parsing, and existing native RustGIS APIs. Do not replace a native RustGIS capability with an Esri dependency.
+- Review package dependencies and runtime imports to ensure no Esri-only package is required or imported on the primary path.
+
 ## 6. CI-first development and evidence
 
 Follow `DEVELOPMENT_WORKFLOW.md` and complete `TASK_CHECKLIST.md` for every meaningful task.
