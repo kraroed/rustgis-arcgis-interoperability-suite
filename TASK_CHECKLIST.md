@@ -167,3 +167,10 @@ Do not call this a complete APRX converter. PR #5 remains draft and unmerged; th
 - [ ] Build first native maps using map.new/layer.addData, preserve layer order, then append; test CRS/extent before applying camera.
 
 Standalone source: PR #3 head 107b0348cb6551d024c2d2c5ebed7104a3486227. Unified PR #5 graph/test port commits: a0756e8b11d5529c6d43a87393d91124458727ba and b5e134fc3bc151b83a5cd180c9b7ff7828c95df4. Unified exact-head CI run 50454347341 was queued/in progress at the time of this update. No project conversion or desktop acceptance is claimed.
+
+
+### Nested map-layer graph coverage — 2026-12-19 (supersedes earlier reference counts)
+
+Standalone importer PR #3 now includes nested group/subtype layer relationships and ordered layer paths. Exact head `fb1dbf2cda618a0748cbb2bad09ae5037414166c` passed [PR run 50454373679](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50454373679): 37 tests passed. Sanitized artifact `17296226378` was downloaded and inspected (SHA-256 `77756ad2604f6012c16adfc92718345988e2e1fc09ebefeb08d94ddf5e9cd6d1`); it contains only the two aggregate JSON reports and privacy flags confirm no project/item names, member/workspace paths, connection strings, dataset names or raw CIM.
+
+Updated map-layer reference totals include nested group members and therefore supersede the earlier direct-only counts: fixture 1 has 12 resolved map-layer references; fixture 2 has 72 resolved map-layer references (including nested group/subtype members). Both have zero unresolved map-layer references. Fixture 2 still has 14 standalone table objects, but no map-table references were observed in the sanitized summary. This is graph resolution only; data loading and conversion remain unverified.
