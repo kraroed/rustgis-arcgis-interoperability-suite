@@ -495,3 +495,6 @@ The next implementation work is independent of the pending documentation CI: str
 ### Latest APRX design documentation head — 2026-12-19
 
 PR #5 remains open/draft at `55794cf0a6280c67ec64ae83d540da848e953f0f`. This latest commit updates the importer README only. No workflow run for this exact head was visible at the last query. Run [50555603527](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50555603527) is queued for the preceding head `741bfc4ec70c10e89565bd41d80cbaebc54cf7a9`; it must not be labelled exact-head verification of `55794cf`. Runs 50555410372 and 50555573758 were cancelled as newer workflow runs superseded them. Recheck Actions before relying on the pending run; if the exact latest head remains without a run, arrange a fresh CI trigger through GitHub.
+
+
+**Final documentation tip at this review:** The latest observed PR #5 head after synchronizing the status and provenance notes is `1988564e9593deeec0b0d0bb6d6601b0332ef610`. No Actions run for this exact SHA was visible. The latest queued run remains [50555603527](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50555603527) on its earlier head `741bfc4ec70c10e89565bd41d80cbaebc54cf7a9`. Do not infer that queued run verifies the final PR tip.
