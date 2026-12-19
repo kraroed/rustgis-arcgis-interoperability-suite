@@ -341,3 +341,12 @@ embedded APRX cannot be parsed, rather than allowing the remaining readable
 projects to make the whole preview appear ready. It reports total, readable,
 and unsupported project counts separately. Unified PR #5 code head is now
 `3fed1aaad03ef8743b5fbce3c0030307f27ff11c`; exact-head CI is pending.
+
+
+### Latest unified PR #5 CI correction — 2026-12-19
+
+The previous exact-head run [50456338406](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50456338406) completed with Windows passing and macOS/Linux failing in the unified plugin tests. The failures were test defects: a doubled Python line-continuation character in the integration test caused a syntax error, and the synthetic nested-group fixture omitted the parent's own layer location fields required by the planner's parent lookup. The test syntax now uses a parenthesized context manager, and the fixture now supplies the group node's exact part/object path. The planner's production parent-resolution logic was not changed.
+
+Fix commits: `e79d335f0ca153da213849bb04775af89ea848cf` and `1e9a625d29f58dc5d26c46c3c7b11638746e3ac3`. Current PR #5 head is `1e9a625d29f58dc5d26c46c3c7b11638746e3ac3`; exact-head cross-platform CI run [50456860150](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50456860150) is queued. Do not treat the earlier Windows-only pass as cross-platform validation, and do not package, install, merge, or release until the new run and Windows artifact inspection pass.
+
+Feature-dataset policy clarification: a complete native catalog with exactly one bare dataset-name match is eligible for loading, but the plan flags the unverified parent association because the catalog does not expose the parent. Exact qualified paths are accepted when returned; duplicate bare names and incomplete/truncated catalogs remain ambiguous or unverified. This is a documented fidelity limitation, not a reason to reject every unique bare-name match.
