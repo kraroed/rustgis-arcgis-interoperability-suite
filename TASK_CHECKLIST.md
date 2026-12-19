@@ -451,3 +451,10 @@ Review found an important remaining gap before any execution work: nested group 
 ### Nested group schedule correction — 2026-12-19
 
 The validation-only schedule now emits symbolic `group.setParent` operations for nested groups after the `group.add` operations, using stable CIM node keys, and rejects cyclic group-parent relationships before scheduling. Two regression tests were added for nested parent mapping and cycle rejection. This still does not execute RustGIS commands or resolve native numeric IDs. Empty-group behavior, mixed sibling ordering, actual layer/group/table inventory diffs, failure injection, rollback, and desktop runtime validation remain open. The change is documented in plugin README.md and PROTOTYPE_STATUS.md; exact-head CI is required before acceptance.
+
+
+### FileGDB Add Data response semantics audited — 2026-12-19
+
+A focused source read of `opengeos/RustGIS` tag `v0.11.0`, `crates/engine/src/cmd/layer.rs` (`add_geodatabase`, approximately lines 2325–2475), confirms that `layer.addData` on a FileGDB can return a combined object containing `layers`, `tables`, and `features`. The implementation aggregates results from multiple native reads; it can also record failures for some datasets and still return successfully when other results were added, while a no-result case returns an error. Therefore the transaction runner must not interpret a non-error response as proof that the requested single dataset was fully imported. It must compare complete before/after inventories, require exactly the expected new layer or table ID(s), reject unexpected additional resources or partial results, and roll back the whole staging map plus only newly created project-table IDs. A table-only FileGDB entry may appear in the response's `tables` array rather than `layers`.
+
+This is source verification, not a live test. It reinforces the no-execution gate until mock tests cover mixed/partial responses and RustGIS desktop tests confirm inventory behavior.
