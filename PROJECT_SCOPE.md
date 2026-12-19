@@ -585,3 +585,13 @@ license may be required for the primary workflow.
 Standalone importer PR #3 exact head 72213ccf273ccfc1e20cad4e6bc4b5aeb851db8f passed 41 tests and sanitized real-fixture import-plan artifact 17296521913. Fixture 1 has 4 eligible feature layers and 8 layer objects without supported data sources. Fixture 2 has 72 layer-tree nodes, 2 immediately eligible feature layers, 52 feature-dataset sources requiring catalog uniqueness verification, 2 no-source layer objects, 4 unsupported layer types, and 14 eligible standalone tables. The plan is internal and pure; no native data has been loaded.
 
 Native RustGIS FileGDB source confirms the selector loads every catalog entry matching a bare dataset name. A feature-dataset parent does not require rejection if a complete native catalog contains exactly one bare-name match. Duplicate names are ambiguous and must be skipped; truncated catalogs cannot prove uniqueness and remain unverified. Unified PR #5 current head 4b8fabccf5ed7a080e028914a03d3571343b64cb implements this verifier policy; run 50455727258 is in progress. No map/layer/table reconstruction is yet implemented.
+
+
+The planning prototype is now surfaced as a read-only **Preview Native APRX
+Import Plan** command in the unified ArcGIS Import tab. It reuses native
+FileGDB catalog batches and returns aggregate map/layer/table action counts,
+while suppressing all project and dataset names and paths. It cannot execute
+the plan and cannot modify the active project. Exact-head cross-platform CI is
+pending for code head
+`e2f970b8bb0ad3c25d56b01067a1e920b1e93c93`; see
+[run 50456203609](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50456203609).
