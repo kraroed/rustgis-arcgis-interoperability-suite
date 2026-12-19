@@ -594,3 +594,11 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [ ] If extraction succeeds, inspect extracted members and separately verify FileGDB dataset readability.
 - [ ] Configure `ARCGIS_FIXTURES_TOKEN` and run private real-fixture CI; current skipped fixture test is not acceptance.
 - [ ] Keep PR #5 draft until desktop extraction and remaining acceptance gates pass.
+
+
+### PPKX extraction desktop retest — 2026-12-19
+
+- [x] User confirmed installation of the corrected Windows `.rgplugin` artifact.
+- [ ] Real `Make_a_layout.ppkx` extraction acceptance: still failing at `p20/make_a_layout.gdb/a00000001.TablesByName.atx` with `Package path escapes destination` (after progressing beyond the previous thumbnail failure).
+- [ ] Diagnose the exact failing containment check and reproduce the real 7-Zip/FileGDB member behavior without weakening archive safety.
+- [ ] Re-run exact-head Windows/Linux/macOS CI, inspect the new Windows `.rgplugin`, and repeat the same desktop import test before accepting extraction.
