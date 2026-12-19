@@ -550,3 +550,22 @@ Standalone importer PR #3 head `2d7b772332326836f90c68cbf8265fef0d884207` adds o
 - Fixture 2: 26 map-layer references; all 26 resolved; 2 maps; 75 layer objects; 14 standalone tables; 86 data connections (84 FileGDB and 2 other/unknown).
 
 This is a first top-level map-to-layer association, not complete layer hierarchy. The current inventory reads the CIMMap `layers`/`layerDefinitions` array; it does not yet recursively expand nested CIMGroupLayer children or map standalone-table relationships. The 14 standalone table objects in fixture 2 remain inventoried but are not yet assigned to their owning map. The map-reference helper is in standalone PR #3 and has not yet been ported to unified PR #5. It provides the next conversion foundation: map skeletons can be created in order and populated with resolved supported datasets, while unsupported/unresolved references remain explicit.
+
+
+## 2T. APRX map-to-layer relationship inventory and native reconstruction route — 2026-12-19
+
+The standalone graph analyzer now records ordered `map_layer_references`: each record identifies its source map object, layer order, referenced layer object, resolution status, and associated data-source indexes. This closes an important gap between merely counting map and layer objects and knowing which layer objects belong to which map. Latest standalone PR #3 head `2d7b772332326836f90c68cbf8265fef0d884207` passed its exact-head run [50453795254](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50453795254), with 36 tests passing. Sanitized inventory artifact `17296370022` was downloaded and inspected; it contains two aggregate JSON reports.
+
+| Aggregate map-layer relationship | Fixture 1 | Fixture 2 |
+|---|---:|---:|
+| Map-layer references | 12 | 26 |
+| Resolved map-layer references | 12 | 26 |
+| Unresolved map-layer references | 0 | 0 |
+| Reachable map objects | 4 | 2 |
+| Reachable layer objects | 14 | 75 |
+
+These are CIM graph relationships, not successful data loading. Fixture 1's 4 data connections and fixture 2's 86 data connections remain separately counted; the 14 standalone tables in fixture 2 are not map-layer references.
+
+Native construction primitives were re-audited against published RustGIS v0.11.0 commit `277d8b3f0a659a79931e0eb1a58276c92b3691a7`: `map.new` appends a map; `layer.addData` reads an exact dataset from an extracted `.gdb` path through the native FileGDB reader; `layer.move` controls drawing order; `map.zoomToExtent` sets a validated lon/lat extent; `map.save`/`map.import` save and append native `.rgismap`; `layout.new`, `layout.addElement`, `layout.save`, and `layout.import` create and append native layouts. No project-replacement API is needed.
+
+Next implementation should join each ordered map-layer reference to its source data connection, verify that the exact workspace/dataset selection is unambiguous, and append supported maps/layers. Preserve unsupported/ambiguous references as explicit losses. Coordinate system and camera conversion, renderer/label mapping, standalone tables, and layout element reconstruction must be separate acceptance gates. No RustGIS desktop reconstruction or conversion fidelity is claimed.
