@@ -333,3 +333,14 @@ The standalone package importer now has confirmed automated coverage against bot
 ### Compatibility review refresh (2026-12-18 local)
 
 The latest published RustGIS release remains `v0.11.0` (2026-12-14; [release](https://github.com/opengeos/RustGIS/releases/tag/v0.11.0)). Current upstream `main` was checked at `916d5d328039b64089e3fe05839ca9157e3b8a4e` (commit timestamp `2026-12-19T04:16:24Z`, equivalent to 2026-12-18 local time). Its latest commit concerns PostGIS/GeoPackage editable-row loss reporting, not ArcGIS package APIs. The prior source-level finding remains: native ArcGIS package Add Data is present in upstream main but not published v0.11.0; the plugin's v0.11.0-compatible package path remains necessary. No new PPKX API change was identified in this refresh.
+
+
+### Sanitized private-fixture inventory evidence (2026-12-18 local)
+
+The standalone PPKX importer now generates sanitized aggregate inventory JSON for both private real-world fixtures using its production package-inspection parser. Draft source PR [#1](https://github.com/kraroed/rustgis-arcgis-project-importer/pull/1), head `dd7e48f0018ffa36588ce4184104d5ff06ee014f`, passed [CI run 50447588391](https://github.com/kraroed/rustgis-arcgis-project-importer/actions/runs/50447588391): private fixture checkout succeeded, pytest reported 8 passed, both reports were generated and uploaded, and manifest validation passed. Artifact `sanitized-ppkx-inventories` (ID `17292694634`) was downloaded and verified to contain exactly two JSON reports, no raw package files, and no member paths.
+
+The reports show:
+- Fixture 1: 113 archive files, 2,932,356 uncompressed bytes, 2 APRX definitions, and 106 geodatabase member files.
+- Fixture 2: 518 archive files, 51,218,368 uncompressed bytes, 2 APRX definitions, and 511 geodatabase member files.
+
+This closes the sanitized aggregate inventory CI step only. It does not close real-package extraction, APRX parsing/reconstruction, dependency resolution, unified plugin fixture execution, RustGIS installation, or desktop conversion/fidelity acceptance. Keep source PR #1 draft and do not merge/release without user approval.
