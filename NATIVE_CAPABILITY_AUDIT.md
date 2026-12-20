@@ -566,3 +566,22 @@ Source references:
 - [RustGIS v0.11.0 Map::outline](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3277-L3312)
 
 This is a source-level contract finding. It does not by itself prove the precise serialized direction of every APRX layer/group array variant; that must be validated in the parser/plan and against representative APRX data.
+
+
+### ArcGIS CIM versus RustGIS layer-order direction — 2026-12-20
+
+A source/official-documentation cross-check establishes the direction conversion:
+- Esri's published `CIMMap` reference says the map contains an ordered layer list and each layer draws on top of its preceding layers. Thus CIM array order is bottom-to-top (first entry draws first/bottom; later entries draw above).
+- The APRX graph reader preserves CIM array indices in ascending `order_path`.
+- RustGIS v0.11.0 `Map.layers`/Layers-pane outline is top-first, and `Map::add_dataset` inserts each new layer on top. Therefore adding layers in ascending CIM order naturally produces the reversed, top-first RustGIS order.
+- RustGIS `Map::outline` uses this top-first layer order plus group parent/children; empty groups are appended at the end of each level (bottom of the top-first outline).
+- Consequently, the executor's group placement anchor must be the previous sibling in ascending CIM order (the lower sibling), not the next sibling. Empty groups must be a leading block in ascending CIM order, corresponding to a trailing block in RustGIS's top-first outline. Empty groups need their group-vector insertion order reversed to preserve top-first order among them; they should not be moved by a later `group.setParent` call.
+
+This corrects the earlier experimental implementation that treated empty groups as a trailing block in CIM order and used the next sibling as the anchor. That logic must be replaced before any order-fidelity claim.
+
+Sources:
+- [Esri CIMMap: ordered list, each layer draws above its preceding layers](https://pro.arcgis.com/en/pro-app/3.5/sdk/api-reference/topic2824.html)
+- [Esri Layers: layers at the bottom appear first and draw below layers above](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/layers.html)
+- [RustGIS v0.11.0 Map::add_dataset inserts on top](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L4046-L4060)
+- [RustGIS v0.11.0 Map::add_group appends to group vector](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3139-L3160)
+- [RustGIS v0.11.0 Map::outline is top-first and appends empty groups](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3210-L3315)
