@@ -1062,3 +1062,7 @@ Current runner test method count: 61; execution-budget test method count: 25; un
 
 
 - [ ] Verify actual `Map::outline` tree against the expected schedule tree after staging and after import; expected sibling order is descending `order_path` (top-first), while layer additions remain ascending (CIM bottom-to-top) because RustGIS inserts each new layer on top.
+
+
+- [ ] Exact-head CI for mixed-outline implementation at importer head `d4336678ebd1264e3812ea0436bd8308230b8ba9`, run 50577960158; inspect Windows/macOS/Linux jobs and all artifacts.
+- [ ] After CI, audit remaining mixed-outline edge cases (nested group blocks, empty nested groups, and duplicate/missing IDs) and keep live Desktop behavior explicitly unverified.
