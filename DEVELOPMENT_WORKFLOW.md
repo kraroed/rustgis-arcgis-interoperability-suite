@@ -614,3 +614,7 @@ The test-only byte-bound mapper now requires layer/source workspace agreement, u
 ### RustGIS source-head compatibility refresh — 2026-12-20
 
 The latest published upstream release remains RustGIS `v0.11.0` (2026-12-14; tag `277d8b3f0a659a79931e0eb1a58276c92b3691a7`). Upstream main is `dc0e4ed05df23cb7f6810e356d76301b2c83e7e6` (2026-12-20T01:50:12Z), but its package multi-dataset Add Data and enhanced FileGDB catalog listing are unreleased. The v0.11.0 `info.fileLayers` contract still supplies names/count, not per-dataset byte sizes or feature counts. Keep the importer compatibility target on v0.11.0 and derive only conservative workspace-level byte bounds from package inventory until a newer release is published and audited.
+
+### APRX workspace traversal regression follow-up — 2026-12-20
+
+Run 50570761595 failed the same single workspace-path test on macOS and Linux: the fixture's layer/source paths disagreed, so the identity guard fired before the intended traversal check. The fixture was corrected without changing production code in commit `23b9389ea84d8310e8147b9c75b87bbfbd48eaf9`; exact-head cross-platform CI remains pending. Windows was still running when the failure was diagnosed. Do not label the previous run a pass.
