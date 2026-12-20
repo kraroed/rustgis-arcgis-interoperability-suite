@@ -933,3 +933,11 @@ The guard is test-only. The proposed 90-second deadline and 15-second cleanup re
 - [ ] Exact-head Windows/Linux/macOS CI for the latest mapper and deadline changes.
 
 The budget test module now has 23 tests; the fake-host transaction-runner module has 36 tests. These are test-only checks, not measured desktop performance.
+
+### RustGIS compatibility source refresh — 2026-12-20
+
+- [x] Recheck the upstream Releases API: `v0.11.0` remains the latest published release (2026-12-14).
+- [x] Recheck upstream main at `dc0e4ed05df23cb7f6810e356d76301b2c83e7e6` (2026-12-20T01:50:12Z) and distinguish its unreleased native package multi-dataset Add Data changes from the v0.11.0 target.
+- [x] Confirm the v0.11.0 `info.fileLayers` contract provides catalog names/count, not per-dataset byte sizes or feature counts; keep the budget mapper based on package inventory.
+- [x] Update `PROJECT_SCOPE.md`, `NATIVE_CAPABILITY_AUDIT.md`, and `DEVELOPMENT_WORKFLOW.md` with the source-head refresh.
+- [ ] Reassess native API integration only when a newer published release becomes the target; no desktop runtime test was performed in this source review.
