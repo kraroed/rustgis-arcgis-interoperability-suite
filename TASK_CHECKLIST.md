@@ -985,3 +985,11 @@ Artifact IDs/hashes and test details are recorded in importer `PROTOTYPE_STATUS.
 - [x] Fail closed for multiple new tables, changed/removed pre-existing tables, failed cleanup, or unverifiable inventory.
 - [ ] Exact-head cross-platform CI for PR head `c3ef677ef006deae192ebdab179edd42b25f96e1`, run run 50573632648.
 - [ ] Do not add `edit` permission or connect this runner to a real host until explicit approval and disposable RustGIS Desktop acceptance.
+
+
+### Next transaction verification gate — map import identity and project tables
+
+- [ ] Compare exact staged layer ID and group ID sets with the imported map after `map.import`; do not rely on counts alone.
+- [ ] Verify the project-global standalone-table inventory remains identical across successful `map.import`.
+- [ ] Inspect the full map/table inventory when `map.import` fails after a possible mutation or loses its response; preserve the imported map as unverified and report unexpected table changes without guessed cleanup.
+- [ ] Add fake-host regressions for altered layer/group IDs, unexpected table additions/removals/changes during map import, and response loss after mutation.
