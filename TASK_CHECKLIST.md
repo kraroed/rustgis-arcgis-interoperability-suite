@@ -1129,3 +1129,6 @@ The PR artifacts from docs-inclusive run 50645532979 were subsequently downloade
 - [ ] Configure `ARCGIS_FIXTURES_TOKEN` with read-only access to the private fixture repository and rerun CI so the private real-PPKX test executes rather than skips.
 - [ ] Validate nested `CIMGroupLayer.Layers` direction against representative real PPKX evidence; keep the assumption unverified until then.
 - [ ] Live project reconstruction and visual/fidelity acceptance remain separate future gates.
+
+
+A 2026-12-20 review of the current Esri ArcGIS Pro 3.7 API and CIM v3 schema confirmed that `CIMGroupLayer.Layers` is an ordered URI array but neither source specifies top-first versus bottom-first direction. The `CIMMap` API does specify its own map-level drawing order; that rule is not proof of the nested group-array direction. Keep nested group ordering unverified until representative serialized PPKX evidence is available. See importer `PROTOTYPE_STATUS.md` for source links and detail.
