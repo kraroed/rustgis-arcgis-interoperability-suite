@@ -1014,10 +1014,17 @@ Current runner test method count: 52. Expected unified foundation count is 141, 
 
 ### Next transaction-contract audit
 
-- [ ] Audit map-name collision and response-mismatch behavior; report the actual newly imported map name from inventory when the response is missing or inconsistent.
-- [ ] Verify temporary-file cleanup when `map.save` succeeds but its response is lost, and when `map.import` fails before/after mutation.
-- [ ] Reconcile `map.remove`, `map.activate`, `group.add`, and `group.setParent` side effects and rollback reporting against the RustGIS v0.11.0 source contract.
+- [x] Audit map-name collision behavior: RustGIS resolves names case-insensitively and returns the actual unique name. Runner now reports the actual inventory name if the response disagrees or is lost.
+- [x] Verify temporary-file cleanup after `map.save` response loss and `map.import` failure before/after mutation; process termination leaves manifest-owned temp files for stale-run recovery.
+- [x] Reconcile `map.remove`, `map.activate`, `group.add`, and `group.setParent` failure paths in the fake-host runner; the remaining work is the native process-runtime/filesystem trust boundary and a more detailed native failure-path audit.
+- [ ] Pass exact-head CI for importer head `78d60c7f2503fe1ba30a53b8d8be4c0cf1ea7162`, run 50575241799, and inspect artifacts.
 
 
 - [x] Document that RustGIS `process` plugins are not sandboxed; `files`-only is not an OS filesystem sandbox.
 - [x] Document that `map.import` and `table.remove` require `edit` permission, while `map.save` is a `.view()` file operation; keep the importer manifest `files`-only until explicit user approval and disposable Desktop acceptance.
+
+
+### Process-plugin trust decision gate
+
+- [ ] Decide whether the unsandboxed RustGIS `process` runtime is acceptable for this importer. The current `files`-only manifest is not an OS-level sandbox; do not claim it confines filesystem access.
+- [ ] Keep `edit` permission disabled until the user explicitly approves the broader process-plugin trust boundary and a disposable RustGIS Desktop test.
