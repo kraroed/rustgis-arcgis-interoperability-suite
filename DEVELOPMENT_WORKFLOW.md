@@ -653,3 +653,8 @@ Fix commits: `9f7ee99ad0893a778557bb0bc9212026d746644d` and `c3ef677ef006deae192
 
 
 Current exact-head run [50573632648](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50573632648) is running for importer head `c3ef677ef006deae192ebdab179edd42b25f96e1`. It supersedes run 50573396291. Inspect all OS jobs and generated artifacts before acceptance.
+
+
+### Next source-audited transaction step — map import identity
+
+RustGIS v0.11.0 `map.import` adds only map objects: when reading a project/package it takes `project.maps`, not `project.tables`; it renews the map instance ID but does not renew contained layer IDs. The runner currently checks imported layer/group counts only. Next, strengthen post-import verification to exact layer/group ID sets and an unchanged project-global table inventory, including the failed/response-lost import path. Unexpected table changes during map import must be reported as imported/unverified, not guessed away.
