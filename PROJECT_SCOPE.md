@@ -779,3 +779,12 @@ New regressions cover the eight-level boundary, rejection of a ninth group (incl
 This closes the planner/executor structural-preflight and fake-host regression gate only. The CI fixture checkout was skipped because `ARCGIS_FIXTURES_TOKEN` is not configured, so real PPKX nested `CIMGroupLayer.Layers` direction remains unverified. No live RustGIS Desktop behavior or native project reconstruction is accepted. Keep PR #5 draft, manifest permissions `files`-only, and `execution_enabled=false`.
 
 The importer documentation refresh at head `68afcc3321f871eb9562ccd00945eb65748a3fe7` also passed docs-inclusive push CI [50644348355](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50644348355) and PR CI [50644353193](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50644353193) on Windows/macOS/Linux. This confirms the Markdown workflow path filter; the code and artifact evidence above remains tied to tested code head `b317d87fb2f5e262010170c334e2c8c36eca2bd5`.
+
+
+## APRX native-ID and outline-inventory integrity — 2026-12-20
+
+The test-only transaction runner now requires non-negative numeric IDs in RustGIS `info.project` layer/group/table inventories and rejects missing, boolean, string, negative, or duplicate IDs before dictionary construction. The outline reconstruction independently rejects duplicate layer-order IDs, malformed group IDs, missing group-child layer references, and duplicate layer membership. This prevents ambiguous IDs or memberships from being silently collapsed during mixed-outline comparison.
+
+Exact code head `d604cf7bb0e8c54e7bce859f5725550a2750604a` passed Windows/macOS/Linux push CI [50644993168](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50644993168) and PR CI [50644997113](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50644997113): 183 unified tests ran per platform; 182 passed and one private real-PPKX inspection test was skipped. All three PR artifacts were inspected; hashes and package checks are recorded in importer `PROTOTYPE_STATUS.md`.
+
+This remains fake-host/test-only evidence. Private real-PPKX inspection remains skipped because `ARCGIS_FIXTURES_TOKEN` is not configured. Nested `CIMGroupLayer.Layers` direction and live RustGIS Desktop behavior remain unverified. Keep PR #5 draft, manifest permissions `files`-only, and `execution_enabled=false`.

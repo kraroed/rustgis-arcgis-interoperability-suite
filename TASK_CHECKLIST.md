@@ -1048,7 +1048,7 @@ Current runner test method count: 52. Expected unified foundation count is 141, 
 - [x] Exact-head Windows/macOS/Linux CI passed at importer head `9db0a7c16e42e4522d3c7bdf18ab4877d44364e9` in run 50576595301; 150 unified tests passed per platform (1 private PPKX fixture skipped), 62 preserved package-importer tests passed with one expected duplicate-member warning, and 13 helper tests passed with platform-specific skips. All three artifacts were inspected: 20 safe entries each, `files`-only manifest, 18 matching normalized non-binary files, and expected ELF/PE/Mach-O binaries. Artifact IDs/hashes are recorded in importer `PROTOTYPE_STATUS.md`.
 
 
-Current APRX test modules at group-depth/order-path code head `b317d87fb2f5e262010170c334e2c8c36eca2bd5`: transaction runner 68 tests; executor 27; plan builder 18; execution budget 24; fake host 12. Unified foundation: 178 passed per platform (1 private real-PPKX fixture skipped); preserved package importer: 62 passed per platform with one expected duplicate-member warning; helper protocol: 13 per platform with platform-specific skips.
+Current APRX test modules at group-depth/order-path code head `b317d87fb2f5e262010170c334e2c8c36eca2bd5`: transaction runner 73 tests; executor 27; plan builder 18; execution budget 24; fake host 12. Unified foundation: 183 ran per platform (182 passed; 1 private real-PPKX fixture skipped); preserved package importer: 62 passed per platform with one expected duplicate-member warning; helper protocol: 13 per platform with platform-specific skips.
 
 
 - [ ] Validate the direction of nested `CIMGroupLayer.Layers` arrays against representative PPKX data. `CIMMap.layers` is documented bottom-to-top and normalized; the public group-layer property documents an ordered collection but does not explicitly state its direction, so the current nested-array bottom-to-top assumption remains unverified.
@@ -1100,11 +1100,24 @@ Current APRX test modules at group-depth/order-path code head `b317d87fb2f5e2620
 - [x] Planner enforces the published RustGIS v0.11.0 eight-level group limit before schedule construction, including groups that are deferred; executor repeats the check across the full group inventory.
 - [x] Planner rejects empty/malformed, duplicate-sibling, and parent-inconsistent order paths and checks parent identities and declared depth before any host command can be scheduled.
 - [x] Regressions cover eight-level acceptance, nine-level rejection, a deferred over-depth group, multiple layers in nested groups, and multiple empty groups at root and nested levels.
-- [x] Exact code head `b317d87fb2f5e262010170c334e2c8c36eca2bd5` passed push CI [50643747079](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50643747079) and PR CI [50643752370](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50643752370) on Windows/macOS/Linux: 178 unified tests passed per platform, with one private real-PPKX test skipped.
+- [x] Exact code head `b317d87fb2f5e262010170c334e2c8c36eca2bd5` passed push CI [50643747079](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50643747079) and PR CI [50643752370](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50643752370) on Windows/macOS/Linux: 183 unified tests ran per platform; 182 passed and one private real-PPKX test was skipped.
 - [x] Inspect all three PR artifacts: Linux `17372877521`, Windows `17372659670`, macOS `17372304067`; all ZIPs valid, 20 safe entries, 15 Python files parsed, files-only manifests, RustGIS 0.11.0 minimum, expected platform binaries, and 18 normalized non-binary entries matched. Full hashes are in importer `PROTOTYPE_STATUS.md`.
 - [x] Keep execution disabled, `files`-only permissions, and PR #5 draft.
 - [ ] Configure `ARCGIS_FIXTURES_TOKEN` with read-only access to the private fixture repository and rerun CI so the real PPKX inspection test executes rather than skips.
 - [ ] Validate nested `CIMGroupLayer.Layers` direction against representative real PPKX evidence; public docs guarantee an ordered collection but do not specify direction.
-- [ ] Add explicit duplicate/missing stable-identity outline regressions and keep live Desktop behavior unverified.
+- [x] Add explicit duplicate/missing stable-identity outline regressions: numeric inventory IDs are mandatory and unique; malformed group IDs, duplicate layer-order IDs, missing group-child references, and duplicate group membership fail closed.
+- [ ] Keep live Desktop behavior unverified until a separately approved read-only preview/install acceptance test is performed.
 
 The importer documentation refresh at head `68afcc3321f871eb9562ccd00945eb65748a3fe7` passed docs-inclusive push CI [50644348355](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50644348355) and PR CI [50644353193](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50644353193) on Windows/macOS/Linux. The `**/*.md` workflow path filter is confirmed.
+
+### Native ID and outline-inventory integrity — accepted test-only gate — 2026-12-20
+
+- [x] Require non-negative numeric IDs for RustGIS `info.project` layer/group/table inventories; reject missing, boolean, string, negative, and duplicate IDs before dictionary construction.
+- [x] Reject duplicate layer-order IDs, malformed group IDs, missing group-child layer references, and duplicate group-child membership in the fake-host outline reconstruction.
+- [x] Exact code head `d604cf7bb0e8c54e7bce859f5725550a2750604a` passed push CI [50644993168](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50644993168) and PR CI [50644997113](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50644997113) on Windows/macOS/Linux: 183 unified tests ran per platform; 182 passed and one private real-PPKX test was skipped.
+- [x] Inspect all three PR artifacts: Linux `17373737216`, Windows `17372809240`, macOS `17373387995`; all outer ZIPs valid, 20 safe entries each, 15 Python files parsed, files-only manifests, RustGIS 0.11.0 minimum, expected platform binaries, and 18 normalized non-binary entries matched. Full hashes are in importer `PROTOTYPE_STATUS.md`.
+- [ ] Configure `ARCGIS_FIXTURES_TOKEN` with read-only access to the private fixture repository and run the real PPKX inspection test.
+- [ ] Validate nested `CIMGroupLayer.Layers` direction against representative real PPKX evidence; keep the assumption unverified until then.
+
+The importer documentation refresh at head `68123f79bcabb9a9dc5f5e48a713da23a31dc556` is running docs-inclusive push/PR CI.
+

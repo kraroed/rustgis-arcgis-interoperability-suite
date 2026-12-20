@@ -611,3 +611,10 @@ Implementation verification — 2026-12-20: the unified APRX planner now enforce
 ### Nested CIMGroupLayer order-direction evidence limit — 2026-12-20
 
 Esri's CIMMap documentation establishes bottom-to-top drawing order for the map-level layer list. The public `CIMGroupLayer.Layers` property documentation establishes that the child collection is ordered, but does not explicitly state the direction. The current importer normalizes nested group child paths using the same bottom-to-top assumption as the map-level list. Keep that assumption marked unverified until a representative PPKX fixture or stronger authoritative evidence confirms it; the private fixture CI test was skipped in the latest accepted run.
+
+
+### Native project inventory ID contract — 2026-12-20
+
+Published RustGIS v0.11.0 `info.project` emits numeric IDs for map layers, layer groups, and project tables. The test-only runner now requires non-negative integer IDs and rejects missing, boolean, string, negative, or duplicate IDs before converting records to ID-keyed dictionaries. The mixed-outline reconstruction additionally rejects duplicate layer-order IDs, malformed group IDs, absent group-child layer references, and duplicate child membership.
+
+Exact code head `d604cf7bb0e8c54e7bce859f5725550a2750604a` passed Windows/macOS/Linux push CI [50644993168](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50644993168) and PR CI [50644997113](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50644997113): 183 unified tests ran per platform, 182 passed and one private real-PPKX test was skipped. This validates only the fake-host inventory/outline contract, not live Desktop behavior or nested CIM child-array direction.
