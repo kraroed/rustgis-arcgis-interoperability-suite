@@ -513,3 +513,8 @@ The unified APRX planner/scheduler now treats resolved map-owned standalone-tabl
 
 
 The follow-up regression now covers both layers of the contract: the planner labels a resolved standalone table as deferred with the explicit unsupported-capability reason, and the scheduler retains it in deferred inventory without emitting a native command. This is synthetic contract coverage only; exact-head cross-platform CI remains the validation gate.
+
+
+### CI failure correction and transaction validation — 2026-12-19
+
+Exact-head run 50556317616 exposed a stale scheduler test fixture that still declared standalone tables as executable `add_table` operations. Linux and macOS failed on that fixture; Windows passed. The private fixture checkout was skipped, not passed. The fixture now declares explicit deferred tables, and the scheduler rejects supplied transaction keys that do not match the stable CIM map key or metadata that contradicts single-map/non-atomic semantics. New regression tests cover the invalid cases. Await a new exact-head cross-platform run before acceptance; no runtime host commands are enabled.
