@@ -779,3 +779,16 @@ RustGIS v0.11.0 defines `MAX_GROUP_DEPTH = 8`. Next safety gates: reject over-de
 ### APRX partial-plan acceptance
 
 For unified importer PR #5, partial planning is acceptable only when verified content can be isolated without guessing and every deferred resource has a stable identity, classification, and reason. No deferred resource may enter the native command schedule; descendants of deferred groups remain deferred. Require exact-head cross-platform CI and artifact inspection. This is not permission to enable runtime execution or broaden the plugin trust boundary.
+
+
+### APRX partial-plan/deferred-resource milestone — 2026-12-20
+
+The unified importer PR #5 implements deterministic deferred-resource inventory and partial-map scheduling. Verified layers may be scheduled independently; ambiguous, missing, unverified, unsupported, unresolved, unreachable, and standalone-table resources remain deferred and never produce host commands. Deferred parent groups keep their descendants deferred. Exact implementation head `6d26a539047de62a1402212a3860e9afef3e1076` passed Windows/macOS/Linux push CI [50640627080](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50640627080) and PR CI [50640630081](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50640630081): 168 unified tests passed per platform, with one private real-PPKX inspection test skipped. All three push artifacts were inspected; IDs and hashes are recorded in importer `PROTOTYPE_STATUS.md`.
+
+The workflow's `ARCGIS_FIXTURES_TOKEN` was absent, so the private fixture checkout and real PPKX inspection test were skipped on all platforms. The credential is now scoped to the detection/checkout steps, and the workflow emits an explicit warning when unavailable. Do not count a skipped fixture test as real-world PPKX acceptance. Configure the secret with read-only access to `kraroed/rustgis-arcgis-test-fixtures` and rerun CI. Nested `CIMGroupLayer.Layers` order also remains unverified against representative PPKX data.
+
+The importer documentation/workflow refresh is at head `a5ce65529e57764705cec814e412998c1938359d`; exact-head push/PR CI runs 50641230742 and 50641234780 are pending. Keep PR #5 draft, manifest permissions files-only, and `execution_enabled=false`.
+
+### Next: deterministic process-termination fault matrix
+
+The fake-host suite already covers command failures before/after mutation, lost responses, cleanup failure, stale-temp recovery, and per-map commit semantics. Expand process-termination injection to before/after each primary mutation command (`map.new`, `layer.addData`, `group.add`, `group.setParent`, `map.save`, `map.import`). Assert outer-command rollback restores maps, active map, and project-global tables; temporary files remain precisely manifest-owned and recoverable; and no cleanup path deletes resources whose ownership cannot be proven. Keep all tests fake-host only and retain the files-only/disabled-execution boundary.
