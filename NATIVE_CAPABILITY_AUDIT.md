@@ -605,6 +605,8 @@ RustGIS v0.11.0 defines `MAX_GROUP_DEPTH = 8`. `Map::group_chain` and `Map::grou
 
 Source references: [MAX_GROUP_DEPTH](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L2712), [Map::add_group parent-depth behavior](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3142), [Map::group_chain](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3195), [Map::group_chains](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3234), and [Map::place_group depth validation](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3546-L3547).
 
+Implementation verification — 2026-12-20: the unified APRX planner now enforces this ceiling before schedule construction. Planner and executor share one `RUSTGIS_MAX_GROUP_DEPTH = 8` constant; the executor validates the complete group inventory, including deferred groups, and the fake host/outline reconstruction use the same value. Eight levels are accepted and a ninth is rejected in planner, executor, fake-host, and outline regressions. Exact code head `b317d87fb2f5e262010170c334e2c8c36eca2bd5` passed Windows/macOS/Linux push CI [50643747079](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50643747079) and PR CI [50643752370](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50643752370), with 178 unified tests per platform and one private real-PPKX test skipped. This validates read-only planning and fake-host behavior only; it does not authorize live mutation or establish nested CIM group-array direction.
+
 
 ### Nested CIMGroupLayer order-direction evidence limit — 2026-12-20
 

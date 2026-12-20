@@ -805,3 +805,12 @@ The docs refresh at importer head `619643cc0a90ce9898feb7396255f9dacb669fcd` is 
 ### Next: group-depth and mixed-outline edge cases
 
 Enforce the RustGIS v0.11.0 eight-level group ceiling in the read-only planner before host calls, reject empty/duplicate/parent-inconsistent order paths before staging, and add nested-group/multiple-empty-group regressions. Keep nested `CIMGroupLayer.Layers` direction explicitly unverified until real PPKX fixture evidence exists.
+
+
+### Group-depth and order-path preflight — implementation accepted, documentation CI pending
+
+At importer code head `b317d87fb2f5e262010170c334e2c8c36eca2bd5`, the read-only plan builder enforces RustGIS v0.11.0 `MAX_GROUP_DEPTH = 8` and validates the complete per-map layer/group structure before schedule construction. It rejects empty/malformed order paths, duplicate sibling paths, missing/non-group parents, parent-inconsistent paths, inconsistent declared depth, and cyclic group parentage. The executor independently checks the full structural inventory—including deferred groups—and imports the same shared limit used by the fake host and outline reconstruction.
+
+Exact code-head push CI [50643747079](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50643747079) and PR CI [50643752370](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50643752370) passed Windows/macOS/Linux: 178 unified tests passed per platform with one private real-PPKX test skipped. The new regressions cover the eight-level boundary, deferred over-depth groups, nested multiple-layer groups, and multiple empty groups at root/nested levels. All three PR artifacts were inspected for ZIP integrity, 20 safe entries, Python syntax, files-only permissions, RustGIS 0.11.0 minimum, platform binaries, and normalized cross-platform source parity; hashes are recorded in importer `PROTOTYPE_STATUS.md`.
+
+The docs refresh is at importer head `68afcc3321f871eb9562ccd00945eb65748a3fe7`; exact-head docs-inclusive push/PR CI is pending. Private real-PPKX validation remains skipped because `ARCGIS_FIXTURES_TOKEN` is absent. Nested `CIMGroupLayer.Layers` direction, duplicate/missing identity edge cases, and live Desktop behavior remain open. Keep the plugin non-executing, files-only, and PR #5 draft.
