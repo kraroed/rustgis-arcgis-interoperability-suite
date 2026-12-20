@@ -1152,3 +1152,15 @@ A 2026-12-20 review of the current Esri ArcGIS Pro 3.7 API and CIM v3 schema con
 - [x] Add flat-map and nested-group preview regressions, including report privacy checks.
 - [ ] Run exact-head Windows/macOS/Linux CI and inspect all three PR artifacts.
 - [ ] Validate the actual nested-array direction against a real PPKX and known original Contents-pane order; the warning does not resolve that evidence gap.
+
+
+### Nested-group order preview — exact-head CI and artifact verification — 2026-12-20
+
+- [x] Exact importer PR #5 head `ba850c13e8f751a53e2534af690a0af96dd3e042` passed PR CI [50654532148](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50654532148) on Windows, macOS, and Linux.
+- [x] Download and inspect Windows artifact `17377403653`, Linux artifact `17376858929`, and macOS artifact `17378085144`: outer/inner ZIP integrity passed; each plugin has 20 entries and 15 Python files that parse; manifests retain RustGIS 0.11.0, process ABI 1, files-only permissions, and the same three non-mutating commands; 18 common non-binary files match after CRLF/LF normalization. SHA-256 values are recorded in importer `PROTOTYPE_STATUS.md`.
+- [x] Preview regression coverage distinguishes documented map-level ordering from unverified nested group-array direction, labels the current nested interpretation provisional, and marks nested ordering not applicable for flat maps.
+- [ ] Configure `ARCGIS_FIXTURES_TOKEN` with read-only access to the private fixture repository and rerun CI so the real PPKX test executes rather than skips.
+- [ ] Compare a real serialized nested `CIMGroupLayer.Layers` sequence against a known original Contents-pane order. Keep direction unverified until this evidence exists.
+- [ ] Keep live project reconstruction, native host execution, and visual/fidelity acceptance separate; PR #5 remains draft, execution disabled, and manifest files-only.
+
+CI run [50654532148](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50654532148) passed all three platform jobs, but each skipped private fixture checkout because the required token is not configured. Artifact inspection is automated packaging evidence, not real-fixture or Desktop acceptance.
