@@ -1085,13 +1085,20 @@ Current APRX test modules at accepted mixed-outline code head: transaction runne
 - [ ] Validate nested `CIMGroupLayer.Layers` ordering against representative real PPKX data; public documentation only guarantees an ordered collection.
 - [x] Docs/workflow hardening head `a5ce65529e57764705cec814e412998c1938359d` passed exact-head push run [50641230742](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50641230742) and PR run [50641234780](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50641234780) on Windows/macOS/Linux. All three PR artifacts were downloaded and inspected; IDs `17371809325` (Windows), `17372421147` (Linux), and `17372063566` (macOS). Each is a valid 20-entry `.rgplugin`, contains the required APRX modules, retains `files`-only permissions, and has correct platform binaries; all 18 common non-binary entries match after CRLF/LF normalization. Hashes are recorded in the importer artifact table below and PR #5 remains draft.
 
-### Next task — deterministic process-termination fault matrix
+### Transaction process-termination matrix — accepted test-only gate — 2026-12-20
 
-Existing fake-host transaction tests already cover before/after command failures, lost responses, cleanup failures, stale-temp recovery, and preserving earlier map commits. Extend process-termination coverage beyond the current `map.import` cases:
+- [x] Add a 20-case before/after process-termination matrix across `map.new`, `layer.addData`, `group.add`, `group.setParent`, `map.save`, `map.import`, snapshot/import/final `map.activate`, staging `map.remove`, and exact-ID `table.remove`.
+- [x] Verify outer-command rollback restores original maps, active map, and pre-existing project-global tables in every case.
+- [x] Verify remaining temporary files are exactly manifest-owned and recoverable; recovery permits a predeclared-but-never-written path, but still refuses unsafe paths and unlisted actual files.
+- [x] Exact code head `89cfa6e499721177523b12192c90d579daf5d534` passed push CI [50641945685](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50641945685) and PR CI [50641949417](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50641949417) on Windows/macOS/Linux; 169 unified tests passed per platform with one private PPKX test skipped.
+- [x] Inspect all three PR artifacts: Windows `17372397539`, Linux `17372477222`, macOS `17371644525`; ZIP integrity, 20-entry package structure, required APRX modules, files-only permissions, RustGIS 0.11.0 minimum, platform binaries, and normalized source parity verified. Hashes are recorded in importer `PROTOTYPE_STATUS.md`.
+- [x] Keep this entirely fake-host/test-only. Runtime execution remains disabled; permissions remain files-only; no live host mutation is authorized.
+- [ ] Configure `ARCGIS_FIXTURES_TOKEN` with read-only access to `kraroed/rustgis-arcgis-test-fixtures` and verify the real PPKX inspection test executes rather than skips.
 
-- [ ] Inject process termination immediately before and after each primary mutation command: `map.new`, `layer.addData`, `group.add`, `group.setParent`, `map.save`, and `map.import`.
-- [ ] Verify outer RustGIS command rollback restores the original maps, active map, and project-global tables for every matrix case; no pre-existing project resource may be removed or altered.
-- [ ] Verify external temporary files/manifests are either absent or remain explicitly owned and recoverable after termination; a subsequent runner may delete only stale, manifest-owned files.
-- [ ] Add cleanup-command termination cases where needed, especially exact-ID table cleanup and staging-map removal; recovery must fail closed when ownership/inventory cannot be proven.
-- [ ] Run exact-head Windows/macOS/Linux CI and inspect all artifacts before accepting the matrix.
-- [ ] Keep this entirely test-only. Do not enable runtime execution, broaden permissions, or perform live host mutation.
+### Next task — group-depth and mixed-outline edge cases
+
+- [ ] Enforce RustGIS v0.11.0 `MAX_GROUP_DEPTH = 8` in the read-only plan builder before any host call; keep the fake host and outline reconstruction aligned.
+- [ ] Reject empty, duplicate, or parent-inconsistent `order_path` values during plan construction, before staging begins.
+- [ ] Add explicit planner/executor regressions for multiple layers in nested groups, multiple empty groups at root and nested levels, and the eight-level boundary.
+- [ ] Keep nested `CIMGroupLayer.Layers` ordering marked unverified until representative real PPKX fixture evidence is available.
+- [ ] Docs head `619643cc0a90ce9898feb7396255f9dacb669fcd` is awaiting exact-head docs-inclusive push/PR CI.
