@@ -1059,3 +1059,6 @@ Current runner test method count: 61; execution-budget test method count: 25; un
 
 
 - [ ] Exact-head CI after group-name status/design documentation refresh at importer PR head `646a702774e712465ae339338f65a28baf057d20`, run 50576941258; reconcile the docs-inclusive run.
+
+
+- [ ] Verify actual `Map::outline` tree against the expected schedule tree after staging and after import; expected sibling order is descending `order_path` (top-first), while layer additions remain ascending (CIM bottom-to-top) because RustGIS inserts each new layer on top.
