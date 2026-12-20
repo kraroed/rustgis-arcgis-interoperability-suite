@@ -581,3 +581,8 @@ The importer test-only runner now models unique plugin-owned temp run directorie
 ### Exact-head stale temporary recovery validation
 
 Importer head c56fcc46ae46080b69382040245210494dd1a068 passed Windows/macOS/Linux CI in [run 50562152880](https://github.com/kraroed/rustgis-arcgis-import). The 27 transaction lifecycle test methods are included in the 92-test unified suite, passed on all platforms with one private fixture test skipped per platform. Separate helper/binary protocol suite: 13 tests per platform with expected platform-specific skips. All platform artifacts passed archive/manifest/path/binary/cross-platform consistency inspection; hashes and checks are recorded in importer PROTOTYPE_STATUS.md. The fake recovery remains a simulation, not real filesystem or desktop validation.
+
+
+### Published RustGIS v0.11.0 desktop process-plugin time limit
+
+The desktop process-plugin command is capped at 120 seconds even if a longer timeout is declared. Host requests already running on the window thread cannot be interrupted; fatal timeout rolls back the whole package-level undo transaction. Plugin tools run off-thread on models/copies and are not a substitute for current-project mutation. The approved one-command architecture therefore requires an internal deadline with cleanup margin, preflight workload estimation, and performance acceptance against realistic/largest-supported datasets. No runtime timing is yet measured; 90 seconds is only a proposed internal target.

@@ -844,3 +844,14 @@ The fake recovery model is not filesystem or desktop validation. The manifest re
 - [x] Download and validate all three artifacts: outer/inner ZIP integrity, manifest identity/version/ABI/minimum RustGIS/files-only permission, safe unique archive entries, no traversal or symlinks, cross-platform non-binary consistency, and platform binary formats.
 - [ ] Implement and security-review real filesystem stale-temp recovery; fake-host policy simulation is not sufficient.
 - [ ] Obtain remaining permission/install-prompt and disposable-project desktop approvals before runtime mutation.
+
+
+### Desktop command time ceiling — 2026-12-19
+
+- [x] Audit published RustGIS v0.11.0 process-plugin timeout: desktop commands are capped at 120 seconds even when a longer timeout is declared.
+- [x] Confirm host requests already running on the UI thread cannot be interrupted; fatal timeout rolls back the whole package-level undo transaction.
+- [x] Confirm plugin tools are not a substitute for current-project mutation because they run off-thread against models/copies.
+- [ ] Add an internal deadline with cleanup margin (90 seconds proposed, not measured) and refuse further host operations before the desktop cap.
+- [ ] Add preflight workload estimates and reject selections that cannot safely fit before first mutation.
+- [ ] Performance-test realistic and largest-supported datasets; capture each host-call and total elapsed time.
+- [ ] Verify timeout rollback and stale-temp recovery in a disposable desktop project.
