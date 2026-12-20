@@ -597,3 +597,10 @@ Sources:
 - [RustGIS v0.11.0 Map::next_id and Map::renew_instance_id](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3048-L3075)
 - [RustGIS v0.11.0 layer/group ID allocation](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3139-L3160)
 - [RustGIS v0.11.0 map.import handler](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/map.rs)
+
+
+## RustGIS group-depth ceiling — 2026-12-20
+
+RustGIS v0.11.0 defines `MAX_GROUP_DEPTH = 8`. `Map::group_chain` and `Map::group_chains` stop at that ceiling; `Map::add_group` will not preserve a parent whose depth is already at the limit, and `Map::place_group` rejects a resulting hierarchy deeper than eight levels. The APRX read-only plan builder must reject a deeper group tree before any host call, and the test-only outline reconstruction must use the same limit rather than an arbitrary larger recursion cap.
+
+Source references: [MAX_GROUP_DEPTH](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L2712), [Map::add_group parent-depth behavior](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3142), [Map::group_chain](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3195), [Map::group_chains](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3234), and [Map::place_group depth validation](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3546-L3547).
