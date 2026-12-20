@@ -893,3 +893,16 @@ The budget model remains test-only. The 90-second internal deadline and 15-secon
 - [ ] Keep runtime execution disabled, manifest `files`-only, and PR #5 draft until separate `edit` permission and desktop-mutation approvals are granted.
 
 Artifact IDs/hashes and test details are recorded in importer `PROTOTYPE_STATUS.md`. This CI result does not imply private-fixture CI, desktop performance, or native reconstruction acceptance.
+
+### APRX budget source-size upper-bound derivation — 2026-12-19
+
+- [x] Audit published RustGIS v0.11.0 `info.fileLayers`: FileGDB response exposes catalog count and layer names, not per-dataset bytes or feature counts.
+- [x] Add a test-only mapper from the APRX plan plus package file inventory to a conservative workspace byte upper bound for each selected layer.
+- [x] Reuse the full matched workspace size for each layer in that workspace; label it an upper bound, not a per-dataset size, and accept conservative overestimation.
+- [x] Reject unsafe/escaping workspace or inventory paths, duplicate/case-colliding inventory paths, unverified sources, and missing workspace members.
+- [x] Integrate the mapper into fake-host budget preflight before the first host request that could change map activation or project state.
+- [ ] Exact-head Windows/Linux/macOS CI for the workspace mapper and runner integration.
+- [ ] Wire the monotonic deadline guard around each fake-host host call, with a distinct cleanup mode that may consume the reserved cleanup budget.
+- [ ] Collect real command upper bounds/throughput in an approved disposable project; workspace bytes are only a conservative workload proxy.
+
+This remains test-only. The 90-second deadline and 15-second cleanup reserve are proposed values, not measured. No edit permission or production mutation is enabled.
