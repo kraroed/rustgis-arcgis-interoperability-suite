@@ -880,3 +880,16 @@ This is test-only planning support, not runtime deadline enforcement, real-host 
 - [ ] Keep production execution disabled until measured calibration and the separate permission/desktop approval gates are satisfied.
 
 The budget model remains test-only. The 90-second internal deadline and 15-second cleanup reserve are proposals, not measured timings. The real RustGIS desktop cap remains 120 seconds.
+
+### APRX execution-budget prototype exact-head CI — 2026-12-19
+
+- [x] Exact PR #5 head `bb0d761f79e096d2b5d14ff949db2c4fc21f51fb` passed [run 50563622046](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50563622046) on Windows, macOS, and Linux.
+- [x] Unified suite: 106 passed per platform, including 11 budget-model and 3 fake-host pre-mutation budget tests; one private-PPKX fixture test skipped per platform because `ARCGIS_FIXTURES_TOKEN` was unavailable.
+- [x] Preserved package importer: 62 passed; style converter: 5 passed; layout converter: 4 passed; helper protocol: 13 per platform with expected OS-specific skips.
+- [x] Download and inspect all three exact-head artifacts: valid outer/inner ZIPs; 20 unique safe entries; valid version 0.1.0 / ABI 1 / min RustGIS 0.11.0 / files-only manifest; no test files; 18 normalized non-binary entries identical across platforms; expected PE32+ / Mach-O arm64 / ELF64 helper binaries.
+- [ ] Integrate the monotonic deadline guard around every fake-host request and test refusal between operations while retaining cleanup reserve.
+- [ ] Derive conservative per-layer source-byte upper bounds from trusted package inventory. RustGIS v0.11.0 `info.fileLayers` returns catalog count and names, not per-dataset byte sizes or feature counts; do not fabricate per-layer values.
+- [ ] Collect conservative host-command timings on an approved disposable project before supplying production calibration values.
+- [ ] Keep runtime execution disabled, manifest `files`-only, and PR #5 draft until separate `edit` permission and desktop-mutation approvals are granted.
+
+Artifact IDs/hashes and test details are recorded in importer `PROTOTYPE_STATUS.md`. This CI result does not imply private-fixture CI, desktop performance, or native reconstruction acceptance.
