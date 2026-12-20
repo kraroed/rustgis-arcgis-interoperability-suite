@@ -702,3 +702,14 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [ ] Keep PR #5 draft until all required CI, artifact, desktop, and fidelity gates are independently accepted.
 
 - [x] Add planner-level regression coverage for the deferred table action and reason; add scheduler-level coverage for zero table operations and explicit deferred inventory.
+
+
+## CI failure correction and transaction metadata validation — 2026-12-19
+
+- [x] Diagnose exact-head CI failure: Linux/macOS scheduler fixture retained old `add_table` action after table deferral; Windows job passed.
+- [x] Update fixture to explicit deferred table action/reason and rename stale deduplication test.
+- [x] Validate supplied transaction key against stable map key and reject conflicting scope/atomicity.
+- [x] Add regression tests for mismatched transaction key and atomic/wrong-scope metadata.
+- [ ] Verify the corrected code head with Windows/Linux/macOS CI; private fixture checkout remains a separate gate.
+- [ ] Review operation ranges for contiguous, non-overlapping boundaries and supported commands only.
+- [ ] Continue fake-host lifecycle/fault-injection design only after pure contract CI is green.
