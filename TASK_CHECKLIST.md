@@ -1017,3 +1017,7 @@ Current runner test method count: 52. Expected unified foundation count is 141, 
 - [ ] Audit map-name collision and response-mismatch behavior; report the actual newly imported map name from inventory when the response is missing or inconsistent.
 - [ ] Verify temporary-file cleanup when `map.save` succeeds but its response is lost, and when `map.import` fails before/after mutation.
 - [ ] Reconcile `map.remove`, `map.activate`, `group.add`, and `group.setParent` side effects and rollback reporting against the RustGIS v0.11.0 source contract.
+
+
+- [x] Document that RustGIS `process` plugins are not sandboxed; `files`-only is not an OS filesystem sandbox.
+- [x] Document that `map.import` and `table.remove` require `edit` permission, while `map.save` is a `.view()` file operation; keep the importer manifest `files`-only until explicit user approval and disposable Desktop acceptance.
