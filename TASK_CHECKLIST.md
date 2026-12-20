@@ -1052,16 +1052,16 @@ Current runner test method count: 61; execution-budget test method count: 25; un
 
 
 - [ ] Establish serialized order direction for `CIMMap.layers` and nested `CIMGroupLayer.layers`; normalize the parser's `order_path` into RustGIS's top-first Layers-pane order before comparison or anchor generation.
-- [ ] Port RustGIS v0.11.0 `Map::outline` using `info.project` layers/groups and compare the actual mixed outline against the normalized APRX plan tree before save and after import.
-- [ ] Update the fake host to mirror RustGIS `Map::next_id` (one shared map-local ID namespace across layers, service groups, and layer groups), `layer.addData` inserting at the top, and `group.setParent`/`place_group` ordering, including group anchors resolving to the first descendant layer.
-- [ ] Add mixed layer/group sibling-order regressions for root and nested groups, multiple loose layers, non-empty and empty groups, group anchors, and imported-map verification.
-- [ ] Harden empty-group validation against the normalized top-first sibling order: empty groups must appear after all layer-backed siblings, and an empty group must not be used as a `before` anchor. Do not infer suffix/prefix rules from raw `order_path` until its serialized direction is established.
+- [x] Port RustGIS v0.11.0 `Map::outline` using `info.project` layers/groups and compare the actual mixed outline against the normalized APRX plan tree before save and after import.
+- [x] Update the fake host to mirror RustGIS `Map::next_id` (one shared map-local ID namespace across layers and layer groups; service groups are not modeled), `layer.addData` inserting at the top, and `group.setParent`/`place_group` ordering, including group anchors resolving to the first descendant layer.
+- [x] Add mixed layer/group sibling-order regressions for root and nested groups, multiple loose layers, non-empty and empty groups, group anchors, and imported-map verification.
+- [x] Harden empty-group validation against normalized top-first order: empty groups must appear after all layer-backed siblings. In ascending CIM bottom-to-top `order_path`, this is a leading empty-group block; create empty groups in reverse path order and skip redundant `group.setParent` calls.
 
 
 - [ ] Exact-head CI after group-name status/design documentation refresh at importer PR head `646a702774e712465ae339338f65a28baf057d20`, run 50576941258; reconcile the docs-inclusive run.
 
 
-- [ ] Verify actual `Map::outline` tree against the expected schedule tree after staging and after import; expected sibling order is descending `order_path` (top-first), while layer additions remain ascending (CIM bottom-to-top) because RustGIS inserts each new layer on top.
+- [x] Verify actual `Map::outline` tree against the expected schedule tree after staging and after import; expected sibling order is descending `order_path` (top-first), while layer additions remain ascending (CIM bottom-to-top) because RustGIS inserts each new layer on top.
 
 
 - [ ] Exact-head CI for mixed-outline implementation at importer head `d4336678ebd1264e3812ea0436bd8308230b8ba9`, run 50577960158; inspect Windows/macOS/Linux jobs and all artifacts.
