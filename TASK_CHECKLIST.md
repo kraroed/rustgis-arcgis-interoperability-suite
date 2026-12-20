@@ -958,7 +958,18 @@ Do not count run 50570761595 as passing. Private PPKX fixture CI remains skipped
 - [x] Preserved package importer: 62 passed per platform, one expected warning; helper protocol: 13 tests per platform with expected platform-specific skips.
 - [x] Downloaded and inspected all three artifacts: 20 unique safe entries; valid v0.1.0/ABI 1/min RustGIS 0.11.0/files-only manifest; no tests, symlinks, traversal, or case collisions; 18 normalized non-binary files identical; expected PE32+/Mach-O arm64/ELF64 helper binaries.
 - [ ] Derive and measure real command upper bounds/throughput on an approved disposable RustGIS project; synthetic calibration remains test-only.
-- [ ] Implement per-add full `info.project` inventory diffs, including project-global table changes and safe recovery reporting for unexpected resources.
+- [x] Implement per-add full `info.project` inventory diffs in the test-only fake-host runner, including added/removed/changed project-global table IDs and explicit manual-recovery reporting without guessed deletion.
 - [ ] Keep runtime execution disabled and permissions `files`-only until separate edit permission and desktop-mutation approval.
 
 Artifact IDs/hashes and test details are recorded in importer `PROTOTYPE_STATUS.md`. Private fixture acceptance remains pending; a skipped fixture test is not a pass.
+
+
+### APRX per-add inventory and project-global recovery reporting — 2026-12-20
+
+- [x] Compare complete pre/post `info.project` inventories around each fake-host `layer.addData`, including map identity/active map, layer/group IDs and records, and project-global tables.
+- [x] Detect added, removed, and changed project-global table IDs independently.
+- [x] Ensure staging-map cleanup is not mislabeled as full rollback when project-global side effects remain; report `recovery_required` and `manual_review_required`.
+- [x] Keep automatic project-global table deletion/restoration disabled because no exact native ownership/recovery contract has been established.
+- [x] Add regressions for unexpected table addition, removal, and modification; improve malformed layer-response diagnostics.
+- [ ] Exact-head Windows/Linux/macOS CI for importer head `0c055e2d82264693b8233701089bdd0a6e729e49`; inspect all job results and artifacts before marking this task accepted.
+- [ ] Continue the remaining native transaction-contract audit, then obtain the separate permission and disposable-project approvals before any real host mutation.
