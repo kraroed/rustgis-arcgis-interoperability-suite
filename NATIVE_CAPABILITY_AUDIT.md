@@ -460,3 +460,18 @@ Source references:
 - [RustGIS v0.11.0 `layer.addData` table-ID result shape](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/layer.rs#L2460-L2478)
 - [RustGIS v0.11.0 standalone-table result IDs](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/layer.rs#L5772-L5785)
 - [RustGIS v0.11.0 table removal and undo regression](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/tests/engine_part1/main.rs#L285-L320)
+
+
+## RustGIS v0.11.0 map-import resource boundary — 2026-12-20
+
+Source review of `crates/engine/src/cmd/items.rs::import_maps` establishes that `map.import` imports map objects, not the source project's standalone-table collection:
+
+- A standalone map file is deserialized as one `Map`; a project/package import reads a `Project` but the importer takes only `project.maps` and pushes those maps into the destination project.
+- Before pushing, the importer calls `m.renew_instance_id()` on the map object. It does not regenerate the contained layer IDs or group IDs. RustGIS's sample-project construction explicitly renews map IDs and then separately renews each layer ID when that is desired.
+- Therefore, for the importer schedule (which imports one saved staging map), the exact layer/group ID sets should survive `map.save` → `map.import`, and the project-global standalone-table inventory should remain unchanged.
+- The transaction runner currently verifies only layer/group counts after import. The next safety step is to verify exact ID sets and unchanged standalone-table inventory, including when `map.import` mutates and then returns an error or loses its response. Any unexpected table change must be reported as imported/unverified; do not guess cleanup for a map-import side effect.
+
+Source references:
+- [RustGIS v0.11.0 map import implementation](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/items.rs#L565-L708)
+- [RustGIS v0.11.0 project inventory tables](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/project.rs#L1520-L1538)
+- [RustGIS v0.11.0 sample map and layer identity renewal](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/sample.rs#L120-L140)
