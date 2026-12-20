@@ -697,3 +697,10 @@ Implementation code head `b16263fefcaa12f86e07a739f2b358481c185dd1` passed [Wind
 The implementation now verifies exact staged/imported layer/group ID sets, unchanged project tables across map import/activation, failure/response-loss table diffs, and strict group ID types. The status/design docs are refreshed at PR head `cacfe2c370e5d72c1793687c8b35f464991801d9`; docs-inclusive exact-head CI run [50575063179](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50575063179) is queued.
 
 Next: audit map-name collision/response mismatch handling, temporary-file cleanup on lost save/import responses, and remaining native map/group transaction failure paths.
+
+
+### Map-name mismatch and temporary-file cleanup audit — implementation in progress
+
+Importer PR #5 is at code head `78d60c7f2503fe1ba30a53b8d8be4c0cf1ea7162`; exact-head CI [50575241799](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50575241799) is in progress. RustGIS v0.11.0 resolves map-name collisions case-insensitively and returns the actual unique name. The runner now recovers the actual name from the inventory diff if the response is inconsistent or lost, with a regression test. Existing fake-host coverage verifies map.save response-loss cleanup, map.import failure cleanup, process-termination temp retention, and stale-manifest recovery.
+
+Important security qualification: RustGIS `process` plugins are not sandboxed. `files`-only is not an OS-level filesystem boundary. `map.import` and `table.remove` require `edit`; keep it disabled pending explicit user approval and disposable Desktop acceptance. This is now recorded in the native capability audit.
