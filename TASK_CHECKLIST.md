@@ -1044,8 +1044,13 @@ Current runner test method count: 52. Expected unified foundation count is 141, 
 
 - [ ] Docs-inclusive run for the previous group-structure head was superseded by the group-name implementation at head `79bac994272b79c70620e89b26b2e16f1adcc314`, run 50576393099.
 - [x] Verify expected group names against `info.project` after staging and import; fake host mirrors RustGIS name trimming.
-- [ ] Investigate whether any published RustGIS v0.11.0 query exposes mixed layer/group outline order; if not, retain sibling/drawing order as an explicit fidelity limitation.
+- [x] Source audit found no direct outline query, but `info.project` exposes ordered layers plus group parent/children fields sufficient to port RustGIS `Map::outline`; implement exact mixed-outline verification from those fields.
 - [ ] Exact-head CI for group-name verification at importer head `79bac994272b79c70620e89b26b2e16f1adcc314`, run 50576393099; inspect all jobs and artifacts.
 
 
 Current runner test method count: 61; execution-budget test method count: 25; expected unified foundation count: 150 pending exact-head CI.
+
+
+- [ ] Port RustGIS v0.11.0 `Map::outline` using `info.project` layers/groups and compare the actual mixed outline against the APRX schedule's `order_path` tree.
+- [ ] Update the fake host to model `group.setParent`/ `place_group` ordering and add regressions for mixed layer/group sibling order, including empty groups.
+- [ ] Reject plans where empty groups cannot be positioned at the end of their outline level; the current executor only guards an empty next-sibling anchor and needs an explicit current-empty-group check.
