@@ -818,3 +818,18 @@ The current PR #5 head has since advanced with a documentation-only status/hash 
 - [ ] Obtain explicit approval for edit + files permission and disposable-project desktop tests.
 
 The fake-host test is not real process termination or desktop validation. The current manifest remains files-only and no runtime mutation is enabled. The importer branch has since advanced with documentation-only transaction semantics updates and requires exact-head CI. PR #5 remains draft.
+
+
+### Architecture approval and stale temporary recovery — 2026-12-19
+
+- [x] User selected the recommended integrated plugin command with one package-level undo step. Handled per-map failures are reported and earlier successful maps retained; fatal process timeout/error rolls back the entire invocation. Independent per-map durability/session workflow is out of scope.
+- [x] Keep separate gates distinct: this architecture approval is not approval for edit permission, the not-sandboxed install prompt, or desktop project mutation.
+- [x] Add test-only run ownership markers and conservative stale temporary map recovery policy.
+- [x] Add tests for stale-vs-fresh/foreign runs, unsafe or escaping file inventory, and recovery after simulated process termination.
+- [ ] Exact-head CI for importer commit 430407272a96ababadf852292966591847394d57 must pass on Windows/Linux/macOS; verify all lifecycle tests and artifacts.
+- [ ] Implement real filesystem temp recovery only after reviewing published RustGIS temp/file APIs, with canonical containment, no-follow/lstat checks, reparse-point/symlink rejection, race-safe inventory, and fail-closed cleanup.
+- [ ] User approves edit + files permission delta and not-sandboxed install-prompt explanation.
+- [ ] User approves disposable-project desktop mutation plan.
+- [ ] Real desktop save/reopen, source immutability, append behavior, and recovery acceptance remain pending.
+
+The fake recovery model is not filesystem or desktop validation. The manifest remains files-only, runtime mutation remains disabled, and PR #5 remains draft.

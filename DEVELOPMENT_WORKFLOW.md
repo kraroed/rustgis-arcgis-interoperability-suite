@@ -569,3 +569,10 @@ The permission-plan documentation itself passed exact-head CI at PR #5 head `b44
 The v0.11.0 source audit establishes that a mutating plugin command (manifest edit permission) is one outer guarded project snapshot and one undo step; nested host commands are shared steps. A handled per-map failure can be compensated and returned in a successful summary, preserving earlier successful maps within that one undo step. An unhandled error/panic/process timeout rolls back the entire command. Session-plugin host requests between commands are separate undo steps, not one atomic multi-request transaction.
 
 The fake-host suite now models both handled partial success and fatal process rollback, including an external temp file left behind by process termination. The design recommends one integrated package-level undo transaction, but the required user architecture decision remains open if independent per-map durability is needed. Implement stale-temp recovery before real mutation. Do not change manifest permissions or run desktop mutation tests without explicit approval.
+
+
+### Confirmed importer architecture and stale temporary-file recovery
+
+On 2026-12-19 the user approved one integrated plugin command with one package-level RustGIS undo step. Handled per-map failures are reported while earlier completed maps remain; fatal process error/timeout rolls back the whole invocation. Independent per-map durability/session-plugin behavior is out of scope. This approval does not authorize the edit permission escalation or desktop mutations.
+
+The importer test-only runner now models unique plugin-owned temp run directories and strict stale-file ownership manifests. It recovers only stale runs with exact owner, run ID, namespace, strict file allowlist, and actual inventory match; fresh, foreign, malformed, escaping, and unlisted records are preserved. Production filesystem recovery still needs canonical containment, symlink/reparse-point rejection, race-safe validation, and published temp API review. Current exact-head tests are pending; no runtime mutation is enabled.
