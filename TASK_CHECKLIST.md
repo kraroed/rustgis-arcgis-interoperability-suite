@@ -765,7 +765,18 @@ Notes: artifacts passed archive/package inspection, not RustGIS installation or 
 - [x] Exact PR #5 head `57bc67f7014afa5b72ba0950e84e3bec4c31428e` passed Windows/Linux/macOS in [run 50558922544](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50558922544); 11 lifecycle tests and 76 unified tests passed per platform, with one private-fixture test skipped.
 - [x] Download and inspect all three exact-head artifacts: outer/inner ZIP integrity, 20 unique safe entries, valid ArcGIS Import 0.1.0 manifest, RustGIS 0.11.0 minimum, file-only permission, PE32+/Mach-O arm64/ELF64 binaries, and matching normalized non-binary package contents.
 - [x] Record artifact IDs and SHA-256 values in importer `PROTOTYPE_STATUS.md`.
-- [ ] Expand fault injection to cover before/after failures for every map/layer/group mutation, malformed responses, timeout/termination, post-import verification, temp-file cleanup, and active-map restoration failure.
+- [x] Expand the fake-host fault matrix: before/after failures for map.new, layer.addData, group.add, group.setParent, map.save, map.remove, map.import; malformed/lost responses; post-import verification; simulated timeout/termination; temporary cleanup failure; rollback failure; and active-map restoration failure. Exact PR #5 head `142d4171b715ce65d237e036bac9ade8597e92c8` passed [run 50559454781](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50559454781) with 22 lifecycle tests and 87 unified tests per platform (one private-fixture test skipped).
 - [ ] Keep PR #5 draft. Do not request `edit` permission or enable runtime host mutation until the expanded fake-host matrix, separate permission review, and disposable-project desktop gate pass.
 
 Private PPKX checkout remains skipped because `ARCGIS_FIXTURES_TOKEN` is unavailable to Actions. The user's earlier real-package extraction and catalog-name verification remain separate user-reported acceptance evidence; this CI run is not private-fixture acceptance, desktop installation, native map reconstruction, or visual-fidelity validation.
+
+### Expanded fake-host transaction fault matrix — 2026-12-20
+
+- [x] Add before/after injected failure coverage for all planned map/layer/group mutations: `map.new`, `layer.addData`, `group.add`, `group.setParent`, `map.save`, `map.remove`, and `map.import`.
+- [x] Add malformed response, lost response after mutation, post-import inventory failure, simulated timeout/host termination, temporary saved-map cleanup failure, rollback failure, and active-map restoration failure tests.
+- [x] Exact PR #5 head `142d4171b715ce65d237e036bac9ade8597e92c8` passed [run 50559454781](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50559454781) on Windows, Linux, and macOS: **22 lifecycle tests** and **87 unified tests** per platform; one private PPKX fixture test was skipped because Actions lacks the fixture token.
+- [x] Download and inspect exact-head platform artifacts: valid outer/inner ZIPs, 20 unique safe entries, valid manifest/minimum RustGIS/permissions, platform-specific binary formats, and identical normalized non-binary contents. IDs and hashes are recorded in importer `PROTOTYPE_STATUS.md`.
+- [ ] Review and obtain explicit approval for the separate `edit` permission increase before any host mutation implementation.
+- [ ] Approve and run disposable-project desktop validation; no live RustGIS mutation, installation, native reconstruction, or visual-fidelity acceptance is inferred from fake-host CI.
+
+The expanded runner is simulation-only. It does not validate real host IPC, actual process termination, desktop project state, feature contents, or visual fidelity. Keep PR #5 draft and the plugin manifest `files`-only.
