@@ -594,3 +594,7 @@ The importer now has a test-only execution-budget estimator and monotonic deadli
 ### APRX budget preflight integration — 2026-12-19
 
 The fake-host lifecycle runner now optionally checks the conservative workload estimate after one read-only map inventory request and before map activation or any project mutation. Regression tests cover over-budget refusal and missing source-size refusal with unchanged project snapshots, plus the within-budget path. Exact-head cross-platform CI remains pending. The per-call deadline guard still needs integration around fake-host requests. Do not treat proposed 90s/15s values as measured performance or enable real host mutation.
+
+### APRX budget prototype exact-head validation — 2026-12-19
+
+The execution-budget estimator and pre-mutation fake-host guard passed exact-head Windows/Linux/macOS CI in run 50563622046. The unified suite ran 106 tests per platform (one private PPKX fixture test skipped); all three packages passed archive/manifest/path-safety and cross-platform content inspection. The next work is per-call deadline integration, a defensible workspace-size upper-bound derivation (native `info.fileLayers` supplies names/count only), and real disposable-project calibration. Keep host mutation disabled and permissions unchanged.
