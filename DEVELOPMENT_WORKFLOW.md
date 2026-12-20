@@ -546,3 +546,6 @@ A test-only fake-host model and initial contract tests now exist outside the shi
 ### APRX process-plugin permission boundary — 2026-12-20
 
 Current manifest permission is `files` only and shipped commands are read-only. Published RustGIS process-plugin rules require `edit` for project-changing commands and adding layers. Future native reconstruction must separately review a `files` + `edit` permission request and explain append-only effects to users. Do not add the permission or wire mutation commands until the fake-host and disposable-project gates pass.
+### Current fake-host contract test CI — 2026-12-20
+
+Importer PR #5 head `02784f4903a60902b4f49a0ac723fe276b44a0f6` is running [exact-head CI 50558435902](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50558435902). Windows/Linux/macOS are active in the preserved converter build stage; the new fake-host contract tests have not run yet and no artifacts exist. Private PPKX checkout remains skipped because the Actions fixture token is unavailable. Keep the fake-host test model unaccepted until the run completes.
