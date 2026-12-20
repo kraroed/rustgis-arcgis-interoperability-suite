@@ -852,7 +852,7 @@ The fake recovery model is not filesystem or desktop validation. The manifest re
 - [x] Confirm host requests already running on the UI thread cannot be interrupted; fatal timeout rolls back the whole package-level undo transaction.
 - [x] Confirm plugin tools are not a substitute for current-project mutation because they run off-thread against models/copies.
 - [x] Add an internal monotonic deadline with cleanup margin and refuse further host operations when calibrated command upper bounds no longer fit; integrated in the test-only fake-host runner.
-- [ ] Add preflight workload estimates and reject selections that cannot safely fit before first mutation.
+- [x] Add test-only preflight workload estimates and reject selections that cannot safely fit before first mutation; real-host calibration remains open.
 - [ ] Performance-test realistic and largest-supported datasets; capture each host-call and total elapsed time.
 - [ ] Verify timeout rollback and stale-temp recovery in a disposable desktop project.
 
@@ -861,9 +861,9 @@ The fake recovery model is not filesystem or desktop validation. The manifest re
 - [x] Add a test-only conservative workload estimator and monotonic deadline guard under the unified importer `tests/` tree; no plugin runtime code or permissions changed.
 - [x] Require explicit disabled schedules, measured per-command upper bounds, preflight/report overhead, per-layer byte estimates, and conservative layer-add throughput; missing inputs fail closed.
 - [x] Account for existing-map inventory/activation, per-map staging/save/remove/import/verification, and temporary-file cleanup.
-- [x] Add 11 focused tests for lifecycle call accounting, missing/invalid calibration and source sizes, over-budget refusal, accepted estimates, and deadline reserve behavior; all 11 passed in isolated local validation.
+- [x] Original 11 budget tests passed isolated validation; subsequent workspace-inventory and cleanup/deadline regressions expanded the budget module to 20 tests. Latest 20-test exact-head CI is pending.
 - [x] Exact-head Windows/Linux/macOS CI and package verification passed in run 50563622046; artifact hashes are in importer PROTOTYPE_STATUS.md.
-- [x] Integrate budget refusal into the fake-host runner and prove an over-budget plan causes zero project mutations (three regression tests added; exact-head CI pending).
+- [x] Integrate budget refusal into the fake-host runner and prove an over-budget plan causes zero project mutations (three regression tests; exact-head CI passed in run 50563622046).
 - [x] Establish a conservative workspace-level upper bound from package inventory; label it as an overestimating workspace bound, not a per-dataset size (the native catalog exposes no per-dataset bytes/counts).
 - [ ] Obtain approved disposable-project timing measurements for conservative host-command upper bounds and throughput. The 90-second internal target and 15-second reserve remain proposed, not measured.
 - [ ] Keep execution disabled, manifest `files`-only, and PR #5 draft. Separate `edit` permission and desktop-mutation approvals remain mandatory.
