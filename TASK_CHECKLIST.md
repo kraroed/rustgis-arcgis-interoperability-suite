@@ -864,7 +864,7 @@ The fake recovery model is not filesystem or desktop validation. The manifest re
 - [x] Add 11 focused tests for lifecycle call accounting, missing/invalid calibration and source sizes, over-budget refusal, accepted estimates, and deadline reserve behavior; all 11 passed in isolated local validation.
 - [x] Exact-head Windows/Linux/macOS CI and package verification passed in run 50563622046; artifact hashes are in importer PROTOTYPE_STATUS.md.
 - [x] Integrate budget refusal into the fake-host runner and prove an over-budget plan causes zero project mutations (three regression tests added; exact-head CI pending).
-- [ ] Identify a defensible per-dataset byte-estimation source; do not guess from dataset names or assume every dataset consumes the whole geodatabase.
+- [x] Establish a conservative workspace-level upper bound from package inventory; label it as an overestimating workspace bound, not a per-dataset size (the native catalog exposes no per-dataset bytes/counts).
 - [ ] Obtain approved disposable-project timing measurements for conservative host-command upper bounds and throughput. The 90-second internal target and 15-second reserve remain proposed, not measured.
 - [ ] Keep execution disabled, manifest `files`-only, and PR #5 draft. Separate `edit` permission and desktop-mutation approvals remain mandatory.
 
