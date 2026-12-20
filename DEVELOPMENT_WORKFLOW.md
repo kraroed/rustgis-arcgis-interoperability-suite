@@ -523,3 +523,10 @@ Exact-head run 50556317616 exposed a stale scheduler test fixture that still dec
 ### Per-map operation-range integrity guard — 2026-12-19
 
 The pure schedule builder now checks that map transaction operation ranges are contiguous, bounded, and cover every planned command exactly once. Commands in each range must identify the owning map and belong to the explicit supported planned-command set; global/deferred work cannot leak into a map range. Regression coverage checks range boundaries and the absence of standalone-table operations. This remains a schedule-only contract; runtime mutation is still disabled. Exact-head cross-platform CI is pending.
+
+
+### Unified APRX scheduler fixture correction — 2026-12-20
+
+PR #5 exact head `4de84649a3a30deb5e16ff33026dab984c6234f8` was checked in run [50556859280](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50556859280). Linux and macOS failed in the unified plugin foundation tests because the second map in the standalone-table scheduler fixture still declared the old `add_table` action. The scheduler correctly rejects that unsupported action; accepting it would weaken the explicit standalone-table deferral boundary. The first map's fixture had been corrected earlier, but the second map was missed. Windows remained in progress at review. Private fixture checkout was skipped and no artifact was produced.
+
+Commit `5455cb64657b330a5e513b04b42a00d4b6932108` updates the second fixture entry to `defer_table_import` with `native_table_add_semantics_not_verified`. A fresh exact-head cross-platform run is required. Do not treat the failed run as a code regression in the production scheduler, and do not claim acceptance until the new run and artifact inspection complete. Private-fixture CI remains a separate gate.
