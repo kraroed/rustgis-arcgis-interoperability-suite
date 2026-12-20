@@ -1178,3 +1178,10 @@ CI run [50654532148](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 - [ ] Keep live RustGIS Desktop testing, native project reconstruction, real-world conversion, and visual/fidelity acceptance separate. PR #5 remains draft, execution disabled, and manifest files-only.
 
 This documentation-head CI and artifact check does not close the real-fixture ordering gate.
+### Latest docs-only head verification — 2026-12-20
+
+- [x] Importer docs-only head `74fec29f158dfb7c8d3427122814f04233c06320` passed exact-head push CI [50677230673](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50677230673) and PR CI [50677234952](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50677234952), with Windows/Linux/macOS success in both runs.
+- [x] Downloaded and inspected PR artifacts: Linux `17386489236`, macOS `17386427883`, Windows `17386158429`. All outer/inner ZIPs passed integrity; each package has 20 unique entries and 15 parseable Python files; manifests retain ABI 1, RustGIS 0.11.0 minimum, process runtime, files-only permissions, and the same three non-mutating commands; all 18 common non-binary files match after line-ending normalization.
+- [x] Confirmed the only commits after implementation head `ba850c13e8f751a53e2534af690a0af96dd3e042` are documentation-only.
+- [ ] Obtain a real serialized nested `CIMGroupLayer.Layers` sequence and compare it with a known original Contents-pane order. The private fixture test still skips because `ARCGIS_FIXTURES_TOKEN` is not configured; the fixture repository contains no recorded expected Contents-pane order.
+- [ ] Keep native host execution disabled, manifest files-only, and PR #5 draft until the evidence and separately approved desktop gates are complete.
