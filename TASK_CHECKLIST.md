@@ -1048,23 +1048,26 @@ Current runner test method count: 52. Expected unified foundation count is 141, 
 - [x] Exact-head Windows/macOS/Linux CI passed at importer head `9db0a7c16e42e4522d3c7bdf18ab4877d44364e9` in run 50576595301; 150 unified tests passed per platform (1 private PPKX fixture skipped), 62 preserved package-importer tests passed with one expected duplicate-member warning, and 13 helper tests passed with platform-specific skips. All three artifacts were inspected: 20 safe entries each, `files`-only manifest, 18 matching normalized non-binary files, and expected ELF/PE/Mach-O binaries. Artifact IDs/hashes are recorded in importer `PROTOTYPE_STATUS.md`.
 
 
-Current runner test method count: 61; execution-budget test method count: 25; unified foundation: 150 passed per platform in exact-head run 50576595301 (1 private fixture skipped). The prior run 50576393099 failed only because the whitespace-normalization test inspected the restored original active map; the fixture now inspects the imported map by its committed name.
+Current APRX test modules at accepted mixed-outline code head: transaction runner 65 tests; executor 17; execution budget 24; fake host 11. Unified foundation: 158 passed per platform (1 private PPKX fixture skipped); preserved package importer: 62 passed per platform with one expected duplicate-member warning; helper protocol: 13 per platform with platform-specific skips.
 
 
-- [ ] Establish serialized order direction for `CIMMap.layers` and nested `CIMGroupLayer.layers`; normalize the parser's `order_path` into RustGIS's top-first Layers-pane order before comparison or anchor generation.
+- [ ] Validate the direction of nested `CIMGroupLayer.Layers` arrays against representative PPKX data. `CIMMap.layers` is documented bottom-to-top and normalized; the public group-layer property documents an ordered collection but does not explicitly state its direction, so the current nested-array bottom-to-top assumption remains unverified.
 - [x] Port RustGIS v0.11.0 `Map::outline` using `info.project` layers/groups and compare the actual mixed outline against the normalized APRX plan tree before save and after import.
 - [x] Update the fake host to mirror RustGIS `Map::next_id` (one shared map-local ID namespace across layers and layer groups; service groups are not modeled), `layer.addData` inserting at the top, and `group.setParent`/`place_group` ordering, including group anchors resolving to the first descendant layer.
 - [x] Add mixed layer/group sibling-order regressions for root and nested groups, multiple loose layers, non-empty and empty groups, group anchors, and imported-map verification.
 - [x] Harden empty-group validation against normalized top-first order: empty groups must appear after all layer-backed siblings. In ascending CIM bottom-to-top `order_path`, this is a leading empty-group block; create empty groups in reverse path order and skip redundant `group.setParent` calls.
 
 
-- [ ] Exact-head CI after group-name status/design documentation refresh at importer PR head `646a702774e712465ae339338f65a28baf057d20`, run 50576941258; reconcile the docs-inclusive run.
+- [x] Exact-head mixed-outline code CI passed at importer head `10c9177025c3f63250f4ca66b8d17a19a9487894`: PR run 50578356998 and push run 50578353994 passed on Windows/macOS/Linux; all three PR artifacts were inspected and their hashes/package parity recorded in `PROTOTYPE_STATUS.md`.
+- [ ] Docs-inclusive CI after the latest README/status/design refresh at importer head `767680b157f734a2b950b1441447fe1cdab87d1c`: push run 50578767571 is in progress; PR run 50578773693 is queued.
 
 
 - [x] Verify actual `Map::outline` tree against the expected schedule tree after staging and after import; expected sibling order is descending `order_path` (top-first), while layer additions remain ascending (CIM bottom-to-top) because RustGIS inserts each new layer on top.
 
 
-- [ ] Exact-head CI for mixed-outline implementation at importer head `10c9177025c3f63250f4ca66b8d17a19a9487894`, run 50578356998; inspect Windows/macOS/Linux jobs and all artifacts.
+- [x] Exact-head CI for mixed-outline implementation at importer head `10c9177025c3f63250f4ca66b8d17a19a9487894`, PR run 50578356998 and push run 50578353994; Windows/macOS/Linux passed and all PR artifacts were inspected.
 - [ ] After CI, audit remaining mixed-outline edge cases (nested group blocks, empty nested groups, and duplicate/missing IDs) and keep live Desktop behavior explicitly unverified.
 
 - [ ] Enforce RustGIS v0.11.0 `MAX_GROUP_DEPTH = 8` in the read-only plan builder before any host call, and make the fake host/outline reconstruction mirror the same eight-level limit.
+- [ ] Preflight-reject empty, duplicate, or parent-inconsistent `order_path` values during plan construction, before staging host commands begin.
+- [ ] Add explicit regressions for multiple layers in nested groups, multiple empty groups at root and nested levels, and the eight-level group-depth boundary.
