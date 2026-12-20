@@ -732,3 +732,8 @@ The status/design refresh is now at PR head `87b650f20d5c5cacb75377e7594996f6fc3
 ### Group-name verification — implementation in progress
 
 The runner now also verifies group names from the schedule against `info.project` before save and after import. Expected names use RustGIS v0.11.0 `group.add` trimming behavior; the fake host mirrors non-empty text validation and whitespace trimming. New regressions cover stage/import name corruption and whitespace normalization. Current code head `79bac994272b79c70620e89b26b2e16f1adcc314` is under exact-head CI [50576393099](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50576393099); runner 61 tests, budget module 25, expected unified count 150. Mixed layer/group outline order remains unverified pending source/API search.
+
+
+### Mixed layer/group outline reconstruction — next implementation
+
+A deeper v0.11.0 source audit corrected the earlier limitation: `info.project` does not return an `outline` array, but its ordered layer IDs and group `id`/`layers`/`parent` fields are sufficient to port `Map::outline`. The importer schedule already contains `order_path` and `before_node_key`. Next, port the exact outline algorithm, compare the host inventory tree against the planned tree, and model `place_group` ordering in the fake host. Also fix the executor's empty-group edge case: empty groups appear at the end of their level, so an empty group cannot precede a later sibling even if the later sibling is non-empty.
