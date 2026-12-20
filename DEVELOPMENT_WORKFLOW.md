@@ -562,3 +562,10 @@ This proposal is not approval. Keep the manifest `files`-only, PR #5 draft, and 
 
 
 The permission-plan documentation itself passed exact-head CI at PR #5 head `b4449c10278e6f2501ec2ab12659889c68fc93e9` (run 50560050931), and all three artifacts were re-inspected. The plan is review-ready but not approved. The importer branch has since received a documentation-only hash/status commit, which requires a new exact-head CI check. Do not change the manifest or enable host mutations.
+
+
+### RustGIS plugin-command transaction semantics
+
+The v0.11.0 source audit establishes that a mutating plugin command (manifest edit permission) is one outer guarded project snapshot and one undo step; nested host commands are shared steps. A handled per-map failure can be compensated and returned in a successful summary, preserving earlier successful maps within that one undo step. An unhandled error/panic/process timeout rolls back the entire command. Session-plugin host requests between commands are separate undo steps, not one atomic multi-request transaction.
+
+The fake-host suite now models both handled partial success and fatal process rollback, including an external temp file left behind by process termination. The design recommends one integrated package-level undo transaction, but the required user architecture decision remains open if independent per-map durability is needed. Implement stale-temp recovery before real mutation. Do not change manifest permissions or run desktop mutation tests without explicit approval.

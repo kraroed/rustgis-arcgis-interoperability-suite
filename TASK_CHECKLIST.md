@@ -804,3 +804,17 @@ The current manifest remains `files` only. Do not change permissions, enable rea
 - [ ] Obtain explicit approval for disposable-project desktop mutation tests.
 
 The current PR #5 head has since advanced with a documentation-only status/hash update and will need its own exact-head CI check. Keep PR #5 draft and the manifest `files`-only until all approval gates are met.
+
+
+### Published plugin transaction semantics and architecture decision — 2026-12-20
+
+- [x] Audit RustGIS v0.11.0 plugin command path: PluginCommand.mutates is tied to the manifest edit permission; the complete mutating plugin invocation is wrapped in one guarded project snapshot/undo step; nested host commands are shared steps.
+- [x] Confirm fatal plugin-command error/panic/timeout rolls back the whole project snapshot. A session plugin's between-command host requests are separate undo steps; the current importer is not a session plugin.
+- [x] Extend the fake host to model project-only snapshot/restore separately from external temp files.
+- [x] Add tests for handled later-map failure preserving earlier success inside the overall command, and fatal process termination rolling back all project changes while leaving an external temp map file.
+- [x] Exact PR #5 head `78fa64191f7a9df30519e34ee2f3da769d6f02f6` passed [run 50560799066](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50560799066): 89 unified tests per platform, one private fixture test skipped.
+- [ ] Decide whether one integrated package-level undo step with handled per-map failures is acceptable (recommended), or whether each map must be independently durable/undoable across fatal process failures (requires a different session/multi-command interaction model).
+- [ ] Implement safe stale temporary-map-file recovery for process termination, scoped only to importer-owned unique run directories.
+- [ ] Obtain explicit approval for edit + files permission and disposable-project desktop tests.
+
+The fake-host test is not real process termination or desktop validation. The current manifest remains files-only and no runtime mutation is enabled. The importer branch has since advanced with documentation-only transaction semantics updates and requires exact-head CI. PR #5 remains draft.
