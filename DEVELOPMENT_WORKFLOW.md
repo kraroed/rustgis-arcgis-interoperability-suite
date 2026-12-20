@@ -792,3 +792,16 @@ The importer documentation/workflow refresh at head `a5ce65529e57764705cec814e41
 ### Next: deterministic process-termination fault matrix
 
 The fake-host suite already covers command failures before/after mutation, lost responses, cleanup failure, stale-temp recovery, and per-map commit semantics. Expand process-termination injection to before/after each primary mutation command (`map.new`, `layer.addData`, `group.add`, `group.setParent`, `map.save`, `map.import`). Assert outer-command rollback restores maps, active map, and project-global tables; temporary files remain precisely manifest-owned and recoverable; and no cleanup path deletes resources whose ownership cannot be proven. Keep all tests fake-host only and retain the files-only/disabled-execution boundary.
+
+
+### Transaction process-termination matrix — 2026-12-20
+
+The fake-host transaction model now covers 20 process-termination cases before/after primary mutations and cleanup commands: map creation, layer/group operations, map save/import, map activation during snapshot/import/final restoration, staging-map removal, and exact-ID table removal. Every case verifies outer-command rollback of the original map inventory, active map, and pre-existing project-global tables. The stale-temp model allows a manifest-predeclared file that was never written before termination, but refuses unsafe paths and any actual file not listed in the manifest.
+
+Exact code head `89cfa6e499721177523b12192c90d579daf5d534` passed Windows/macOS/Linux push CI [50641945685](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50641945685) and PR CI [50641949417](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50641949417): 169 unified tests per platform, with one private PPKX test skipped. All three PR artifacts were inspected; IDs and hashes are recorded in importer `PROTOTYPE_STATUS.md`. Keep this fake-host-only; do not enable runtime execution.
+
+The docs refresh at importer head `619643cc0a90ce9898feb7396255f9dacb669fcd` is awaiting exact-head docs-inclusive push/PR CI. The private fixture secret remains unavailable; do not treat the skipped real-PPKX test as passed.
+
+### Next: group-depth and mixed-outline edge cases
+
+Enforce the RustGIS v0.11.0 eight-level group ceiling in the read-only planner before host calls, reject empty/duplicate/parent-inconsistent order paths before staging, and add nested-group/multiple-empty-group regressions. Keep nested `CIMGroupLayer.Layers` direction explicitly unverified until real PPKX fixture evidence exists.
