@@ -941,3 +941,11 @@ The budget test module now has 23 tests; the fake-host transaction-runner module
 - [x] Confirm the v0.11.0 `info.fileLayers` contract provides catalog names/count, not per-dataset byte sizes or feature counts; keep the budget mapper based on package inventory.
 - [x] Update `PROJECT_SCOPE.md`, `NATIVE_CAPABILITY_AUDIT.md`, and `DEVELOPMENT_WORKFLOW.md` with the source-head refresh.
 - [ ] Reassess native API integration only when a newer published release becomes the target; no desktop runtime test was performed in this source review.
+
+### APRX workspace traversal regression fixture correction — 2026-12-20
+
+- [x] Diagnose run 50570761595: macOS and Linux both failed only because the unsafe-workspace fixture had conflicting layer/source paths and hit the earlier identity guard.
+- [x] Correct the fixture so both layer and matched-source workspace values are the same unsafe `../outside.gdb` path; production validation order is unchanged.
+- [ ] Exact-head Windows/Linux/macOS CI for corrected commit `23b9389ea84d8310e8147b9c75b87bbfbd48eaf9`.
+
+Do not count run 50570761595 as passing. Private PPKX fixture CI remains skipped without `ARCGIS_FIXTURES_TOKEN`.
