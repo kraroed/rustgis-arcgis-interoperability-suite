@@ -553,3 +553,9 @@ Importer PR #5 exact head `57bc67f7014afa5b72ba0950e84e3bec4c31428e` passed [run
 All three exact-head artifacts were downloaded and checked. Outer and inner ZIP integrity passed; each package had 20 unique safe entries; manifests were valid (ArcGIS Import 0.1.0, process ABI 1, minimum RustGIS 0.11.0, `files` permission only); converter binaries were PE32+ x86-64, Mach-O arm64, and ELF64 x86-64; normalized non-binary package paths/content matched across platforms. Full hashes and artifact IDs are recorded in importer `PROTOTYPE_STATUS.md`.
 
 This completes the first fake-host lifecycle test milestone and package-integrity gate, not the full fault matrix. Before any runtime mutation, add before/after group/layer/map command faults, malformed host responses, timeout/process termination, post-import verification failure, temp-file cleanup failure, and active-map restoration failure. Private PPKX checkout remains skipped due missing Actions fixture token. Keep PR #5 draft and current plugin manifest `files`-only; do not add `edit` or enable host mutation before separate permission approval and disposable-project desktop validation.
+
+### Permission and desktop acceptance proposal — 2026-12-20
+
+The importer now has a review-ready `NATIVE_APRX_PERMISSION_AND_DESKTOP_TEST_PLAN.md`. It proposes only `edit` + `files`, no `network`, and explicitly describes that a process plugin is not sandboxed even though host requests are permission-gated. It lists the proposed native commands, install-prompt wording, and a disposable-project desktop test plan.
+
+This proposal is not approval. Keep the manifest `files`-only, PR #5 draft, and all production host mutation disabled until the user approves the permission delta and desktop plan. Before implementation, verify the full multi-request permission/undo behavior against the pinned RustGIS v0.11.0 host implementation.

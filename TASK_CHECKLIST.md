@@ -780,3 +780,15 @@ Private PPKX checkout remains skipped because `ARCGIS_FIXTURES_TOKEN` is unavail
 - [ ] Approve and run disposable-project desktop validation; no live RustGIS mutation, installation, native reconstruction, or visual-fidelity acceptance is inferred from fake-host CI.
 
 The expanded runner is simulation-only. It does not validate real host IPC, actual process termination, desktop project state, feature contents, or visual fidelity. Keep PR #5 draft and the plugin manifest `files`-only.
+
+
+### Permission review and disposable-project desktop gate — 2026-12-20
+
+- [x] Add review-ready importer document `NATIVE_APRX_PERMISSION_AND_DESKTOP_TEST_PLAN.md` defining the proposed `edit` + `files` delta, no `network`, install-prompt explanation, process-plugin not-sandboxed limitation, required host-command surface, and disposable-project acceptance steps.
+- [x] Confirm published RustGIS v0.11.0 plugin documentation distinguishes `edit` (project-changing commands and layer addition) from `files` (user-named file operations); process plugins remain not sandboxed.
+- [ ] Review v0.11.0 host permission checks and undo grouping for the complete multi-request transaction before implementation.
+- [ ] Obtain explicit user approval for the `edit` + `files` manifest change and install-prompt explanation.
+- [ ] Obtain explicit approval for the disposable-project desktop test plan.
+- [ ] Only after approval, test the success path on a disposable project, verify original maps/source data remain unchanged, and verify save/reopen.
+
+The current manifest remains `files` only. Do not change permissions, enable real host mutation, or run desktop mutation tests before the approval gates. PR #5 remains draft.
