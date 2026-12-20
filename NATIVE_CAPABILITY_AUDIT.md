@@ -546,3 +546,23 @@ Source references:
 - [RustGIS v0.11.0 Map::place_group](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3563-L3611)
 
 This is a source-level contract audit only. No live host mutation or desktop acceptance is implied.
+
+
+## ArcGIS serialized layer order versus RustGIS Layers-pane order — 2026-12-20
+
+Esri's public CIMMap API describes the map as an ordered list of layers where each layer draws on top of its preceding layers. `CIMGroupLayer` is described as an ordered collection of layers. The APRX graph reader currently records each map/group array position directly in `layer_order_path`; that path is therefore a serialized order, not yet proven to be identical to RustGIS's top-first Layers-pane outline.
+
+RustGIS v0.11.0's `Map::outline` reads `Map.layers` in top-first order. `Map::add_dataset` allocates a map-wide item ID and inserts the new layer on top (`insert_on_top`, index 0); the `layer.addData` command delegates to that path. A fake host that appends layers is not faithful to the published command contract.
+
+Before accepting mixed-outline verification, the importer must explicitly normalize the ArcGIS map and group child order paths to RustGIS's top-first outline semantics. The plan builder's sibling sorting and `group.setParent` before-anchor direction must be checked against that normalization. Test the map-level and nested-group cases separately, including loose layers and groups, rather than assuming raw ascending `order_path` is already top-first.
+
+Source references:
+- [Esri CIMMap ordered-layer drawing semantics](https://pro.arcgis.com/en/pro-app/3.5/sdk/api-reference/topic2824.html)
+- [Esri CIMGroupLayer ordered collection](https://pro.arcgis.com/en/pro-app/3.5/sdk/api-reference/topic1991.html)
+- [Esri CIMGroupLayer.Layers property](https://pro.arcgis.com/en/pro-app/3.6/sdk/api-reference/topic2001.html)
+- [RustGIS v0.11.0 Map::insert_on_top](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3763-L3767)
+- [RustGIS v0.11.0 Map::add_dataset](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L4045-L4050)
+- [RustGIS v0.11.0 layer.addData handler](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/layer.rs#L2084-L2095)
+- [RustGIS v0.11.0 Map::outline](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3277-L3312)
+
+This is a source-level contract finding. It does not by itself prove the precise serialized direction of every APRX layer/group array variant; that must be validated in the parser/plan and against representative APRX data.
