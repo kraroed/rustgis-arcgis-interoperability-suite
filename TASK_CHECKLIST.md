@@ -717,3 +717,15 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [x] Enforce contiguous, bounded per-map operation ranges that cover all planned commands exactly once; reject wrong-map, global, or unsupported commands within a transaction range.
 - [x] Add regression assertions that deferred standalone tables remain outside command operations and map ranges.
 - [ ] Verify exact latest PR #5 head with Windows/Linux/macOS CI and inspect artifact/private-fixture status.
+
+
+## APRX scheduler fixture CI follow-up — 2026-12-20
+
+- [x] Inspect exact PR #5 head `4de84649a3a30deb5e16ff33026dab984c6234f8` and run [50556859280](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50556859280).
+- [x] Diagnose Linux/macOS failure: second map in the scheduler test still used unsupported legacy `add_table`; scheduler correctly requires explicit deferral.
+- [x] Correct the remaining fixture entry to `defer_table_import` with reason `native_table_add_semantics_not_verified` in commit `5455cb64657b330a5e513b04b42a00d4b6932108`; do not weaken production validation.
+- [ ] Verify the new exact PR #5 head on Windows/Linux/macOS; inspect all job logs and artifact status.
+- [ ] Obtain private-fixture checkout and run real PPKX tests; skipped tests are not passes.
+- [ ] Only after exact-head CI passes, inspect the Windows .rgplugin artifact before any new user installation request.
+
+PR #5 remains draft. Standalone tables remain deferred, the scheduler remains non-executing, and native map reconstruction/desktop fidelity remain unaccepted.
