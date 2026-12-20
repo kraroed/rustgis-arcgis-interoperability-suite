@@ -862,7 +862,7 @@ The fake recovery model is not filesystem or desktop validation. The manifest re
 - [x] Require explicit disabled schedules, measured per-command upper bounds, preflight/report overhead, per-layer byte estimates, and conservative layer-add throughput; missing inputs fail closed.
 - [x] Account for existing-map inventory/activation, per-map staging/save/remove/import/verification, and temporary-file cleanup.
 - [x] Add 11 focused tests for lifecycle call accounting, missing/invalid calibration and source sizes, over-budget refusal, accepted estimates, and deadline reserve behavior; all 11 passed in isolated local validation.
-- [ ] Exact-head Windows/Linux/macOS CI and package verification.
+- [x] Exact-head Windows/Linux/macOS CI and package verification passed in run 50563622046; artifact hashes are in importer PROTOTYPE_STATUS.md.
 - [x] Integrate budget refusal into the fake-host runner and prove an over-budget plan causes zero project mutations (three regression tests added; exact-head CI pending).
 - [ ] Identify a defensible per-dataset byte-estimation source; do not guess from dataset names or assume every dataset consumes the whole geodatabase.
 - [ ] Obtain approved disposable-project timing measurements for conservative host-command upper bounds and throughput. The 90-second internal target and 15-second reserve remain proposed, not measured.
