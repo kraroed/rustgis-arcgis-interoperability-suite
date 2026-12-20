@@ -906,3 +906,19 @@ Artifact IDs/hashes and test details are recorded in importer `PROTOTYPE_STATUS.
 - [ ] Collect real command upper bounds/throughput in an approved disposable project; workspace bytes are only a conservative workload proxy.
 
 This remains test-only. The 90-second deadline and 15-second cleanup reserve are proposed values, not measured. No edit permission or production mutation is enabled.
+
+### APRX per-operation deadline integration — 2026-12-19
+
+- [x] Wrap every fake-host request in a monotonic deadline check when budget calibration is enabled.
+- [x] Require each normal command's calibrated upper bound plus the remaining cleanup reserve before dispatch.
+- [x] Add the selected layer's workspace-byte upper bound / calibrated throughput to each `layer.addData` request's guard.
+- [x] Check actual elapsed command time after a successful host response and distinguish a started overrun from a pre-call refusal.
+- [x] Treat cleanup reserve as a shared pool consumed by rollback/restoration calls; reject cleanup commands that exceed the remaining pool or wall-clock deadline.
+- [x] Require a conservative minimum reserve for six `info.project`, two `map.activate`, and one `map.remove` upper bounds.
+- [x] Test deadline exhaustion between requests, cleanup-pool exhaustion, command upper-bound overrun, and insufficient reserve.
+- [x] Correct the fake runner's success-path `info.project` call estimate to `existing_map_count + 8 * transaction_count + 5`.
+- [ ] Exact-head Windows/Linux/macOS CI for this deadline integration and all workspace inventory tests.
+- [ ] Calibrate per-command upper bounds and throughput on an approved disposable RustGIS project; synthetic unit-test values are not evidence.
+- [ ] Keep production execution disabled and permissions `files`-only until separate edit permission and desktop-mutation approval.
+
+The guard is test-only. The proposed 90-second deadline and 15-second cleanup reserve remain unmeasured defaults; the minimum reserve calculation is derived from the current fake-runner rollback/restoration request inventory, not empirical timings.
