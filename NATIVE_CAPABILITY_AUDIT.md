@@ -438,3 +438,23 @@ The new unified-plugin design document `NATIVE_APRX_RECONSTRUCTION_DESIGN.md` re
 The published v0.11.0 `info.fileLayers` implementation remains the compatibility contract for the plugin's declared minimum version: it returns a catalog count and dataset names (with raster handling in the current native reader); it does not return per-dataset byte sizes or feature counts. Current upstream main adds optional raster names and a `leftOut` count when a catalog listing is truncated, but these changes are not in the published target release. This reinforces the test-only budget design: derive conservative workspace-level byte bounds from the extracted package's own inspected file inventory, label them as overestimates, and never invent per-layer statistics.
 
 No newer RustGIS release was installed or exercised. This refresh is source-level compatibility evidence only; no desktop runtime, live catalog, native package import, APRX reconstruction, or visual acceptance is claimed.
+
+
+## RustGIS v0.11.0 standalone-table recovery contract — 2026-12-20
+
+Source-audited against the published `v0.11.0` tag:
+
+- `info.project` returns standalone `tables` with numeric `id`, `name`, row count, and field metadata.
+- `table.remove` accepts a table name or exact ID; the old positional `at` parameter is explicitly refused. The importer must use the exact numeric ID from the before/after inventory, never a name.
+- The engine's `table_remove_takes_a_standalone_table_out_of_the_project` test verifies that removing a table creates one undo step, does not change map layers, and undo restores the table. It also verifies IDs are not reused.
+- `CommandSpec::new` defaults to `mutates: true`; `policy::effects::declared` adds `Effect::Edits` for mutating commands. `table.remove` therefore requires the plugin's `edit` permission.
+- `PluginCommand::mutates` is based on the manifest's `edit` permission. The enclosing plugin command takes the guarded project snapshot; nested RustGIS commands execute as shared steps in that transaction.
+
+Importer implication: the fake-host runner may safely model cleanup of one newly added table by exact ID and verify the complete table inventory returns to baseline. It must not auto-repair multiple additions or changed/removed pre-existing tables. The importer remains `files`-only and no live host mutation is enabled; `edit` permission still requires separate approval and disposable-project desktop acceptance.
+
+Source references:
+- [RustGIS v0.11.0 layer command definitions](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/layer.rs#L830-L848)
+- [RustGIS v0.11.0 project inventory](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/project.rs#L1518-L1540)
+- [RustGIS v0.11.0 command effect derivation](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/policy/effects.rs#L64-L75)
+- [RustGIS v0.11.0 plugin transaction and permissions](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/plugins.rs#L550-L565)
+- [RustGIS v0.11.0 table removal and undo regression](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/tests/engine_part1/main.rs#L285-L320)
