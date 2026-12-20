@@ -971,5 +971,17 @@ Artifact IDs/hashes and test details are recorded in importer `PROTOTYPE_STATUS.
 - [x] Ensure staging-map cleanup is not mislabeled as full rollback when project-global side effects remain; report `recovery_required` and `manual_review_required`.
 - [x] Restrict automatic cleanup to one exact-ID table addition using `table.remove`; do not attempt to restore changed/removed pre-existing tables without a separately proven recovery path.
 - [x] Add regressions for unexpected table addition, removal, and modification; improve malformed layer-response diagnostics.
-- [ ] Exact-head Windows/Linux/macOS CI for importer head `0c055e2d82264693b8233701089bdd0a6e729e49`; inspect all job results and artifacts before marking this task accepted.
+- [ ] Exact-head Windows/Linux/macOS CI for importer PR head `cde1651ba3896b9ff1b33cf74478dfa65a595d6a` (run 50573167538); inspect all job results and artifacts before marking this task accepted.
 - [ ] Continue the remaining native transaction-contract audit, then obtain the separate permission and disposable-project approvals before any real host mutation.
+
+
+### Exact-ID standalone-table cleanup and failed-add recovery — 2026-12-20
+
+- [x] Audit RustGIS v0.11.0 `table.remove`: exact stable ID, one undo step, undo restores the table, and the command requires `edit` permission.
+- [x] Model exact-ID cleanup of at most one newly added table, then verify the full project-table inventory against its baseline.
+- [x] Inspect project-global inventory after a failed/response-lost `layer.addData` call before staging-map cleanup.
+- [x] Verify a lost `table.remove` response by a fresh `info.project` inventory.
+- [x] Reserve budget for the possible table-removal command and its inventory verification.
+- [x] Fail closed for multiple new tables, changed/removed pre-existing tables, failed cleanup, or unverifiable inventory.
+- [ ] Exact-head cross-platform CI for PR head `cde1651ba3896b9ff1b33cf74478dfa65a595d6a`, run 50573167538.
+- [ ] Do not add `edit` permission or connect this runner to a real host until explicit approval and disposable RustGIS Desktop acceptance.
