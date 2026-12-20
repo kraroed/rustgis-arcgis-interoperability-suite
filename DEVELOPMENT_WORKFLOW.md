@@ -688,3 +688,12 @@ The implementation advanced beyond head `c219bf8f7abeb61132df3eea0d7df2a0c8ac4d8
 
 
 The superseded run 50574485636 failed one Linux assertion in the wrong-numeric-group-ID fixture: the fixture also ran `group.setParent`, which correctly rejected the intentionally wrong ID before the final staged-inventory check. The fixture now ends after `group.add`, so it tests the intended exact-ID inventory gate. Windows and macOS jobs in that superseded run were cancelled. Current head `b16263fefcaa12f86e07a739f2b358481c185dd1` is under exact-head run 50574716468.
+
+
+### Map-import identity acceptance — 2026-12-20
+
+Implementation code head `b16263fefcaa12f86e07a739f2b358481c185dd1` passed [Windows/macOS/Linux run 50574716468](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50574716468). The unified foundation ran 141 tests per OS (1 private PPKX fixture skip); the preserved importer ran 62 tests with one warning; helper protocol ran 13 tests per OS (Windows 5 platform skips, macOS/Linux 2 each). All three artifacts were inspected: 20 safe entries each, 18 common non-binary files matched after line-ending normalization, manifest remained `files`-only, and platform binaries matched expected formats. Artifact IDs and SHA-256 values are recorded in importer `PROTOTYPE_STATUS.md`.
+
+The implementation now verifies exact staged/imported layer/group ID sets, unchanged project tables across map import/activation, failure/response-loss table diffs, and strict group ID types. The status/design docs are refreshed at PR head `cacfe2c370e5d72c1793687c8b35f464991801d9`; a docs-inclusive exact-head CI run is pending.
+
+Next: audit map-name collision/response mismatch handling, temporary-file cleanup on lost save/import responses, and remaining native map/group transaction failure paths.
