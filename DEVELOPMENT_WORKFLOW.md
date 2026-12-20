@@ -618,3 +618,7 @@ The latest published upstream release remains RustGIS `v0.11.0` (2026-12-14; tag
 ### APRX workspace traversal regression follow-up — 2026-12-20
 
 Run 50570761595 failed the same single workspace-path test on macOS and Linux: the fixture's layer/source paths disagreed, so the identity guard fired before the intended traversal check. The fixture was corrected without changing production code in commit `23b9389ea84d8310e8147b9c75b87bbfbd48eaf9`; exact-head cross-platform CI remains pending. Windows was still running when the failure was diagnosed. Do not label the previous run a pass.
+
+### APRX deadline/workspace prototype CI acceptance — 2026-12-20
+
+Corrected exact PR #5 head `8567d5504014df2388f8fb25b1ff86cd4f7a6720` passed Windows/macOS/Linux in run 50570988332. Unified plugin tests: 124 per platform with one private fixture test skipped; preserved package importer: 62 per platform with one expected warning; helper protocol: 13 per platform with expected platform skips. All three artifacts passed archive, manifest, path-safety, binary-format, and cross-platform non-binary-content inspection. The next test-only lifecycle gate is per-add full `info.project` inventory diffing, especially project-global tables. Real host timing and desktop mutation remain disabled pending separate approval.
