@@ -737,3 +737,6 @@ The runner now also verifies group names from the schedule against `info.project
 ### Mixed layer/group outline reconstruction — next implementation
 
 A deeper v0.11.0 source audit corrected the earlier limitation: `info.project` does not return an `outline` array, but its ordered layer IDs and group `id`/`layers`/`parent` fields are sufficient to port `Map::outline`. The importer schedule already contains `order_path` and `before_node_key`. Next, port the exact outline algorithm, compare the host inventory tree against the planned tree, and model `place_group` ordering in the fake host. Also fix the executor's empty-group edge case: empty groups appear at the end of their level, so an empty group cannot precede a later sibling even if the later sibling is non-empty.
+
+
+The first group-name run 50576393099 failed on Linux/macOS because the whitespace-normalization test inspected `host._active()` after the runner correctly restored the original active map. The test now inspects the imported map named in `committed_maps`. Current exact head is `9db0a7c16e42e4522d3c7bdf18ab4877d44364e9`, run 50576595301; Linux has passed, macOS/Windows remain in progress.
