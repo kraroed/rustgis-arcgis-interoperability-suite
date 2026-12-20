@@ -790,3 +790,18 @@ Exact code head `d604cf7bb0e8c54e7bce859f5725550a2750604a` passed Windows/macOS/
 This remains fake-host/test-only evidence. Private real-PPKX inspection remains skipped because `ARCGIS_FIXTURES_TOKEN` is not configured. Nested `CIMGroupLayer.Layers` direction and live RustGIS Desktop behavior remain unverified. Keep PR #5 draft, manifest permissions `files`-only, and `execution_enabled=false`.
 
 The importer documentation refresh at head `68123f79bcabb9a9dc5f5e48a713da23a31dc556` passed docs-inclusive push CI [50645527833](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50645527833) on Windows/macOS/Linux. Its PR run [50645532979](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50645532979) passed Windows/Linux; the macOS job remains queued.
+
+
+### RustGIS upstream refresh — current-main reconciliation — 2026-12-20
+
+The latest published RustGIS release remains **v0.11.0**, published 2026-12-14 at tag commit `277d8b3f0a659a79931e0eb1a58276c92b3691a7`. Current upstream `main` is `35ae86ec7eb1aaedb84649d9cb84986462b4863e` (2026-12-20T20:10:52Z), 55 commits ahead of the previously recorded source head `dc0e4ed05df23cb7f6810e356d76301b2c83e7e6`.
+
+A targeted source comparison for this importer task found:
+
+- `crates/plugins/src/lib.rs` and `crates/plugins/src/process.rs` are byte-identical between v0.11.0 and current main. The published process-plugin runtime contract and timeout behavior used by this prototype are unchanged.
+- `crates/plugins/src/manifest.rs` has evolved (including additional parameter kinds and dialog behavior), but the permission enum remains `edit`, `files`, and `network`. The importer remains correctly scoped to the published v0.11.0 ABI and `files`-only permission.
+- `crates/engine/src/cmd/arcgis.rs` changed callback-port validation only; no impact on APRX inspection or the current process-plugin workflow.
+- Current main adds native ArcGIS package Add Data implementation in `crates/engine/src/cmd/packages.rs`, including package extraction and adding selected datasets. This is unreleased source-head capability, not available in the v0.11.0 support baseline and not a replacement for the importer’s APRX/CIM inspection, dependency analysis, or fidelity reporting.
+- No reason was found to change the importer’s v0.11.0 compatibility target or enable host mutation. No current-main build was installed or tested.
+
+This refresh supersedes the earlier `dc0e4ed...` current-main reference above for the date of this review. The nested `CIMGroupLayer.Layers` serialized direction remains unresolved and is independent of these upstream changes.
