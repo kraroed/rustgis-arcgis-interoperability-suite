@@ -1071,3 +1071,12 @@ Current APRX test modules at accepted mixed-outline code head: transaction runne
 - [ ] Enforce RustGIS v0.11.0 `MAX_GROUP_DEPTH = 8` in the read-only plan builder before any host call, and make the fake host/outline reconstruction mirror the same eight-level limit.
 - [ ] Preflight-reject empty, duplicate, or parent-inconsistent `order_path` values during plan construction, before staging host commands begin.
 - [ ] Add explicit regressions for multiple layers in nested groups, multiple empty groups at root and nested levels, and the eight-level group-depth boundary.
+
+
+### APRX partial-plan and deferred-resource gate — 2026-12-20
+
+- [ ] Importer PR #5 is implementing deterministic planner-level deferred-resource inventory for missing, ambiguous, unverified, unsupported, unresolved, unreachable, and standalone-table content.
+- [ ] Partial maps may preserve independently verified layers, but deferred resources must never generate native host commands.
+- [ ] Descendants of unsupported/unresolved groups must remain deferred; do not silently reparent them.
+- [ ] Verify exact-head Windows/macOS/Linux CI and inspect all artifacts before accepting.
+- [ ] Preserve files-only permissions, execution disabled, and draft PR status; no live host mutation is authorized.
