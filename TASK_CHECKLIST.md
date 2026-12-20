@@ -855,3 +855,17 @@ The fake recovery model is not filesystem or desktop validation. The manifest re
 - [ ] Add preflight workload estimates and reject selections that cannot safely fit before first mutation.
 - [ ] Performance-test realistic and largest-supported datasets; capture each host-call and total elapsed time.
 - [ ] Verify timeout rollback and stale-temp recovery in a disposable desktop project.
+
+## APRX desktop execution-budget prototype — 2026-12-19
+
+- [x] Add a test-only conservative workload estimator and monotonic deadline guard under the unified importer `tests/` tree; no plugin runtime code or permissions changed.
+- [x] Require explicit disabled schedules, measured per-command upper bounds, preflight/report overhead, per-layer byte estimates, and conservative layer-add throughput; missing inputs fail closed.
+- [x] Account for existing-map inventory/activation, per-map staging/save/remove/import/verification, and temporary-file cleanup.
+- [x] Add 11 focused tests for lifecycle call accounting, missing/invalid calibration and source sizes, over-budget refusal, accepted estimates, and deadline reserve behavior; all 11 passed in isolated local validation.
+- [ ] Exact-head Windows/Linux/macOS CI and package verification.
+- [ ] Integrate budget refusal into the fake-host runner and prove an over-budget plan causes zero project mutations.
+- [ ] Identify a defensible per-dataset byte-estimation source; do not guess from dataset names or assume every dataset consumes the whole geodatabase.
+- [ ] Obtain approved disposable-project timing measurements for conservative host-command upper bounds and throughput. The 90-second internal target and 15-second reserve remain proposed, not measured.
+- [ ] Keep execution disabled, manifest `files`-only, and PR #5 draft. Separate `edit` permission and desktop-mutation approvals remain mandatory.
+
+This is test-only planning support, not runtime deadline enforcement, real-host timing, or desktop performance acceptance. The RustGIS v0.11.0 desktop command cap remains 120 seconds.
