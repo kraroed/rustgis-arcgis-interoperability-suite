@@ -1132,3 +1132,14 @@ The PR artifacts from docs-inclusive run 50645532979 were subsequently downloade
 
 
 A 2026-12-20 review of the current Esri ArcGIS Pro 3.7 API and CIM v3 schema confirmed that `CIMGroupLayer.Layers` is an ordered URI array but neither source specifies top-first versus bottom-first direction. The `CIMMap` API does specify its own map-level drawing order; that rule is not proof of the nested group-array direction. Keep nested group ordering unverified until representative serialized PPKX evidence is available. See importer `PROTOTYPE_STATUS.md` for source links and detail.
+
+
+### Latest importer documentation-head CI and artifact verification — 2026-12-20
+
+- [x] Importer documentation head `f01fba19c53c35d3e07608faaf9738dad2b0839b` passed exact-head push CI [50653740511](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50653740511) and PR CI [50653745863](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50653745863) on Windows/Linux/macOS; all six platform jobs completed successfully.
+- [x] Each platform ran 183 unified foundation tests; the private real-PPKX inspection test was skipped because `ARCGIS_FIXTURES_TOKEN` is absent. Style converter: 5 passed; layout converter: 4 passed; helper protocol: 13 per platform with expected OS-specific skips.
+- [x] Downloaded and inspected PR artifacts: Linux `17376474111`, Windows `17377023455`, macOS `17377446589`. Outer/inner ZIP integrity, 20 unique package entries, 15 compiling Python files, 18 normalized common non-binary files, identical manifests, files-only permissions, RustGIS 0.11.0 minimum, and expected platform binary signatures verified. Hashes are recorded in importer `PROTOTYPE_STATUS.md`.
+- [x] Confirmed the private fixture repository currently lists `Make_a_layout.ppkx` and `Stormwater_Utility_Network.ppkx`; their contents and nested-group structures remain uninspected because the token is not configured.
+- [ ] Configure `ARCGIS_FIXTURES_TOKEN` with read-only access to the private fixture repository and run the real PPKX inspection test.
+- [ ] Compare a real nested group's serialized `CIMGroupLayer.Layers` sequence against a known original Contents-pane order. The map-level CIM order rule does not prove nested-group array direction.
+- [ ] Keep project reconstruction, live Desktop behavior, and visual fidelity as separate acceptance gates. PR #5 remains draft, execution disabled, and permissions files-only.
