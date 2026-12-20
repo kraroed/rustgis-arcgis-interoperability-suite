@@ -522,3 +522,27 @@ Source references:
 - [RustGIS v0.11.0 LayerGroup serialized fields](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L2720-L2770)
 - [RustGIS v0.11.0 place_group ordering behavior](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3563-L3618)
 - [RustGIS v0.11.0 info.project layer/group fields](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/project.rs#L1420-L1532)
+
+
+
+### Shared layer/group identity and group-anchor resolution — 2026-12-20
+
+RustGIS v0.11.0 uses one map-wide numeric ID namespace for layers, service groups, and layer groups. `Map::next_id` checks all three collections before allocating an ID; `Map::add_group` and dataset/layer creation both use that allocator. The fake host must not maintain independent layer and group counters: overlapping IDs would make numeric `group.setParent` before-anchors ambiguous.
+
+The published `group.setParent` handler resolves a numeric `before` argument as a layer first, then as a group. When it is a group, `before_of` converts it to the first descendant layer in that group. This behavior depends on the shared ID namespace to avoid a group ID being mistaken for a layer ID.
+
+The test-only fake host and transaction runner should therefore:
+- Use one monotonically allocated item ID across layers and groups.
+- Resolve a group `before` anchor to its first descendant layer in drawing order, and reject an empty group as an anchor.
+- Mirror `Map::place_group` behavior for non-empty groups (move their descendant layer block) and empty groups (parent change plus group-vector end placement only).
+- Reconstruct the mixed outline from `info.project` layer order and group `id`, `layers`, and `parent` fields, then compare it with the planned `order_path` tree.
+
+Source references:
+- [RustGIS v0.11.0 Map::next_id and shared ID allocation](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3094-L3108)
+- [RustGIS v0.11.0 Map::add_group](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3136-L3151)
+- [RustGIS v0.11.0 Map::add_dataset](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L4045-L4050)
+- [RustGIS v0.11.0 group before-anchor resolution](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/group.rs#L196-L205)
+- [RustGIS v0.11.0 Map::outline](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3277-L3312)
+- [RustGIS v0.11.0 Map::place_group](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3563-L3611)
+
+This is a source-level contract audit only. No live host mutation or desktop acceptance is implied.
