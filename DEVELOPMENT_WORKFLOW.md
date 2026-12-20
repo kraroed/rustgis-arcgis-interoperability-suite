@@ -771,3 +771,6 @@ Exact-head CI for current PR head `e4711bb06ffbec72ef260cb508c288e040f85e0c` is 
 
 
 RustGIS v0.11.0 defines `MAX_GROUP_DEPTH = 8`. The read-only plan builder and test-only outline/fake-host models must reject or faithfully represent deeper trees before any host call; this is the next safety edge-case audit.
+
+
+The first mixed-outline CI run 50578115524 was for the preceding head and exposed stale executor test expectations (empty-group setParent count and group-add ordering). Those expectations were corrected to match the new empty-group/no-setParent rule and reverse CIM order for empty-group vector placement. Current PR head is `10c9177025c3f63250f4ca66b8d17a19a9487894`, exact-head CI [50578356998](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50578356998) is now running. Do not use the earlier run as acceptance evidence.
