@@ -1057,4 +1057,4 @@ Current runner test method count: 61; execution-budget test method count: 25; un
 - [ ] Harden the read-only plan builder: empty groups must form a suffix of their sibling level because RustGIS places groups with no descendant layers after all layer-backed items. Reject an empty group followed by a non-empty sibling; when a non-empty group precedes an all-empty suffix, do not use an empty group as a `before` anchor.
 
 
-- [ ] Exact-head CI after group-name status/design documentation refresh at importer PR head `646a702774e712465ae339338f65a28baf057d20`; reconcile the docs-inclusive run.
+- [ ] Exact-head CI after group-name status/design documentation refresh at importer PR head `646a702774e712465ae339338f65a28baf057d20`, run 50576941258; reconcile the docs-inclusive run.
