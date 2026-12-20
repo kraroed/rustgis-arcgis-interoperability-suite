@@ -1051,10 +1051,11 @@ Current runner test method count: 52. Expected unified foundation count is 141, 
 Current runner test method count: 61; execution-budget test method count: 25; unified foundation: 150 passed per platform in exact-head run 50576595301 (1 private fixture skipped). The prior run 50576393099 failed only because the whitespace-normalization test inspected the restored original active map; the fixture now inspects the imported map by its committed name.
 
 
-- [ ] Port RustGIS v0.11.0 `Map::outline` using `info.project` layers/groups and compare the actual mixed outline against the APRX schedule's `order_path` tree.
-- [ ] Update the fake host to mirror RustGIS `Map::next_id` (one shared ID namespace across layers, service groups, and layer groups) and `group.setParent`/`place_group` ordering, including group anchors resolving to the first descendant layer.
-- [ ] Add mixed layer/group sibling-order regressions for root and nested groups, non-empty and empty groups, group anchors, and imported-map verification.
-- [ ] Harden the read-only plan builder: empty groups must form a suffix of their sibling level because RustGIS places groups with no descendant layers after all layer-backed items. Reject an empty group followed by a non-empty sibling; when a non-empty group precedes an all-empty suffix, do not use an empty group as a `before` anchor.
+- [ ] Establish serialized order direction for `CIMMap.layers` and nested `CIMGroupLayer.layers`; normalize the parser's `order_path` into RustGIS's top-first Layers-pane order before comparison or anchor generation.
+- [ ] Port RustGIS v0.11.0 `Map::outline` using `info.project` layers/groups and compare the actual mixed outline against the normalized APRX plan tree before save and after import.
+- [ ] Update the fake host to mirror RustGIS `Map::next_id` (one shared map-local ID namespace across layers, service groups, and layer groups), `layer.addData` inserting at the top, and `group.setParent`/`place_group` ordering, including group anchors resolving to the first descendant layer.
+- [ ] Add mixed layer/group sibling-order regressions for root and nested groups, multiple loose layers, non-empty and empty groups, group anchors, and imported-map verification.
+- [ ] Harden empty-group validation against the normalized top-first sibling order: empty groups must appear after all layer-backed siblings, and an empty group must not be used as a `before` anchor. Do not infer suffix/prefix rules from raw `order_path` until its serialized direction is established.
 
 
 - [ ] Exact-head CI after group-name status/design documentation refresh at importer PR head `646a702774e712465ae339338f65a28baf057d20`, run 50576941258; reconcile the docs-inclusive run.
