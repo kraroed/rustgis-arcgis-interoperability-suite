@@ -576,3 +576,8 @@ The fake-host suite now models both handled partial success and fatal process ro
 On 2026-12-19 the user approved one integrated plugin command with one package-level RustGIS undo step. Handled per-map failures are reported while earlier completed maps remain; fatal process error/timeout rolls back the whole invocation. Independent per-map durability/session-plugin behavior is out of scope. This approval does not authorize the edit permission escalation or desktop mutations.
 
 The importer test-only runner now models unique plugin-owned temp run directories and strict stale-file ownership manifests. It recovers only stale runs with exact owner, run ID, namespace, strict file allowlist, and actual inventory match; fresh, foreign, malformed, escaping, and unlisted records are preserved. Production filesystem recovery still needs canonical containment, symlink/reparse-point rejection, race-safe validation, and published temp API review. Current exact-head tests are pending; no runtime mutation is enabled.
+
+
+### Exact-head stale temporary recovery validation
+
+Importer head c56fcc46ae46080b69382040245210494dd1a068 passed Windows/macOS/Linux CI in [run 50562152880](https://github.com/kraroed/rustgis-arcgis-import). The 27 transaction lifecycle test methods are included in the 92-test unified suite, passed on all platforms with one private fixture test skipped per platform. Separate helper/binary protocol suite: 13 tests per platform with expected platform-specific skips. All platform artifacts passed archive/manifest/path/binary/cross-platform consistency inspection; hashes and checks are recorded in importer PROTOTYPE_STATUS.md. The fake recovery remains a simulation, not real filesystem or desktop validation.

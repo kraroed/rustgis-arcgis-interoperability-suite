@@ -833,3 +833,14 @@ The fake-host test is not real process termination or desktop validation. The cu
 - [ ] Real desktop save/reopen, source immutability, append behavior, and recovery acceptance remain pending.
 
 The fake recovery model is not filesystem or desktop validation. The manifest remains files-only, runtime mutation remains disabled, and PR #5 remains draft.
+
+
+### Stale temporary recovery exact-head CI — 2026-12-19
+
+- [x] Fix initial test-run failure caused by a missing FakeMap fixture import (recorded; corrected before final exact-head run).
+- [x] Exact importer head c56fcc46ae46080b69382040245210494dd1a068 passed [CI run 50562152880](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50562152880) on Windows/macOS/Linux.
+- [x] 27 APRX transaction lifecycle test methods are included in the 92-test unified suite; all 92 passed on each platform with one private fixture test skipped.
+- [x] Separate helper/binary protocol suite: 13 tests per platform; expected platform-specific skips (Linux/macOS 2, Windows 5).
+- [x] Download and validate all three artifacts: outer/inner ZIP integrity, manifest identity/version/ABI/minimum RustGIS/files-only permission, safe unique archive entries, no traversal or symlinks, cross-platform non-binary consistency, and platform binary formats.
+- [ ] Implement and security-review real filesystem stale-temp recovery; fake-host policy simulation is not sufficient.
+- [ ] Obtain remaining permission/install-prompt and disposable-project desktop approvals before runtime mutation.
