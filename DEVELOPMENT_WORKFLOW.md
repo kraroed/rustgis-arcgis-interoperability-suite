@@ -634,3 +634,12 @@ Importer PR #5 received test-only changes on `feature/license-free-aprx-inspecti
 The prior PR-head run [50571624699](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50571624699) passed Windows but failed the unified foundation test on Linux and macOS for two stale assertions: expected inventory call count 15 versus actual 17, and expected malformed-layer diagnostic text versus the newer combined inventory mismatch. Both are corrected at the current code head. Exact-head cross-platform CI and artifact verification are pending. Do not reuse run 50570988332 as validation for these later commits.
 
 The new fake-host report distinguishes successful staging-map cleanup from unresolved project-global table side effects. It records added/removed/changed table IDs and requires manual review; it does not attempt destructive repair. No live RustGIS host mutation, permission escalation, or desktop acceptance is enabled.
+
+
+### Exact-ID project-table cleanup and failed-add recovery — pending CI — 2026-12-20
+
+The previous manual-recovery-only table report was superseded after auditing the published RustGIS v0.11.0 source. The native `table.remove` command accepts an exact standalone-table ID, is undoable, and requires `edit` permission. The fake-host runner now removes at most one newly added table by its exact observed ID and verifies the full table inventory. It also inspects table inventory when `layer.addData` fails after a possible mutation, and verifies a lost table-removal response by a fresh inventory read. Multiple additions and changed/removed pre-existing tables remain fail-closed manual-recovery cases.
+
+Budget accounting now reserves one `table.remove` and the additional inventory checks. Five new runner regressions cover exact cleanup, failed add after mutation, lost removal response, refused removal, and multiple additions. The runner test count is now 41; the budget suite remains 23.
+
+Importer PR #5 remains draft. Exact PR head `cde1651ba3896b9ff1b33cf74478dfa65a595d6a` is running in [CI run 50573167538](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50573167538). The run was pending at documentation update time; inspect all three OS jobs and artifacts before acceptance. The importer manifest remains `files`-only; no live host mutation, `edit` permission, or desktop acceptance is enabled.
