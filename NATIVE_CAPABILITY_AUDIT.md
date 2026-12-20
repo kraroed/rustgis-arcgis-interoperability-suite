@@ -1,6 +1,6 @@
 # Native Capability and Existing Converter Audit
 
-**Audit date:** 2026-12-18  
+**Audit date:** 2026-12-20  
 **RustGIS target baseline:** 0.11.0  
 **Status:** Preliminary source audit; M1 is not complete.  
 **Evidence policy:** Source inspection is distinct from runtime installation, conversion, and visual-fidelity testing.
@@ -14,7 +14,7 @@
 | FileGDB limitations | Native reader is 2D; multipatches become footprints with Z summary fields; curves are straightened; compressed tables, standalone raster fields, and newer sparse row layouts are unsupported natively. GDAL vector fallback is described for unsupported tables. FileGDB raster datasets use GDAL 3.7+ raster reading. | The .gdb workflow is primarily an audit/coordination/fidelity layer until a concrete missing workflow is proven. Reports must expose limitations and whether GDAL fallback was used. |
 | Native style library | RustGIS uses .rgisstyle; native commands include style import and style file add/open workflows. | Target the native schema and use the documented import workflow where safe and supported. |
 | Native layout | RustGIS uses .rgislayout; native layout.import accepts a path or JSON text. RustGIS has a full layout model and editing/export commands. | Target this schema and validate converted layouts through the native import workflow. |
-| Project package | Published v0.11.0 has no native ArcGIS package reader; it recognizes .ppkx as unsupported. Upstream main (reviewed at `8e0353a6476ba085878a02d79cd91a6091cbac33`) now includes native Add Data support for .ppkx/.mpkx/.lpkx/.mpk/.lpk, but this is not in the v0.11.0 release. | For the v0.11.0 target, retain the plugin's safe package inspection/extraction. For a later release containing the native feature, reuse native unpack/data-add behavior rather than duplicating it; project/APRX, map/layer definitions, styles, layouts, and external dependency interpretation remain plugin work. |
+| Project package | Published v0.11.0 has no native ArcGIS package reader; it recognizes .ppkx as unsupported. Upstream main at `dc0e4ed05df23cb7f6810e356d76301b2c83e7e6` retains native Add Data support for .ppkx/.mpkx/.lpkx/.mpk/.lpk and documents selecting multiple contained dataset paths, but this remains unreleased. | For the v0.11.0 target, retain the plugin's safe package inspection/extraction. For a later release containing the native feature, reuse native unpack/data-add behavior rather than duplicating it; project/APRX, map/layer definitions, styles, layouts, and external dependency interpretation remain plugin work. |
 | Plugin model | RustGIS supports .rgplugin packages, manifest-declared tools, optional plugin tabs, process plugins, and Python process plugins. Tool groups can be nested using toolbox. | One manifest can provide the single ArcGIS Import tab and group tools under the requested sections. |
 
 ### 1.1 Saved-style symbol-layer limitation (confirmed)
@@ -428,3 +428,13 @@ The published release check still identifies RustGIS `v0.11.0` at tag commit `27
 The user's fork `kraroed/RustGIS` main was not re-read in this pass; its last verified SHA in this audit remains `507819d5c7eface0b07ef919a7d20544ba0e15d8` from 2026-12-17. Do not conflate that fork with upstream main or imply the fork has advanced.
 
 The new unified-plugin design document `NATIVE_APRX_RECONSTRUCTION_DESIGN.md` records a conservative staged approach: read-only preflight, exact catalog/identity validation, transaction-owned staging maps, native map/layer/group construction, save-and-append commit, per-map partial-commit reporting, and fault-injected cleanup. It explicitly forbids project replacement, broad rollback by name, unverified dataset selection, and silent approximation. This is a design gate only; no host-mutation implementation or desktop reconstruction has been demonstrated.
+
+### 1.3 RustGIS release and FileGDB API refresh — 2026-12-20
+
+**Latest published release checked:** `v0.11.0`, published 2026-12-14, tag commit `277d8b3f0a659a79931e0eb1a58276c92b3691a7` ([release](https://github.com/opengeos/RustGIS/releases/tag/v0.11.0)). No newer published release was listed by the upstream Releases API.
+
+**Latest upstream source checked:** `opengeos/RustGIS` main commit `dc0e4ed05df23cb7f6810e356d76301b2c83e7e6` (2026-12-20T01:50:12Z). Relevant command source: [`crates/engine/src/cmd/layer.rs`](https://github.com/opengeos/RustGIS/blob/main/crates/engine/src/cmd/layer.rs). The current-main command descriptor documents native package Add Data for ArcGIS package formats, including selection of multiple contained dataset paths in one request. This is an unreleased source capability and must not be assumed available in the v0.11.0 target.
+
+The published v0.11.0 `info.fileLayers` implementation remains the compatibility contract for the plugin's declared minimum version: it returns a catalog count and dataset names (with raster handling in the current native reader); it does not return per-dataset byte sizes or feature counts. Current upstream main adds optional raster names and a `leftOut` count when a catalog listing is truncated, but these changes are not in the published target release. This reinforces the test-only budget design: derive conservative workspace-level byte bounds from the extracted package's own inspected file inventory, label them as overestimates, and never invent per-layer statistics.
+
+No newer RustGIS release was installed or exercised. This refresh is source-level compatibility evidence only; no desktop runtime, live catalog, native package import, APRX reconstruction, or visual acceptance is claimed.
