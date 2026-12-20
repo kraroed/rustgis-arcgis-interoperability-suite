@@ -1073,10 +1073,25 @@ Current APRX test modules at accepted mixed-outline code head: transaction runne
 - [ ] Add explicit regressions for multiple layers in nested groups, multiple empty groups at root and nested levels, and the eight-level group-depth boundary.
 
 
-### APRX partial-plan and deferred-resource gate — 2026-12-20
+### APRX partial-plan/deferred-resource gate — accepted test-only milestone — 2026-12-20
 
-- [ ] Importer PR #5 is implementing deterministic planner-level deferred-resource inventory for missing, ambiguous, unverified, unsupported, unresolved, unreachable, and standalone-table content.
-- [ ] Partial maps may preserve independently verified layers, but deferred resources must never generate native host commands.
-- [ ] Descendants of unsupported/unresolved groups must remain deferred; do not silently reparent them.
-- [ ] Verify exact-head Windows/macOS/Linux CI and inspect all artifacts before accepting.
-- [ ] Preserve files-only permissions, execution disabled, and draft PR status; no live host mutation is authorized.
+- [x] Implement deterministic planner-level deferred-resource inventory for missing, ambiguous, unverified, unsupported, unresolved, unreachable, and standalone-table content.
+- [x] Allow partial maps to schedule independently verified resources while ensuring deferred resources never generate native host commands.
+- [x] Defer descendants of unsupported/unresolved parent groups; do not silently reparent them.
+- [x] Exact implementation head `6d26a539047de62a1402212a3860e9afef3e1076` passed push run [50640627080](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50640627080) and PR run [50640630081](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50640630081) on Windows/macOS/Linux; 168 unified tests passed per platform with one private real-PPKX test skipped.
+- [x] Inspect all three push artifacts: Windows `17371917729`, Linux `17372425557`, macOS `17372226217`; ZIP integrity, 20-entry plugin packages, required APRX modules, files-only manifest, platform binaries, and normalized cross-platform non-binary parity verified. Full hashes are recorded in importer `PROTOTYPE_STATUS.md`.
+- [x] Preserve files-only permissions, `execution_enabled=false`, and draft PR status; no live host mutation is authorized.
+- [ ] Configure `ARCGIS_FIXTURES_TOKEN` with read-only access to private repository `kraroed/rustgis-arcgis-test-fixtures`, rerun CI, and verify the real PPKX inspection test executes rather than skips.
+- [ ] Validate nested `CIMGroupLayer.Layers` ordering against representative real PPKX data; public documentation only guarantees an ordered collection.
+- [ ] Docs/workflow hardening head `a5ce65529e57764705cec814e412998c1938359d` is awaiting exact-head push run 50641230742 and PR run 50641234780. Do not treat this docs/workflow refresh as accepted until both complete.
+
+### Next task — deterministic process-termination fault matrix
+
+Existing fake-host transaction tests already cover before/after command failures, lost responses, cleanup failures, stale-temp recovery, and preserving earlier map commits. Extend process-termination coverage beyond the current `map.import` cases:
+
+- [ ] Inject process termination immediately before and after each primary mutation command: `map.new`, `layer.addData`, `group.add`, `group.setParent`, `map.save`, and `map.import`.
+- [ ] Verify outer RustGIS command rollback restores the original maps, active map, and project-global tables for every matrix case; no pre-existing project resource may be removed or altered.
+- [ ] Verify external temporary files/manifests are either absent or remain explicitly owned and recoverable after termination; a subsequent runner may delete only stale, manifest-owned files.
+- [ ] Add cleanup-command termination cases where needed, especially exact-ID table cleanup and staging-map removal; recovery must fail closed when ownership/inventory cannot be proven.
+- [ ] Run exact-head Windows/macOS/Linux CI and inspect all artifacts before accepting the matrix.
+- [ ] Keep this entirely test-only. Do not enable runtime execution, broaden permissions, or perform live host mutation.
