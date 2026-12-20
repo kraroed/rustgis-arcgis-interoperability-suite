@@ -594,9 +594,9 @@ RustGIS v0.11.0 `Map::next_id` allocates from one map-local namespace shared by 
 The fake host now models one shared map-local ID counter for layers and layer groups. It does not model service groups; a future service-group feature must extend that allocator and inventory before execution is broadened.
 
 Sources:
-- [RustGIS v0.11.0 Map::next_id and Map::renew_instance_id](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3048-L3075)
+- [RustGIS v0.11.0 Map::renew_instance_id and shared Map::next_id allocator](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3050-L3105)
 - [RustGIS v0.11.0 layer/group ID allocation](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3139-L3160)
-- [RustGIS v0.11.0 map.import handler](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/map.rs)
+- [RustGIS v0.11.0 map.import handler](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/items.rs#L640-L675)
 
 
 ## RustGIS group-depth ceiling — 2026-12-20
