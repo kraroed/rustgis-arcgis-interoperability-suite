@@ -586,3 +586,7 @@ Importer head c56fcc46ae46080b69382040245210494dd1a068 passed Windows/macOS/Linu
 ### Published RustGIS v0.11.0 desktop process-plugin time limit
 
 The desktop process-plugin command is capped at 120 seconds even if a longer timeout is declared. Host requests already running on the window thread cannot be interrupted; fatal timeout rolls back the whole package-level undo transaction. Plugin tools run off-thread on models/copies and are not a substitute for current-project mutation. The approved one-command architecture therefore requires an internal deadline with cleanup margin, preflight workload estimation, and performance acceptance against realistic/largest-supported datasets. No runtime timing is yet measured; 90 seconds is only a proposed internal target.
+
+### APRX execution-budget prototype — 2026-12-19
+
+The importer now has a test-only execution-budget estimator and monotonic deadline guard. The model requires measured command upper bounds and defensible per-layer byte estimates; missing values fail closed. It accounts for existing-map snapshots, per-map lifecycle host calls, data-add throughput, and temporary cleanup. Eleven focused tests passed locally. Exact-head cross-platform CI remains pending. The helper is not packaged or connected to a real RustGIS host. Next gates are CI, fake-host proof of pre-mutation refusal, and approved disposable-desktop calibration. Do not infer measured performance from the proposed 90-second deadline/15-second cleanup reserve, and do not enable host mutation or add `edit` permission.
