@@ -742,3 +742,13 @@ PR #5 remains draft. Standalone tables remain deferred, the scheduler remains no
 - [ ] Keep PR #5 draft until private fixture, desktop runtime, data-content, native reconstruction, and fidelity acceptance gates are independently met.
 
 Notes: artifacts passed archive/package inspection, not RustGIS installation or runtime smoke tests. The schedule remains non-executing; native project reconstruction and visual fidelity remain unaccepted.
+## APRX published-host contract and fake-host foundation — 2026-12-20
+
+- [x] Recheck published RustGIS v0.11.0 map, layer, group, info, and save/import command implementations at tag `277d8b3f0a659a79931e0eb1a58276c92b3691a7`.
+- [x] Record map-name-only ownership, active-map-only layer/group inventories, returned layer/group IDs, and import collision behavior.
+- [x] Add a test-only fake host model outside the plugin package and initial command-shape/fault-injection tests.
+- [ ] Build a test-only per-map transaction lifecycle runner over the fake host.
+- [ ] Test failure before/after every mutation, including map.new, each layer add, group.add, group.setParent, map.save, staging map removal, map.import, post-import verification, and temporary-file cleanup.
+- [ ] Test host timeout, malformed response, process termination, rollback failure, and active-map restoration failure.
+- [ ] Verify earlier successful map commits survive later map failures and cleanup never targets pre-existing maps.
+- [ ] Keep production host mutation disabled until fake lifecycle tests pass and a separate disposable-project desktop gate is approved.
