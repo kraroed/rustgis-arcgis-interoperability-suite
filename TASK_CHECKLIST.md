@@ -684,7 +684,7 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [x] Upgrade the command schedule schema to v2 and expose per-map operation ranges and proposed commit/cleanup boundaries.
 - [x] Define partial-commit semantics: a later map failure does not imply rollback of earlier committed maps.
 - [x] Add synthetic regression tests for duplicate map display names and distinct transaction keys.
-- [x] Verify the scheduler/plan code head `063a5fe` with exact-head Windows/Linux/macOS CI and inspect failures; see the 2026-12-20 artifact gate. (The newer fake-host test additions have a separate pending CI run.)
+- [x] Verify scheduler/plan code and newer fake-host deadline/workspace test additions with exact-head Windows/Linux/macOS CI and inspect artifacts; see run 50570988332 and importer PROTOTYPE_STATUS.md.
 - [x] Expand plan validation to reject malformed transaction identities and confirm operation ranges exclude global/deferred table work.
 - [ ] Build the fake-host command adapter with deterministic failure injection; real host mutation remains disabled.
 - [ ] Complete disposable-project and desktop append acceptance before enabling reconstruction.
@@ -861,7 +861,7 @@ The fake recovery model is not filesystem or desktop validation. The manifest re
 - [x] Add a test-only conservative workload estimator and monotonic deadline guard under the unified importer `tests/` tree; no plugin runtime code or permissions changed.
 - [x] Require explicit disabled schedules, measured per-command upper bounds, preflight/report overhead, per-layer byte estimates, and conservative layer-add throughput; missing inputs fail closed.
 - [x] Account for existing-map inventory/activation, per-map staging/save/remove/import/verification, and temporary-file cleanup.
-- [x] Original 11 budget tests passed isolated validation; subsequent workspace-inventory and cleanup/deadline regressions expanded the budget module to 20 tests. Latest 20-test exact-head CI is pending.
+- [x] Original 11 budget tests passed isolated validation; workspace-inventory and cleanup/deadline regressions expanded the budget module to 23 tests, all included in exact-head run 50570988332.
 - [x] Exact-head Windows/Linux/macOS CI and package verification passed in run 50563622046; artifact hashes are in importer PROTOTYPE_STATUS.md.
 - [x] Integrate budget refusal into the fake-host runner and prove an over-budget plan causes zero project mutations (three regression tests; exact-head CI passed in run 50563622046).
 - [x] Establish a conservative workspace-level upper bound from package inventory; label it as an overestimating workspace bound, not a per-dataset size (the native catalog exposes no per-dataset bytes/counts).
@@ -917,7 +917,7 @@ This remains test-only. The 90-second deadline and 15-second cleanup reserve are
 - [x] Require a conservative minimum reserve for six `info.project`, two `map.activate`, one `map.remove`, and one temporary-file cleanup upper bound.
 - [x] Test deadline exhaustion between requests, cleanup-pool exhaustion, command upper-bound overrun, and insufficient reserve.
 - [x] Correct the fake runner's success-path `info.project` call estimate to `existing_map_count + 8 * transaction_count + 5`.
-- [ ] Exact-head Windows/Linux/macOS CI for this deadline integration and all workspace inventory tests.
+- [x] Exact-head Windows/Linux/macOS CI for deadline integration and workspace inventory tests passed in run 50570988332.
 - [ ] Calibrate per-command upper bounds and throughput on an approved disposable RustGIS project; synthetic unit-test values are not evidence.
 - [ ] Keep production execution disabled and permissions `files`-only until separate edit permission and desktop-mutation approval.
 
@@ -930,7 +930,7 @@ The guard is test-only. The proposed 90-second deadline and 15-second cleanup re
 - [x] Sum only package-inspector inventory members classified as `File geodatabase component`.
 - [x] Normalize Windows single-backslash paths and retain traversal, absolute-path, duplicate, and case-collision rejection.
 - [x] Add regressions for workspace disagreement, duplicate selected node keys, and unrelated inventory-member types.
-- [ ] Exact-head Windows/Linux/macOS CI for the latest mapper and deadline changes.
+- [x] Exact-head Windows/Linux/macOS CI for the latest mapper and deadline changes passed in run 50570988332.
 
 The budget test module now has 23 tests; the fake-host transaction-runner module has 36 tests. These are test-only checks, not measured desktop performance.
 
@@ -946,7 +946,7 @@ The budget test module now has 23 tests; the fake-host transaction-runner module
 
 - [x] Diagnose run 50570761595: macOS and Linux both failed only because the unsafe-workspace fixture had conflicting layer/source paths and hit the earlier identity guard.
 - [x] Correct the fixture so both layer and matched-source workspace values are the same unsafe `../outside.gdb` path; production validation order is unchanged.
-- [ ] Exact-head Windows/Linux/macOS CI for corrected commit `23b9389ea84d8310e8147b9c75b87bbfbd48eaf9`.
+- [x] Corrected commit `23b9389ea84d8310e8147b9c75b87bbfbd48eaf9` passed exact-head Windows/Linux/macOS CI in run 50570988332.
 
 Do not count run 50570761595 as passing. Private PPKX fixture CI remains skipped without `ARCGIS_FIXTURES_TOKEN`.
 
