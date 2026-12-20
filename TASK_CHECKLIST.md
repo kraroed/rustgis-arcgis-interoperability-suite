@@ -851,7 +851,7 @@ The fake recovery model is not filesystem or desktop validation. The manifest re
 - [x] Audit published RustGIS v0.11.0 process-plugin timeout: desktop commands are capped at 120 seconds even when a longer timeout is declared.
 - [x] Confirm host requests already running on the UI thread cannot be interrupted; fatal timeout rolls back the whole package-level undo transaction.
 - [x] Confirm plugin tools are not a substitute for current-project mutation because they run off-thread against models/copies.
-- [ ] Add an internal deadline with cleanup margin (90 seconds proposed, not measured) and refuse further host operations before the desktop cap.
+- [x] Add an internal monotonic deadline with cleanup margin and refuse further host operations when calibrated command upper bounds no longer fit; integrated in the test-only fake-host runner.
 - [ ] Add preflight workload estimates and reject selections that cannot safely fit before first mutation.
 - [ ] Performance-test realistic and largest-supported datasets; capture each host-call and total elapsed time.
 - [ ] Verify timeout rollback and stale-temp recovery in a disposable desktop project.
@@ -868,15 +868,15 @@ The fake recovery model is not filesystem or desktop validation. The manifest re
 - [ ] Obtain approved disposable-project timing measurements for conservative host-command upper bounds and throughput. The 90-second internal target and 15-second reserve remain proposed, not measured.
 - [ ] Keep execution disabled, manifest `files`-only, and PR #5 draft. Separate `edit` permission and desktop-mutation approvals remain mandatory.
 
-This is test-only planning support, not runtime deadline enforcement, real-host timing, or desktop performance acceptance. The RustGIS v0.11.0 desktop command cap remains 120 seconds.
+This is test-only planning and deadline enforcement in the fake-host runner, not live RustGIS runtime execution, real-host timing, or desktop performance acceptance. The RustGIS v0.11.0 desktop command cap remains 120 seconds.
 
 ### APRX budget gate — fake-host pre-mutation integration — 2026-12-19
 
 - [x] Integrate `require_schedule_budget` into the test-only transaction runner as an optional preflight.
 - [x] Use only one read-only `info.project` request to obtain the current map count before estimating; do not activate maps or mutate project state before refusal.
 - [x] Add three lifecycle regressions: over-budget refusal leaves the project snapshot unchanged; missing source-size data leaves it unchanged; a within-budget plan proceeds and returns the estimate.
-- [ ] Exact-head Windows/Linux/macOS CI for the budget model and runner integration.
-- [ ] Wire the monotonic deadline guard around each fake-host command, reserving time for cleanup; test a deadline reached between operations.
+- [x] Exact-head Windows/Linux/macOS CI for the initial budget model and runner integration passed in run 50563622046; later workspace/deadline additions have their own validation gates.
+- [x] Wire the monotonic deadline guard around each fake-host command, reserving a shared cleanup pool; test a deadline reached between operations.
 - [ ] Keep production execution disabled until measured calibration and the separate permission/desktop approval gates are satisfied.
 
 The budget model remains test-only. The 90-second internal deadline and 15-second cleanup reserve are proposals, not measured timings. The real RustGIS desktop cap remains 120 seconds.
@@ -887,8 +887,8 @@ The budget model remains test-only. The 90-second internal deadline and 15-secon
 - [x] Unified suite: 106 passed per platform, including 11 budget-model and 3 fake-host pre-mutation budget tests; one private-PPKX fixture test skipped per platform because `ARCGIS_FIXTURES_TOKEN` was unavailable.
 - [x] Preserved package importer: 62 passed; style converter: 5 passed; layout converter: 4 passed; helper protocol: 13 per platform with expected OS-specific skips.
 - [x] Download and inspect all three exact-head artifacts: valid outer/inner ZIPs; 20 unique safe entries; valid version 0.1.0 / ABI 1 / min RustGIS 0.11.0 / files-only manifest; no test files; 18 normalized non-binary entries identical across platforms; expected PE32+ / Mach-O arm64 / ELF64 helper binaries.
-- [ ] Integrate the monotonic deadline guard around every fake-host request and test refusal between operations while retaining cleanup reserve.
-- [ ] Derive conservative per-layer source-byte upper bounds from trusted package inventory. RustGIS v0.11.0 `info.fileLayers` returns catalog count and names, not per-dataset byte sizes or feature counts; do not fabricate per-layer values.
+- [x] Integrate the monotonic deadline guard around every fake-host request and test refusal between operations while retaining cleanup reserve.
+- [x] Derive conservative workspace-level source-byte upper bounds from trusted package inventory; do not represent them as per-dataset sizes.
 - [ ] Collect conservative host-command timings on an approved disposable project before supplying production calibration values.
 - [ ] Keep runtime execution disabled, manifest `files`-only, and PR #5 draft until separate `edit` permission and desktop-mutation approvals are granted.
 
@@ -901,8 +901,8 @@ Artifact IDs/hashes and test details are recorded in importer `PROTOTYPE_STATUS.
 - [x] Reuse the full matched workspace size for each layer in that workspace; label it an upper bound, not a per-dataset size, and accept conservative overestimation.
 - [x] Reject unsafe/escaping workspace or inventory paths, duplicate/case-colliding inventory paths, unverified sources, and missing workspace members.
 - [x] Integrate the mapper into fake-host budget preflight before the first host request that could change map activation or project state.
-- [ ] Exact-head Windows/Linux/macOS CI for the workspace mapper and runner integration.
-- [ ] Wire the monotonic deadline guard around each fake-host host call, with a distinct cleanup mode that may consume the reserved cleanup budget.
+- [x] Exact-head Windows/Linux/macOS CI for the workspace mapper and runner integration passed in run 50564283178.
+- [x] Wire the monotonic deadline guard around each fake-host host call, with a distinct cleanup mode that consumes the reserved cleanup budget.
 - [ ] Collect real command upper bounds/throughput in an approved disposable project; workspace bytes are only a conservative workload proxy.
 
 This remains test-only. The 90-second deadline and 15-second cleanup reserve are proposed values, not measured. No edit permission or production mutation is enabled.
