@@ -752,3 +752,9 @@ Notes: artifacts passed archive/package inspection, not RustGIS installation or 
 - [ ] Test host timeout, malformed response, process termination, rollback failure, and active-map restoration failure.
 - [ ] Verify earlier successful map commits survive later map failures and cleanup never targets pre-existing maps.
 - [ ] Keep production host mutation disabled until fake lifecycle tests pass and a separate disposable-project desktop gate is approved.
+## APRX plugin permission boundary — 2026-12-20
+
+- [x] Confirm current manifest requests only `files` for read-only inspection/extraction/verification/plan preview.
+- [x] Confirm published RustGIS process-plugin contract requires `edit` for project-changing commands and adding layers.
+- [ ] Before implementing native reconstruction, review and approve the manifest permission increase to `files` + `edit`, with explicit user-facing append-only explanation.
+- [ ] Do not enable host mutations until fake-host lifecycle/fault-injection and disposable-project acceptance gates pass.
