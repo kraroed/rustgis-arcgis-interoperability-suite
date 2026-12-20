@@ -727,3 +727,8 @@ Implementation code head `b5a192fe1109ce43c88b784af32aeacc89656e35` passed [Wind
 The runner verifies group parent IDs and direct child layer membership both before save and after import, including fail-closed tests for stage/import corruption and boolean IDs. The public inventory does not expose mixed layer/group outline order or sibling placement. Group names and any additional outline-query capability remain the next audit.
 
 The status/design refresh is now at PR head `87b650f20d5c5cacb75377e7594996f6fc3501a3`; docs-inclusive exact-head CI [50576239468](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50576239468) is pending. Keep PR #5 draft and do not enable `edit`.
+
+
+### Group-name verification — implementation in progress
+
+The runner now also verifies group names from the schedule against `info.project` before save and after import. Expected names use RustGIS v0.11.0 `group.add` trimming behavior; the fake host mirrors non-empty text validation and whitespace trimming. New regressions cover stage/import name corruption and whitespace normalization. Current code head `79bac994272b79c70620e89b26b2e16f1adcc314` is under exact-head CI [50576393099](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50576393099); runner 61 tests, budget module 25, expected unified count 150. Mixed layer/group outline order remains unverified pending source/API search.
