@@ -995,4 +995,14 @@ Artifact IDs/hashes and test details are recorded in importer `PROTOTYPE_STATUS.
 - [ ] Add fake-host regressions for altered layer/group IDs, unexpected table additions/removals/changes during map import, and response loss after mutation.
 
 
-- [ ] Exact-head CI after status-document refresh at importer PR head `6899f2ef49bfdbeac2529e5331a1bf5b1ce9e075`, run 50574073157; this is documentation-only on top of the validated code head, but reconcile its workflow run before continuing.
+- [x] Docs-only status refresh at PR head `6899f2ef49bfdbeac2529e5331a1bf5b1ce9e075` was superseded by the next implementation commits; code head `c219bf8f7abeb61132df3eea0d7df2a0c8ac4d8e` is under exact-head CI in run 50574407321.
+
+
+### Current map-import verification implementation — 2026-12-20
+
+- [x] Source audit confirms `map.import` imports map objects only, renews the map instance ID, and preserves contained layer/group IDs; it does not copy project-global standalone tables.
+- [x] Runner now compares exact staged layer/group ID sets and exact imported layer/group ID sets.
+- [x] Runner checks standalone-table inventory after map import and after activation; it records unexpected additions, removals, or changes.
+- [x] Runner inspects full map/table inventory when `map.import` fails after a possible mutation or loses its response.
+- [x] Reject boolean group IDs and verify numeric group IDs against the actual staged inventory.
+- [ ] Add/confirm regressions for layer/group ID mismatch, project table changes during import, and response loss after import; then pass exact-head cross-platform CI and inspect artifacts.
