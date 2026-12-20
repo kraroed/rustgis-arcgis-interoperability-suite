@@ -922,3 +922,14 @@ This remains test-only. The 90-second deadline and 15-second cleanup reserve are
 - [ ] Keep production execution disabled and permissions `files`-only until separate edit permission and desktop-mutation approval.
 
 The guard is test-only. The proposed 90-second deadline and 15-second cleanup reserve remain unmeasured defaults; the minimum reserve calculation is derived from the current fake-runner rollback/restoration request inventory, not empirical timings.
+
+### APRX workspace inventory provenance hardening — 2026-12-19
+
+- [x] Require the APRX layer workspace and matched-source workspace to agree after path normalization.
+- [x] Reject reused selected-layer node keys so one estimate cannot ambiguously represent multiple plan nodes.
+- [x] Sum only package-inspector inventory members classified as `File geodatabase component`.
+- [x] Normalize Windows single-backslash paths and retain traversal, absolute-path, duplicate, and case-collision rejection.
+- [x] Add regressions for workspace disagreement, duplicate selected node keys, and unrelated inventory-member types.
+- [ ] Exact-head Windows/Linux/macOS CI for the latest mapper and deadline changes.
+
+The budget test module now has 23 tests; the fake-host transaction-runner module has 36 tests. These are test-only checks, not measured desktop performance.
