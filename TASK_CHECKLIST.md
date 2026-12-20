@@ -1017,7 +1017,7 @@ Current runner test method count: 52. Expected unified foundation count is 141, 
 - [x] Audit map-name collision behavior: RustGIS resolves names case-insensitively and returns the actual unique name. Runner now reports the actual inventory name if the response disagrees or is lost.
 - [x] Verify temporary-file cleanup after `map.save` response loss and `map.import` failure before/after mutation; process termination leaves manifest-owned temp files for stale-run recovery.
 - [x] Reconcile `map.remove`, `map.activate`, `group.add`, and `group.setParent` failure paths in the fake-host runner; the remaining work is the native process-runtime/filesystem trust boundary and a more detailed native failure-path audit.
-- [ ] Pass exact-head CI for importer head `78d60c7f2503fe1ba30a53b8d8be4c0cf1ea7162`, run 50575241799, and inspect artifacts.
+- [x] Implementation code head `78d60c7f2503fe1ba30a53b8d8be4c0cf1ea7162` passed exact-head Windows/Linux/macOS CI in run 50575241799; 142 unified tests passed per OS (1 private-fixture skip), 62 package-importer tests passed with one warning, and all three artifacts were inspected.
 
 
 - [x] Document that RustGIS `process` plugins are not sandboxed; `files`-only is not an OS filesystem sandbox.
@@ -1028,3 +1028,6 @@ Current runner test method count: 52. Expected unified foundation count is 141, 
 
 - [ ] Decide whether the unsandboxed RustGIS `process` runtime is acceptable for this importer. The current `files`-only manifest is not an OS-level sandbox; do not claim it confines filesystem access.
 - [ ] Keep `edit` permission disabled until the user explicitly approves the broader process-plugin trust boundary and a disposable RustGIS Desktop test.
+
+
+- [ ] Exact-head CI after status/design security-document refresh at importer PR head `9d60500c0e703c8390ad21a926fd5890fa571c48`, run 50575620613.
