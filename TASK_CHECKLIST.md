@@ -729,3 +729,16 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [ ] Only after exact-head CI passes, inspect the Windows .rgplugin artifact before any new user installation request.
 
 PR #5 remains draft. Standalone tables remain deferred, the scheduler remains non-executing, and native map reconstruction/desktop fidelity remain unaccepted.
+
+## APRX exact-head CI and artifact integrity — 2026-12-20
+
+- [x] Verify PR #5 exact head `063a5fe044514cc9cd203f6eac7db1` on Windows, Linux, and macOS in [run 50557275481](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50557275481).
+- [x] Inspect all three job logs; unified plugin foundation reports 54 tests run per platform.
+- [x] Download and integrity-check the Windows, macOS, and Linux artifacts from that exact run.
+- [x] Validate each inner `.rgplugin`: 20 unique safe entries, no duplicate paths/symlinks, valid manifest, expected commands, and correct platform helper binary format.
+- [x] Compare non-binary package content across platforms after normalizing CRLF/LF; contents match, with only expected platform-specific binary path differences.
+- [ ] Restore private fixture checkout in CI and run the real PPKX inspection tests; all three jobs skipped that test because the fixture token was unavailable.
+- [ ] Implement fake-host lifecycle adapter and deterministic fault injection before enabling any real RustGIS host mutation.
+- [ ] Keep PR #5 draft until private fixture, desktop runtime, data-content, native reconstruction, and fidelity acceptance gates are independently met.
+
+Notes: artifacts passed archive/package inspection, not RustGIS installation or runtime smoke tests. The schedule remains non-executing; native project reconstruction and visual fidelity remain unaccepted.
