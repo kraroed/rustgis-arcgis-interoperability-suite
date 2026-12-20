@@ -713,3 +713,8 @@ Implementation code head `78d60c7f2503fe1ba30a53b8d8be4c0cf1ea7162` passed [Wind
 The runner now recovers the actual map name from the inventory when the `map.import` response is inconsistent or lost, and the fake-host suite covers temporary-file cleanup after save/import failure and stale-run recovery. Security documentation now explicitly states that RustGIS process plugins are unsandboxed, `files`-only is not an OS filesystem sandbox, and `map.import`/`table.remove` require `edit`. Do not enable `edit` without explicit user approval.
 
 The status/design security-document refresh is at PR head `9d60500c0e703c8390ad21a926fd5890fa571c48`; docs-inclusive exact-head CI [50575620613](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50575620613) is pending.
+
+
+### Group structure verification — implementation in progress
+
+RustGIS v0.11.0 `info.project` exposes group ID, direct child layer IDs, and parent group ID. The runner now derives expected parent/direct-child relationships from `group.add` and `group.setParent` operations and verifies them before save and after import, rejecting malformed boolean/non-numeric IDs. New fake-host regressions cover stage/import parent and membership changes. Mixed layer/group outline order and sibling placement remain unverified because the public inventory does not expose the full outline. Exact-head CI for PR head `b5a192fe1109ce43c88b784af32aeacc89656e35`, run 50575894395, is pending; the runner has 58 test methods and the budget module 25 (expected unified suite 147).
