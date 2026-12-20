@@ -1010,3 +1010,10 @@ Artifact IDs/hashes and test details are recorded in importer `PROTOTYPE_STATUS.
 
 
 Current runner test method count: 52. Expected unified foundation count is 141, pending actual per-platform CI results.
+
+
+### Next transaction-contract audit
+
+- [ ] Audit map-name collision and response-mismatch behavior; report the actual newly imported map name from inventory when the response is missing or inconsistent.
+- [ ] Verify temporary-file cleanup when `map.save` succeeds but its response is lost, and when `map.import` fails before/after mutation.
+- [ ] Reconcile `map.remove`, `map.activate`, `group.add`, and `group.setParent` side effects and rollback reporting against the RustGIS v0.11.0 source contract.
