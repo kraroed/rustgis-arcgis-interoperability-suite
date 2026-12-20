@@ -680,3 +680,8 @@ The importer status-document update is now at PR head `6899f2ef49bfdbeac2529e533
 ### Map-import identity and standalone-table verification — implementation in progress
 
 Importer PR #5 has advanced to code head `c219bf8f7abeb61132df3eea0d7df2a0c8ac4d8e`; exact-head CI run [50574407321](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50574407321) is pending. The runner now compares exact staged/imported layer and group ID sets, verifies project-global table inventory across map import, and records table side effects on response-loss/failure paths. It also rejects boolean group IDs and relies on the staged inventory to validate returned numeric group IDs. Regressions were added for ID mismatch and table add/remove/change during import. Do not accept until all platform jobs pass and artifacts are inspected.
+
+
+### Map-import verification current head — 2026-12-20
+
+The implementation advanced beyond head `c219bf8f7abeb61132df3eea0d7df2a0c8ac4d8e` to `560b58821496a3624f2474855d90b1ba3d9736cf`. It now compares exact staged/imported layer and group ID sets, verifies standalone table inventory after map import and activation, and re-inspects full map/table inventory on failure or response loss. Added regressions cover layer/group ID mismatch, project-table addition/removal/change during import, response loss after import, and malformed group IDs. The runner has 52 test methods; the unified suite is expected to contain 140 tests. Exact-head CI [50574485636](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50574485636) is pending; inspect all three OS jobs and artifacts before acceptance.
