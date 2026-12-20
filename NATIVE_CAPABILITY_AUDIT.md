@@ -456,5 +456,7 @@ Source references:
 - [RustGIS v0.11.0 layer command definitions](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/layer.rs#L830-L848)
 - [RustGIS v0.11.0 project inventory](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/project.rs#L1518-L1540)
 - [RustGIS v0.11.0 command effect derivation](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/policy/effects.rs#L64-L75)
-- [RustGIS v0.11.0 plugin transaction and permissions](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/plugins.rs#L550-L565)
+- [RustGIS v0.11.0 plugin edit-permission transaction flag](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/plugins/src/lib.rs#L400-L412)
+- [RustGIS v0.11.0 `layer.addData` table-ID result shape](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/layer.rs#L2460-L2478)
+- [RustGIS v0.11.0 standalone-table result IDs](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/layer.rs#L5772-L5785)
 - [RustGIS v0.11.0 table removal and undo regression](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/tests/engine_part1/main.rs#L285-L320)
