@@ -622,3 +622,15 @@ Run 50570761595 failed the same single workspace-path test on macOS and Linux: t
 ### APRX deadline/workspace prototype CI acceptance — 2026-12-20
 
 Corrected exact PR #5 head `8567d5504014df2388f8fb25b1ff86cd4f7a6720` passed Windows/macOS/Linux in run 50570988332. Unified plugin tests: 124 per platform with one private fixture test skipped; preserved package importer: 62 per platform with one expected warning; helper protocol: 13 per platform with expected platform skips. All three artifacts passed archive, manifest, path-safety, binary-format, and cross-platform non-binary-content inspection. The next test-only lifecycle gate is per-add full `info.project` inventory diffing, especially project-global tables. Real host timing and desktop mutation remain disabled pending separate approval.
+
+
+### Pending exact-head CI — APRX inventory recovery reporting — 2026-12-20
+
+Importer PR #5 received test-only changes on `feature/license-free-aprx-inspection`:
+- Runner commit `4bde3e9900d31b46e289b6470558078dd3f15024`.
+- Budget assertion commit `b64dd0460f07ed7ea55a5295c9d14f736e7a0378`.
+- Regression commit / code head `0c055e2d82264693b8233701089bdd0a6e729e49`.
+
+The prior PR-head run [50571624699](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50571624699) passed Windows but failed the unified foundation test on Linux and macOS for two stale assertions: expected inventory call count 15 versus actual 17, and expected malformed-layer diagnostic text versus the newer combined inventory mismatch. Both are corrected at the current code head. Exact-head cross-platform CI and artifact verification are pending. Do not reuse run 50570988332 as validation for these later commits.
+
+The new fake-host report distinguishes successful staging-map cleanup from unresolved project-global table side effects. It records added/removed/changed table IDs and requires manual review; it does not attempt destructive repair. No live RustGIS host mutation, permission escalation, or desktop acceptance is enabled.
