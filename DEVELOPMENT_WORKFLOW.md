@@ -704,3 +704,12 @@ Next: audit map-name collision/response mismatch handling, temporary-file cleanu
 Importer PR #5 is at code head `78d60c7f2503fe1ba30a53b8d8be4c0cf1ea7162`; exact-head CI [50575241799](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50575241799) is in progress. RustGIS v0.11.0 resolves map-name collisions case-insensitively and returns the actual unique name. The runner now recovers the actual name from the inventory diff if the response is inconsistent or lost, with a regression test. Existing fake-host coverage verifies map.save response-loss cleanup, map.import failure cleanup, process-termination temp retention, and stale-manifest recovery.
 
 Important security qualification: RustGIS `process` plugins are not sandboxed. `files`-only is not an OS-level filesystem boundary. `map.import` and `table.remove` require `edit`; keep it disabled pending explicit user approval and disposable Desktop acceptance. This is now recorded in the native capability audit.
+
+
+### Map-name response recovery and process-runtime security documentation — 2026-12-20
+
+Implementation code head `78d60c7f2503fe1ba30a53b8d8be4c0cf1ea7162` passed [Windows/macOS/Linux run 50575241799](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50575241799): 142 unified tests per OS (1 private fixture skipped), 62 preserved importer tests (1 warning), and 13 helper protocol tests (Windows 5 skips; macOS/Linux 2 each). All three artifacts were downloaded and inspected; 18 common non-binary files match after line-ending normalization, packages have 20 safe entries, manifests remain `files`-only, and platform binaries are correct. Artifact hashes are recorded in importer `PROTOTYPE_STATUS.md`.
+
+The runner now recovers the actual map name from the inventory when the `map.import` response is inconsistent or lost, and the fake-host suite covers temporary-file cleanup after save/import failure and stale-run recovery. Security documentation now explicitly states that RustGIS process plugins are unsandboxed, `files`-only is not an OS filesystem sandbox, and `map.import`/`table.remove` require `edit`. Do not enable `edit` without explicit user approval.
+
+The status/design security-document refresh is at PR head `9d60500c0e703c8390ad21a926fd5890fa571c48`; docs-inclusive exact-head CI [50575620613](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50575620613) is pending.
