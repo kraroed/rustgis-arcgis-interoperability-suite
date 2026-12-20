@@ -1185,3 +1185,14 @@ This documentation-head CI and artifact check does not close the real-fixture or
 - [x] Confirmed the only commits after implementation head `ba850c13e8f751a53e2534af690a0af96dd3e042` are documentation-only.
 - [ ] Obtain a real serialized nested `CIMGroupLayer.Layers` sequence and compare it with a known original Contents-pane order. The private fixture test still skips because `ARCGIS_FIXTURES_TOKEN` is not configured; the fixture repository contains no recorded expected Contents-pane order.
 - [ ] Keep native host execution disabled, manifest files-only, and PR #5 draft until the evidence and separately approved desktop gates are complete.
+
+
+### Nested-group ordering evidence boundary — 2026-12-20
+
+- [x] Reviewed Esri ArcGIS Pro 3.7 Contents-pane and group-layer documentation. Visible Contents-pane order is top-down and preserved on save; group sublayers may be arranged in any order.
+- [x] Reviewed the CIMGroupLayer `Layers` API property description. “Ordered collection” does not specify serialized direction.
+- [ ] Do not treat synthetic array-index preservation or the map-level `CIMMap.layers` rule as proof of nested-group direction.
+- [ ] Keep nested-group fidelity unverified until a real serialized sequence can be compared with a known expected Contents-pane sequence. This is a maintainer evidence gate for a fidelity claim, not a requirement for users to install ArcGIS Pro or a dependency of the license-free workflow.
+- [ ] Keep PR #5 draft, execution disabled, and manifest files-only.
+
+Sources: [ArcGIS Pro 3.7 Contents pane](https://doc.esri.com/en/arcgis-pro/3.7/help/mapping/map-authoring/contents-pane.html), [ArcGIS Pro group layers](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/work-with-group-layers.html), and [CIMGroupLayer.Layers API](https://pro.arcgis.com/en/pro-app/3.6/sdk/api-reference/topic2001.html). The design and importer status records contain the full interpretation.
