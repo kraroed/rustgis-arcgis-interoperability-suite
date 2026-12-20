@@ -585,3 +585,15 @@ Sources:
 - [RustGIS v0.11.0 Map::add_dataset inserts on top](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L4046-L4060)
 - [RustGIS v0.11.0 Map::add_group appends to group vector](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3139-L3160)
 - [RustGIS v0.11.0 Map::outline is top-first and appends empty groups](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3210-L3315)
+
+
+### Map-local resource ID identity across map import — 2026-12-20
+
+RustGIS v0.11.0 `Map::next_id` allocates from one map-local namespace shared by layers, service groups, and layer groups. `Map::renew_instance_id` changes only the map's live `instance_id`; it does not regenerate child layer or group numeric IDs. The native `map.import` handler deserializes the saved map, renews the map instance identity, and inserts it into the project. Thus exact layer/group numeric-ID set verification after import is consistent with the published source contract.
+
+The fake host now models one shared map-local ID counter for layers and layer groups. It does not model service groups; a future service-group feature must extend that allocator and inventory before execution is broadened.
+
+Sources:
+- [RustGIS v0.11.0 Map::next_id and Map::renew_instance_id](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3048-L3075)
+- [RustGIS v0.11.0 layer/group ID allocation](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3139-L3160)
+- [RustGIS v0.11.0 map.import handler](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/map.rs)
