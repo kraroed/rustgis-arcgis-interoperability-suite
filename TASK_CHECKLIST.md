@@ -758,6 +758,14 @@ Notes: artifacts passed archive/package inspection, not RustGIS installation or 
 - [x] Confirm published RustGIS process-plugin contract requires `edit` for project-changing commands and adding layers.
 - [ ] Before implementing native reconstruction, review and approve the manifest permission increase to `files` + `edit`, with explicit user-facing append-only explanation.
 - [ ] Do not enable host mutations until fake-host lifecycle/fault-injection and disposable-project acceptance gates pass.
-### Current fake-host contract test CI — 2026-12-20
+### Fake-host contract and first transaction lifecycle CI — 2026-12-20
 
-PR #5 head `02784f4903a60902b4f49a0ac723fe276b44a0f6` is being checked in [run 50558435902](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50558435902). Windows, Linux, and macOS jobs are active in the preserved style-converter build stage; the new 11-test fake-host contract suite has not yet been reached. No artifacts are available. Private PPKX checkout is still unavailable to Actions and remains skipped. Do not mark this new test-only model as CI-verified until this exact-head run completes.
+- [x] Exact PR #5 head `02784f4903a60902b4f49a0ac723fe276b44a0f6` passed Windows/Linux/macOS in [run 50558435902](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50558435902); all 11 fake-host command-contract tests passed per platform.
+- [x] Add test-only per-map transaction lifecycle runner and 11 lifecycle tests under importer `tests/`; no production host mutation or plugin-package inclusion.
+- [x] Exact PR #5 head `57bc67f7014afa5b72ba0950e84e3bec4c31428e` passed Windows/Linux/macOS in [run 50558922544](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50558922544); 11 lifecycle tests and 76 unified tests passed per platform, with one private-fixture test skipped.
+- [x] Download and inspect all three exact-head artifacts: outer/inner ZIP integrity, 20 unique safe entries, valid ArcGIS Import 0.1.0 manifest, RustGIS 0.11.0 minimum, file-only permission, PE32+/Mach-O arm64/ELF64 binaries, and matching normalized non-binary package contents.
+- [x] Record artifact IDs and SHA-256 values in importer `PROTOTYPE_STATUS.md`.
+- [ ] Expand fault injection to cover before/after failures for every map/layer/group mutation, malformed responses, timeout/termination, post-import verification, temp-file cleanup, and active-map restoration failure.
+- [ ] Keep PR #5 draft. Do not request `edit` permission or enable runtime host mutation until the expanded fake-host matrix, separate permission review, and disposable-project desktop gate pass.
+
+Private PPKX checkout remains skipped because `ARCGIS_FIXTURES_TOKEN` is unavailable to Actions. The user's earlier real-package extraction and catalog-name verification remain separate user-reported acceptance evidence; this CI run is not private-fixture acceptance, desktop installation, native map reconstruction, or visual-fidelity validation.
