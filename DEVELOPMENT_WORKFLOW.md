@@ -518,3 +518,8 @@ The follow-up regression now covers both layers of the contract: the planner lab
 ### CI failure correction and transaction validation — 2026-12-19
 
 Exact-head run 50556317616 exposed a stale scheduler test fixture that still declared standalone tables as executable `add_table` operations. Linux and macOS failed on that fixture; Windows passed. The private fixture checkout was skipped, not passed. The fixture now declares explicit deferred tables, and the scheduler rejects supplied transaction keys that do not match the stable CIM map key or metadata that contradicts single-map/non-atomic semantics. New regression tests cover the invalid cases. Await a new exact-head cross-platform run before acceptance; no runtime host commands are enabled.
+
+
+### Per-map operation-range integrity guard — 2026-12-19
+
+The pure schedule builder now checks that map transaction operation ranges are contiguous, bounded, and cover every planned command exactly once. Commands in each range must identify the owning map and belong to the explicit supported planned-command set; global/deferred work cannot leak into a map range. Regression coverage checks range boundaries and the absence of standalone-table operations. This remains a schedule-only contract; runtime mutation is still disabled. Exact-head cross-platform CI is pending.
