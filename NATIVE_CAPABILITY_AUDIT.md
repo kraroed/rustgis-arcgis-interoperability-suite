@@ -505,9 +505,20 @@ The published group command contract provides enough inventory to verify group p
 - `group.setParent` changes the group's parent; its optional `before` argument also affects placement in the mixed Layers-pane outline.
 - `info.project` reports each group with `id`, `layers` (direct child layer IDs), and `parent` (parent group ID or null).
 
-The transaction runner now derives expected parent IDs and direct layer memberships from `group.add`/`group.setParent` schedule operations and verifies them both before saving and after import. It rejects boolean/non-numeric parent and child IDs. The published `info.project` response does not expose the complete mixed layer/group outline order or sibling placement, so the `before`/drawing-order fidelity remains unverified and must not be claimed.
+The transaction runner now derives expected parent IDs and direct layer memberships from `group.add`/`group.setParent` schedule operations and verifies them both before saving and after import. It rejects boolean/non-numeric parent and child IDs. The published `info.project` response does not emit the outline directly, but it exposes the ordered layer IDs plus group IDs, direct child layer IDs, and parent IDs. Those fields are sufficient to port RustGIS `Map::outline` and reconstruct the mixed outline. `group.setParent`'s `before` argument changes layer order/parentage rather than persisting a separate `before` field. The runner still needs an exact outline reconstruction/verification step; do not claim drawing-order fidelity until that implementation and its regressions pass.
 
 Source references:
 - [RustGIS v0.11.0 group command declarations](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/group.rs#L10-L35)
 - [RustGIS v0.11.0 group.add and group.setParent handlers](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/group.rs#L112-L225)
 - [RustGIS v0.11.0 info.project layer and group inventory](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/project.rs#L1435-L1532)
+
+
+### Mixed outline reconstruction source audit
+
+RustGIS v0.11.0 `Map::outline(parent)` builds a mixed layer/group outline from the ordered `Map.layers` vector and each group's `children` and `parent` fields. `info.project` returns those component fields, so no new native query command is required to reconstruct the outline. The `LayerGroup` struct has no persistent `before` field; `group.setParent`/ `place_group` adjusts parentage and layer ordering. The importer plan already carries `order_path` and `before_node_key`, so the next implementation should port the upstream outline algorithm and compare the actual tree to the plan.
+
+Source references:
+- [RustGIS v0.11.0 Map::outline, chains, and layer_chains](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3210-L3315)
+- [RustGIS v0.11.0 LayerGroup serialized fields](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L2720-L2770)
+- [RustGIS v0.11.0 place_group ordering behavior](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3563-L3618)
+- [RustGIS v0.11.0 info.project layer/group fields](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/project.rs#L1420-L1532)
