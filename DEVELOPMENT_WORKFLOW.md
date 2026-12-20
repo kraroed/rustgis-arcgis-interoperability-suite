@@ -606,3 +606,7 @@ The test-only estimator now derives conservative per-layer input bounds from the
 ### APRX per-request deadline guard — 2026-12-19
 
 The test-only transaction runner now guards every fake-host request with a monotonic deadline, calibrated per-command upper bounds, and a workspace-byte throughput allowance for layer additions. Normal calls preserve a shared cleanup pool; rollback/restoration calls consume it. The model rejects undersized cleanup reserves and detects commands that exceed their measured upper bounds after dispatch. Tests cover refusal between operations and cleanup reserve exhaustion. Exact-head cross-platform CI is pending; actual disposable-project calibration remains required before any runtime execution. Do not enable project mutation or expand permissions.
+
+### APRX workspace inventory provenance checks — 2026-12-19
+
+The test-only byte-bound mapper now requires layer/source workspace agreement, unique selected node keys, and FileGDB-component classification on every counted package inventory member. It rejects mismatched paths and unrelated resources rather than manufacturing a size estimate. The budget suite has 23 tests and the fake-host runner suite has 36; exact-head cross-platform CI remains pending.
