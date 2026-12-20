@@ -718,3 +718,12 @@ The status/design security-document refresh is at PR head `9d60500c0e703c8390ad2
 ### Group structure verification — implementation in progress
 
 RustGIS v0.11.0 `info.project` exposes group ID, direct child layer IDs, and parent group ID. The runner now derives expected parent/direct-child relationships from `group.add` and `group.setParent` operations and verifies them before save and after import, rejecting malformed boolean/non-numeric IDs. New fake-host regressions cover stage/import parent and membership changes. Mixed layer/group outline order and sibling placement remain unverified because the public inventory does not expose the full outline. Exact-head CI for PR head `b5a192fe1109ce43c88b784af32aeacc89656e35`, run 50575894395, is pending; the runner has 58 test methods and the budget module 25 (expected unified suite 147).
+
+
+### Group parent/direct membership acceptance — 2026-12-20
+
+Implementation code head `b5a192fe1109ce43c88b784af32aeacc89656e35` passed [Windows/macOS/Linux run 50575894395](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50575894395): 147 unified tests per OS (1 private fixture skipped), 62 preserved importer tests (1 warning), and 13 helper protocol tests (Windows 5 skips; macOS/Linux 2 each). All three artifacts were inspected: 20 safe entries each, 18 common non-binary files matched after line-ending normalization, manifest remained `files`-only, and platform binaries matched expected formats. Artifact hashes are recorded in importer `PROTOTYPE_STATUS.md`.
+
+The runner verifies group parent IDs and direct child layer membership both before save and after import, including fail-closed tests for stage/import corruption and boolean IDs. The public inventory does not expose mixed layer/group outline order or sibling placement. Group names and any additional outline-query capability remain the next audit.
+
+The status/design refresh is now at PR head `87b650f20d5c5cacb75377e7594996f6fc3501a3`; docs-inclusive exact-head CI is pending. Keep PR #5 draft and do not enable `edit`.
