@@ -604,3 +604,8 @@ Sources:
 RustGIS v0.11.0 defines `MAX_GROUP_DEPTH = 8`. `Map::group_chain` and `Map::group_chains` stop at that ceiling; `Map::add_group` will not preserve a parent whose depth is already at the limit, and `Map::place_group` rejects a resulting hierarchy deeper than eight levels. The APRX read-only plan builder must reject a deeper group tree before any host call, and the test-only outline reconstruction must use the same limit rather than an arbitrary larger recursion cap.
 
 Source references: [MAX_GROUP_DEPTH](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L2712), [Map::add_group parent-depth behavior](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3142), [Map::group_chain](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3195), [Map::group_chains](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3234), and [Map::place_group depth validation](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3546-L3547).
+
+
+### Nested CIMGroupLayer order-direction evidence limit — 2026-12-20
+
+Esri's CIMMap documentation establishes bottom-to-top drawing order for the map-level layer list. The public `CIMGroupLayer.Layers` property documentation establishes that the child collection is ordered, but does not explicitly state the direction. The current importer normalizes nested group child paths using the same bottom-to-top assumption as the map-level list. Keep that assumption marked unverified until a representative PPKX fixture or stronger authoritative evidence confirms it; the private fixture CI test was skipped in the latest accepted run.
