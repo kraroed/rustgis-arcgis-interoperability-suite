@@ -642,4 +642,11 @@ The previous manual-recovery-only table report was superseded after auditing the
 
 Budget accounting now reserves one `table.remove` and the additional inventory checks. Eight new runner regressions cover exact cleanup, failed add after mutation, lost removal response, refused removal, multiple additions, changed/removed pre-existing tables, and unexpected map-inventory changes during cleanup. The runner test count is now 44; the budget suite remains 23.
 
-Importer PR #5 remains draft. Exact PR head `525fd6c57b59336e484bddf0e9db5182d6c6d3ae` is running in [CI run 50573396291](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50573167538). The run was pending at documentation update time; inspect all three OS jobs and artifacts before acceptance. The importer manifest remains `files`-only; no live host mutation, `edit` permission, or desktop acceptance is enabled.
+Importer PR #5 remains draft. Exact PR head `c3ef677ef006deae192ebdab179edd42b25f96e1` is running in [CI run pending exact-head run](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50573167538). The run was pending at documentation update time; inspect all three OS jobs and artifacts before acceptance. The importer manifest remains `files`-only; no live host mutation, `edit` permission, or desktop acceptance is enabled.
+
+
+### CI assertion correction — 2026-12-20
+
+Exact-head run [50573396291](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50573396291) ran 132 unified tests per platform. Windows passed; Linux and macOS failed the same two assertions, not the implementation paths: the over-budget test's 4-second cleanup reserve was now below the new 5-second minimum, and the lost-table-removal-response test expected different diagnostic wording. The test calibration now uses a 6-second reserve so it reaches the intended workload-over-budget assertion, and the diagnostic assertion matches the actual inventory-verified message.
+
+Fix commits: `9f7ee99ad0893a778557bb0bc9212026d746644d` and `c3ef677ef006deae192ebdab179edd42b25f96e1`. Current importer head: `c3ef677ef006deae192ebdab179edd42b25f96e1`. A new exact-head Windows/Linux/macOS CI run is pending; the previous run is not an acceptance pass.
