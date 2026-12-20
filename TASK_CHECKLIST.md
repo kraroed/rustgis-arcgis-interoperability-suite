@@ -792,3 +792,15 @@ The expanded runner is simulation-only. It does not validate real host IPC, actu
 - [ ] Only after approval, test the success path on a disposable project, verify original maps/source data remain unchanged, and verify save/reopen.
 
 The current manifest remains `files` only. Do not change permissions, enable real host mutation, or run desktop mutation tests before the approval gates. PR #5 remains draft.
+
+
+### Permission proposal exact-head CI and artifact acceptance — 2026-12-20
+
+- [x] Add and link the review-ready `NATIVE_APRX_PERMISSION_AND_DESKTOP_TEST_PLAN.md`; proposal is `edit` + `files`, no `network`, and explains the not-sandboxed process-plugin boundary.
+- [x] Exact PR #5 documentation head `b4449c10278e6f2501ec2ab12659889c68fc93e9` passed [run 50560050931](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50560050931) on Windows/Linux/macOS; unified suite 87 tests per platform with one private-fixture skip.
+- [x] Inspect all three exact-head artifacts: 20 unique safe entries, ZIP integrity, manifest and file-only permission, platform binary formats, matching normalized non-binary package contents. Artifact IDs and hashes are in importer `PROTOTYPE_STATUS.md`.
+- [ ] Obtain explicit user approval before changing `plugin.json` to add `edit`.
+- [ ] Complete the v0.11.0 host permission/undo-grouping audit for the full multi-request process-plugin transaction.
+- [ ] Obtain explicit approval for disposable-project desktop mutation tests.
+
+The current PR #5 head has since advanced with a documentation-only status/hash update and will need its own exact-head CI check. Keep PR #5 draft and the manifest `files`-only until all approval gates are met.

@@ -559,3 +559,6 @@ This completes the first fake-host lifecycle test milestone and package-integrit
 The importer now has a review-ready `NATIVE_APRX_PERMISSION_AND_DESKTOP_TEST_PLAN.md`. It proposes only `edit` + `files`, no `network`, and explicitly describes that a process plugin is not sandboxed even though host requests are permission-gated. It lists the proposed native commands, install-prompt wording, and a disposable-project desktop test plan.
 
 This proposal is not approval. Keep the manifest `files`-only, PR #5 draft, and all production host mutation disabled until the user approves the permission delta and desktop plan. Before implementation, verify the full multi-request permission/undo behavior against the pinned RustGIS v0.11.0 host implementation.
+
+
+The permission-plan documentation itself passed exact-head CI at PR #5 head `b4449c10278e6f2501ec2ab12659889c68fc93e9` (run 50560050931), and all three artifacts were re-inspected. The plan is review-ready but not approved. The importer branch has since received a documentation-only hash/status commit, which requires a new exact-head CI check. Do not change the manifest or enable host mutations.
