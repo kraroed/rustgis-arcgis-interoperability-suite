@@ -1039,18 +1039,19 @@ Current runner test method count: 52. Expected unified foundation count is 141, 
 - [x] Runner derives expected parent/direct-child relationships from the schedule and checks them before save and after import.
 - [x] Fail-closed regressions cover staging and imported group parent/membership mismatch and boolean parent IDs.
 - [x] Implementation code head `b5a192fe1109ce43c88b784af32aeacc89656e35` passed exact-head Windows/Linux/macOS CI in run 50575894395; 147 unified tests passed per platform (1 private-fixture skip), 62 package-importer tests passed with one warning, and all three artifacts were inspected.
-- [ ] Keep mixed layer/group outline order and sibling placement explicitly unverified; `info.project` does not expose enough ordering detail to assert it.
+- [x] Audit the published v0.11.0 mixed-outline read-back contract: no direct outline query exists, but ordered layer IDs plus group IDs/children/parents are sufficient to port `Map::outline`; exact verification remains a test-only implementation task.
 
 
 - [ ] Docs-inclusive run for the previous group-structure head was superseded by the group-name implementation at head `79bac994272b79c70620e89b26b2e16f1adcc314`, run 50576393099.
 - [x] Verify expected group names against `info.project` after staging and import; fake host mirrors RustGIS name trimming.
 - [x] Source audit found no direct outline query, but `info.project` exposes ordered layers plus group parent/children fields sufficient to port RustGIS `Map::outline`; implement exact mixed-outline verification from those fields.
-- [ ] Exact-head CI for group-name verification at importer head `9db0a7c16e42e4522d3c7bdf18ab4877d44364e9`, run 50576595301; inspect all jobs and artifacts.
+- [x] Exact-head Windows/macOS/Linux CI passed at importer head `9db0a7c16e42e4522d3c7bdf18ab4877d44364e9` in run 50576591251; 150 unified tests passed per platform (1 private PPKX fixture skipped), 62 preserved package-importer tests passed with one expected duplicate-member warning, and 13 helper tests passed with platform-specific skips. All three artifacts were inspected: 20 safe entries each, `files`-only manifest, 18 matching normalized non-binary files, and expected ELF/PE/Mach-O binaries. Artifact IDs/hashes are recorded in importer `PROTOTYPE_STATUS.md`.
 
 
-Current runner test method count: 61; execution-budget test method count: 25; expected unified foundation count: 150 pending exact-head CI. The prior run 50576393099 failed only because the whitespace-normalization test inspected the restored original active map; the fixture now inspects the imported map by its committed name.
+Current runner test method count: 61; execution-budget test method count: 25; unified foundation: 150 passed per platform in exact-head run 50576591251 (1 private fixture skipped). The prior run 50576393099 failed only because the whitespace-normalization test inspected the restored original active map; the fixture now inspects the imported map by its committed name.
 
 
 - [ ] Port RustGIS v0.11.0 `Map::outline` using `info.project` layers/groups and compare the actual mixed outline against the APRX schedule's `order_path` tree.
-- [ ] Update the fake host to model `group.setParent`/ `place_group` ordering and add regressions for mixed layer/group sibling order, including empty groups.
-- [ ] Reject plans where empty groups cannot be positioned at the end of their outline level; the current executor only guards an empty next-sibling anchor and needs an explicit current-empty-group check.
+- [ ] Update the fake host to mirror RustGIS `Map::next_id` (one shared ID namespace across layers, service groups, and layer groups) and `group.setParent`/`place_group` ordering, including group anchors resolving to the first descendant layer.
+- [ ] Add mixed layer/group sibling-order regressions for root and nested groups, non-empty and empty groups, group anchors, and imported-map verification.
+- [ ] Harden the read-only plan builder: empty groups must form a suffix of their sibling level because RustGIS places groups with no descendant layers after all layer-backed items. Reject an empty group followed by a non-empty sibling; when a non-empty group precedes an all-empty suffix, do not use an empty group as a `before` anchor.
