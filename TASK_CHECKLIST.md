@@ -949,3 +949,16 @@ The budget test module now has 23 tests; the fake-host transaction-runner module
 - [ ] Exact-head Windows/Linux/macOS CI for corrected commit `23b9389ea84d8310e8147b9c75b87bbfbd48eaf9`.
 
 Do not count run 50570761595 as passing. Private PPKX fixture CI remains skipped without `ARCGIS_FIXTURES_TOKEN`.
+
+### APRX deadline/workspace model exact-head acceptance — 2026-12-20
+
+- [x] Corrected workspace-path traversal fixture; layer and matched-source fields now use the same unsafe path so the intended traversal guard is exercised.
+- [x] Exact PR #5 head `8567d5504014df2388f8fb25b1ff86cd4f7a6720` passed [run 50570988332](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50570988332) on Windows, macOS, and Linux.
+- [x] Unified plugin foundation: 124 passed per platform, one private PPKX fixture test skipped per platform because `ARCGIS_FIXTURES_TOKEN` was unavailable.
+- [x] Preserved package importer: 62 passed per platform, one expected warning; helper protocol: 13 tests per platform with expected platform-specific skips.
+- [x] Downloaded and inspected all three artifacts: 20 unique safe entries; valid v0.1.0/ABI 1/min RustGIS 0.11.0/files-only manifest; no tests, symlinks, traversal, or case collisions; 18 normalized non-binary files identical; expected PE32+/Mach-O arm64/ELF64 helper binaries.
+- [ ] Derive and measure real command upper bounds/throughput on an approved disposable RustGIS project; synthetic calibration remains test-only.
+- [ ] Implement per-add full `info.project` inventory diffs, including project-global table changes and safe recovery reporting for unexpected resources.
+- [ ] Keep runtime execution disabled and permissions `files`-only until separate edit permission and desktop-mutation approval.
+
+Artifact IDs/hashes and test details are recorded in importer `PROTOTYPE_STATUS.md`. Private fixture acceptance remains pending; a skipped fixture test is not a pass.
