@@ -1143,3 +1143,12 @@ A 2026-12-20 review of the current Esri ArcGIS Pro 3.7 API and CIM v3 schema con
 - [ ] Configure `ARCGIS_FIXTURES_TOKEN` with read-only access to the private fixture repository and run the real PPKX inspection test.
 - [ ] Compare a real nested group's serialized `CIMGroupLayer.Layers` sequence against a known original Contents-pane order. The map-level CIM order rule does not prove nested-group array direction.
 - [ ] Keep project reconstruction, live Desktop behavior, and visual fidelity as separate acceptance gates. PR #5 remains draft, execution disabled, and permissions files-only.
+
+
+### Nested group ordering disclosure in read-only preview — 2026-12-20
+
+- [x] Extend `preview-aprx-import-plan` to report documented map-level `CIMMap.layers` order separately from nested `CIMGroupLayer.Layers` order.
+- [x] When group layers exist, explicitly report nested group-array direction as `unverified`, identify the current bottom-to-top interpretation as provisional, and add a user-visible fidelity limitation. When no group layers exist, report nested order as `not_applicable`.
+- [x] Add flat-map and nested-group preview regressions, including report privacy checks.
+- [ ] Run exact-head Windows/macOS/Linux CI and inspect all three PR artifacts.
+- [ ] Validate the actual nested-array direction against a real PPKX and known original Contents-pane order; the warning does not resolve that evidence gap.
