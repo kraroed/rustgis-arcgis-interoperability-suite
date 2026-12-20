@@ -774,3 +774,8 @@ The importer documentation was then refreshed at PR head `767680b157f734a2b950b1
 The public Esri CIMMap contract establishes bottom-to-top serialized order, and the RustGIS test model now compares a top-first mixed outline. The public `CIMGroupLayer.Layers` property only explicitly states that it is an ordered collection; its direction remains unverified against a representative PPKX because the private fixture test was skipped. Do not claim nested-group order fidelity until that evidence exists. Live RustGIS Desktop behavior remains unverified.
 
 RustGIS v0.11.0 defines `MAX_GROUP_DEPTH = 8`. Next safety gates: reject over-depth group trees and empty/duplicate/parent-inconsistent `order_path` values in the read-only plan builder before any host call; make the fake host and outline port mirror the same eight-level limit; add deeper nested-group and multiple-empty-group regressions.
+
+
+### APRX partial-plan acceptance
+
+For unified importer PR #5, partial planning is acceptable only when verified content can be isolated without guessing and every deferred resource has a stable identity, classification, and reason. No deferred resource may enter the native command schedule; descendants of deferred groups remain deferred. Require exact-head cross-platform CI and artifact inspection. This is not permission to enable runtime execution or broaden the plugin trust boundary.
