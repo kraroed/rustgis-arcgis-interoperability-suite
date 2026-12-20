@@ -757,3 +757,6 @@ The pure per-map scheduler continues to reject executable standalone-table actio
 ## APRX cross-platform validation boundary — 2026-12-20
 
 The unified importer schedule/plan code at PR #5 head `063a5fe044514cc9cd203f6eac7db1` passed Windows, Linux, and macOS CI. All three produced artifacts whose package structure, manifest, entry safety, and platform binary formats were inspected; normalized non-binary contents match across platforms. Private PPKX fixtures remained unavailable to CI and their tests were skipped. This is not desktop installation, runtime import, data-content, project reconstruction, or visual-fidelity acceptance. PR #5 remains draft; next step is a fake-host transaction lifecycle with deterministic fault injection while actual host mutation stays disabled.
+## APRX fake-host boundary — 2026-12-20
+
+A test-only RustGIS v0.11.0 host command model is being added outside the plugin package. It models the published map-name, active-map inventory, layer/group ID, and map save/import response contracts with deterministic mutation faults. It is not production code and does not call or mutate a real RustGIS project. The next gate is a transaction lifecycle runner and comprehensive rollback/partial-commit tests; actual host mutation remains disabled.
