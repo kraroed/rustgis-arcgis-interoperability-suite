@@ -713,3 +713,7 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [ ] Verify the corrected code head with Windows/Linux/macOS CI; private fixture checkout remains a separate gate.
 - [ ] Review operation ranges for contiguous, non-overlapping boundaries and supported commands only.
 - [ ] Continue fake-host lifecycle/fault-injection design only after pure contract CI is green.
+
+- [x] Enforce contiguous, bounded per-map operation ranges that cover all planned commands exactly once; reject wrong-map, global, or unsupported commands within a transaction range.
+- [x] Add regression assertions that deferred standalone tables remain outside command operations and map ranges.
+- [ ] Verify exact latest PR #5 head with Windows/Linux/macOS CI and inspect artifact/private-fixture status.
