@@ -738,3 +738,10 @@ A deeper v0.11.0 source audit corrected the earlier limitation: `info.project` d
 
 
 The corrected group-name run `50576591251` completed successfully on Windows, macOS, and Linux at exact code head `9db0a7c16e42e4522d3c7bdf18ab4877d44364e9`. The initial test failure was test-only and did not indicate a production behavior defect.
+
+
+### Group-name verification acceptance — 2026-12-20
+
+Implementation code head `9db0a7c16e42e4522d3c7bdf18ab4877d44364e9` passed [Windows/macOS/Linux run 50576595301](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50576595301): 150 unified tests per OS (1 private fixture skipped), 62 preserved importer tests (1 warning), and 13 helper protocol tests (Windows 5 skips; macOS/Linux 2 each). All three artifacts were inspected: 20 safe entries each, 18 common non-binary files matched after line-ending normalization, manifest remained `files`-only, and platform binaries matched expected formats. Artifact hashes are recorded in importer `PROTOTYPE_STATUS.md`.
+
+The runner verifies group names before save and after import, including host trimming behavior. A deeper source audit found `info.project` provides enough component data to reconstruct RustGIS `Map::outline`; this corrects the earlier assumption that mixed order could not be verified. The status/design docs are refreshed at PR head `646a702774e712465ae339338f65a28baf057d20`; docs-inclusive CI is pending.
