@@ -995,7 +995,7 @@ Artifact IDs/hashes and test details are recorded in importer `PROTOTYPE_STATUS.
 - [ ] Add fake-host regressions for altered layer/group IDs, unexpected table additions/removals/changes during map import, and response loss after mutation.
 
 
-- [x] Docs-only status refresh at PR head `6899f2ef49bfdbeac2529e5331a1bf5b1ce9e075` was superseded by the next implementation commits; code head `c219bf8f7abeb61132df3eea0d7df2a0c8ac4d8e` is under exact-head CI in run 50574407321.
+- [x] Docs-only status refresh at PR head `6899f2ef49bfdbeac2529e5331a1bf5b1ce9e075` was superseded by the next implementation commits; code head `560b58821496a3624f2474855d90b1ba3d9736cf` is under exact-head CI in run 50574485636.
 
 
 ### Current map-import verification implementation — 2026-12-20
@@ -1005,4 +1005,8 @@ Artifact IDs/hashes and test details are recorded in importer `PROTOTYPE_STATUS.
 - [x] Runner checks standalone-table inventory after map import and after activation; it records unexpected additions, removals, or changes.
 - [x] Runner inspects full map/table inventory when `map.import` fails after a possible mutation or loses its response.
 - [x] Reject boolean group IDs and verify numeric group IDs against the actual staged inventory.
-- [ ] Add/confirm regressions for layer/group ID mismatch, project table changes during import, and response loss after import; then pass exact-head cross-platform CI and inspect artifacts.
+- [x] Add regressions for layer/group ID mismatch, project table addition/removal/change during import, and response loss after import.
+- [ ] Pass exact-head cross-platform CI for head `560b58821496a3624f2474855d90b1ba3d9736cf`, run 50574485636, and inspect artifacts.
+
+
+Current runner test method count: 52. Expected unified foundation count is 140, pending actual per-platform CI results.
