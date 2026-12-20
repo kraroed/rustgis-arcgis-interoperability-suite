@@ -684,8 +684,8 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [x] Upgrade the command schedule schema to v2 and expose per-map operation ranges and proposed commit/cleanup boundaries.
 - [x] Define partial-commit semantics: a later map failure does not imply rollback of earlier committed maps.
 - [x] Add synthetic regression tests for duplicate map display names and distinct transaction keys.
-- [ ] Verify the exact latest PR #5 head with cross-platform CI and inspect any failures.
-- [ ] Expand plan validation to reject duplicate or malformed transaction identities and confirm operation ranges exclude global table work.
+- [x] Verify the scheduler/plan code head `063a5fe` with exact-head Windows/Linux/macOS CI and inspect failures; see the 2026-12-20 artifact gate. (The newer fake-host test additions have a separate pending CI run.)
+- [x] Expand plan validation to reject malformed transaction identities and confirm operation ranges exclude global/deferred table work.
 - [ ] Build the fake-host command adapter with deterministic failure injection; real host mutation remains disabled.
 - [ ] Complete disposable-project and desktop append acceptance before enabling reconstruction.
 
@@ -696,8 +696,8 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [x] Remove table `layer.addData` operations from the pure command schedule.
 - [x] Keep deferred table references outside per-map executable operation ranges.
 - [x] Add regression assertions that table references remain visible in deferred inventory and generate no executable table operation.
-- [ ] Verify the new code head with Windows/Linux/macOS CI; do not claim success while pending.
-- [ ] Verify operation ranges are contiguous, non-overlapping, and contain only supported map operations.
+- [x] Verify the corrected scheduler code head `063a5fe` with Windows/Linux/macOS CI; see run `50557275481`. (Fake-host additions are tracked separately.)
+- [x] Verify operation ranges are contiguous, non-overlapping, and contain only supported map operations.
 - [ ] Build the fake-host adapter and deterministic fault-injection suite; real host mutation remains disabled.
 - [ ] Keep PR #5 draft until all required CI, artifact, desktop, and fidelity gates are independently accepted.
 
@@ -710,13 +710,13 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [x] Update fixture to explicit deferred table action/reason and rename stale deduplication test.
 - [x] Validate supplied transaction key against stable map key and reject conflicting scope/atomicity.
 - [x] Add regression tests for mismatched transaction key and atomic/wrong-scope metadata.
-- [ ] Verify the corrected code head with Windows/Linux/macOS CI; private fixture checkout remains a separate gate.
-- [ ] Review operation ranges for contiguous, non-overlapping boundaries and supported commands only.
-- [ ] Continue fake-host lifecycle/fault-injection design only after pure contract CI is green.
+- [x] Verify the corrected scheduler code head `063a5fe` with Windows/Linux/macOS CI; private fixture checkout remains a separate gate.
+- [x] Review operation ranges for contiguous, non-overlapping boundaries and supported commands only.
+- [x] Begin fake-host lifecycle/fault-injection design after pure contract CI passed; initial test-only host model is tracked in the 2026-12-20 section.
 
 - [x] Enforce contiguous, bounded per-map operation ranges that cover all planned commands exactly once; reject wrong-map, global, or unsupported commands within a transaction range.
 - [x] Add regression assertions that deferred standalone tables remain outside command operations and map ranges.
-- [ ] Verify exact latest PR #5 head with Windows/Linux/macOS CI and inspect artifact/private-fixture status.
+- [x] Verify scheduler/plan code head `063a5fe` with Windows/Linux/macOS CI and inspect artifacts/private-fixture status; newer fake-host tests have a separate pending run.
 
 
 ## APRX scheduler fixture CI follow-up — 2026-12-20
@@ -724,9 +724,9 @@ Inspect desktop acceptance remains passed for `Make_a_layout.ppkx` (113 resource
 - [x] Inspect exact PR #5 head `4de84649a3a30deb5e16ff33026dab984c6234f8` and run [50556859280](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50556859280).
 - [x] Diagnose Linux/macOS failure: second map in the scheduler test still used unsupported legacy `add_table`; scheduler correctly requires explicit deferral.
 - [x] Correct the remaining fixture entry to `defer_table_import` with reason `native_table_add_semantics_not_verified` in commit `5455cb64657b330a5e513b04b42a00d4b6932108`; do not weaken production validation.
-- [ ] Verify the new exact PR #5 head on Windows/Linux/macOS; inspect all job logs and artifact status.
+- [x] Verify scheduler/plan code head `063a5fe` on Windows/Linux/macOS and inspect all job logs and artifact status; newer fake-host tests have a separate pending run.
 - [ ] Obtain private-fixture checkout and run real PPKX tests; skipped tests are not passes.
-- [ ] Only after exact-head CI passes, inspect the Windows .rgplugin artifact before any new user installation request.
+- [x] Inspect all three platform `.rgplugin` artifacts after exact-head CI passed; installation/runtime acceptance remains separate.
 
 PR #5 remains draft. Standalone tables remain deferred, the scheduler remains non-executing, and native map reconstruction/desktop fidelity remain unaccepted.
 
