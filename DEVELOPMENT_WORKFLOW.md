@@ -847,3 +847,10 @@ The private fixture repository is confirmed private and lists `Make_a_layout.ppk
 ### Nested-group order disclosure in the read-only preview — 2026-12-20
 
 The importer now reports map-level `CIMMap.layers` semantics separately from nested `CIMGroupLayer.Layers` semantics in `preview-aprx-import-plan`. If groups are present, nested order is explicitly `unverified`, the current bottom-to-top interpretation is labelled provisional, and a limitation warns that nested-group order fidelity has not been established. If no group exists, nested ordering is `not_applicable`. The change is reporting-only; it does not alter planner ordering, enable execution, or substitute for real PPKX/Contents-pane comparison. Regression coverage includes flat and nested previews with privacy checks. Exact-head CI/artifact acceptance is pending.
+
+
+### Nested-group order preview — exact-head CI and artifact verification — 2026-12-20
+
+Unified ArcGIS Import PR #5 implementation head `ba850c13e8f751a53e2534af690a0af96dd3e042` passed exact-head PR CI [50654532148](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50654532148) on Windows, macOS, and Linux. All three artifacts were downloaded and inspected: Windows `17377403653`, Linux `17376858929`, and macOS `17378085144`. Each outer/inner ZIP passed integrity checks; each package has 20 entries and 15 Python files that parse; the manifests match, require RustGIS 0.11.0, retain process ABI 1 and files-only permissions, and expose the same three non-mutating commands. The 18 common non-binary entries match after CRLF/LF normalization. Hashes are recorded in importer `PROTOTYPE_STATUS.md`.
+
+The private fixture checkout step was skipped on all platforms because `ARCGIS_FIXTURES_TOKEN` is unavailable. The read-only preview now labels nested group-array direction unverified and its current interpretation provisional; this warning does not resolve the direction. The next gate is a real serialized nested-group sequence compared with a known original Contents-pane order. Keep PR #5 draft, execution disabled, and permissions files-only.
