@@ -914,7 +914,7 @@ This remains test-only. The 90-second deadline and 15-second cleanup reserve are
 - [x] Add the selected layer's workspace-byte upper bound / calibrated throughput to each `layer.addData` request's guard.
 - [x] Check actual elapsed command time after a successful host response and distinguish a started overrun from a pre-call refusal.
 - [x] Treat cleanup reserve as a shared pool consumed by rollback/restoration calls; reject cleanup commands that exceed the remaining pool or wall-clock deadline.
-- [x] Require a conservative minimum reserve for six `info.project`, two `map.activate`, and one `map.remove` upper bounds.
+- [x] Require a conservative minimum reserve for six `info.project`, two `map.activate`, one `map.remove`, and one temporary-file cleanup upper bound.
 - [x] Test deadline exhaustion between requests, cleanup-pool exhaustion, command upper-bound overrun, and insufficient reserve.
 - [x] Correct the fake runner's success-path `info.project` call estimate to `existing_map_count + 8 * transaction_count + 5`.
 - [ ] Exact-head Windows/Linux/macOS CI for this deadline integration and all workspace inventory tests.
