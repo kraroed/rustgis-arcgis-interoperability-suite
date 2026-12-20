@@ -1059,7 +1059,7 @@ Current APRX test modules at accepted mixed-outline code head: transaction runne
 
 
 - [x] Exact-head mixed-outline code CI passed at importer head `10c9177025c3f63250f4ca66b8d17a19a9487894`: PR run 50578356998 and push run 50578353994 passed on Windows/macOS/Linux; all three PR artifacts were inspected and their hashes/package parity recorded in `PROTOTYPE_STATUS.md`.
-- [ ] Docs-inclusive CI after the latest README/status/design refresh at importer head `767680b157f734a2b950b1441447fe1cdab87d1c`: push run 50578767571 is in progress; PR run 50578773693 is queued.
+- [x] Docs-inclusive CI after the latest README/status/design refresh at importer head `767680b157f734a2b950b1441447fe1cdab87d1c`: push run 50578767571 and PR run 50578773693 both passed on Windows/macOS/Linux; Markdown path-filter coverage is confirmed.
 
 
 - [x] Verify actual `Map::outline` tree against the expected schedule tree after staging and after import; expected sibling order is descending `order_path` (top-first), while layer additions remain ascending (CIM bottom-to-top) because RustGIS inserts each new layer on top.
