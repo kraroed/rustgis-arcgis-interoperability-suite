@@ -625,3 +625,20 @@ Exact code head `d604cf7bb0e8c54e7bce859f5725550a2750604a` passed Windows/macOS/
 The current GitHub Releases listing for `opengeos/RustGIS` still identifies `v0.11.0` (published 2026-12-14; tag commit `277d8b3f0a659a79931e0eb1a58276c92b3691a7`) as the latest published release. Current upstream `main` has advanced to `bb5df31ecaf8a62400de52f9fed3a29a1a2d7426` (2026-12-20); its latest commit concerns QGIS style export and does not establish a new RustGIS release or alter this plugin's target baseline.
 
 Relevant current-main source was rechecked at this head: `crates/data/src/package.rs` (blob `a75534373370f2f4c6fc25d848e60b358fded22c`), `crates/engine/src/cmd/packages.rs` (blob `a2961dfda6968d00bb4f9cbe70f0a7bc1f8af915`), `crates/data/src/filegdb.rs` (blob `1c5ec4a69c714cfa1995851656a7e45b374e6dd4`), and `docs/plugins.md` (blob `67ff814e01de5886fba7df94d879e5012d6a7d31`). The current source continues to describe native, bounded ArcGIS package unpacking and Add Data selection by contained dataset path, and FileGDB catalog listing of feature classes, tables, and raster dataset names (up to its documented limit). It does not make those unreleased current-main changes part of the v0.11.0 runtime contract. The published v0.11.0 compatibility conclusion remains unchanged; no current-main build was installed or exercised in this refresh.
+### RustGIS release and plugin-contract refresh — 2026-12-20
+
+The current GitHub Releases listing for `opengeos/RustGIS` still identifies **v0.11.0**, published 2026-12-14 at tag commit `277d8b3f0a659a79931e0eb1a58276c92b3691a7`, as the latest published release. Current upstream `main` is `35ae86ec7eb1aaedb84649d9cb84986462b4863e` (2026-12-20). Its latest commit is a georeferencing UI change; it is unreleased and is not the plugin compatibility baseline.
+
+Relevant source comparison:
+- `crates/plugins/src/lib.rs` is blob `451ba1e3c8943ee2c9e9699eef7353e91bff3d8c` at both v0.11.0 and current main.
+- `crates/plugins/src/process.rs` is blob `9bb27da4a6014cce99ebd6e5e770b2b97a14a98d` at both v0.11.0 and current main. It continues to define the process-plugin ABI behavior, including the 120-second command timeout and 3-second exit grace.
+- `crates/plugins/src/manifest.rs` changed from v0.11.0 blob `9fde0f3d2ea159dfcebe1ee0dce4a8891431dc41` to main blob `b7c3acf080311f1d4bde489f039bcbbd5148927a`; the inspected `Permission` enum remains `edit`, `files`, and `network`, with `files` defined for user-named file reads/writes and `edit` for project changes/layer addition.
+- Plugin documentation changed from `777a322ba0f09eec27614452a1180f4b8a0a8a06` at v0.11.0 to `67ff814e01de5886fba7df94d879e5012d6a7d31` on main; the process-plugin not-sandboxed warning remains.
+
+The current importer artifact manifests were independently inspected and still declare ABI 1, minimum RustGIS 0.11.0, process runtime, and only the `files` permission. No reason was found to change the supported v0.11.0 baseline or introduce host mutation for this read-only preview. No current-main build was installed or exercised.
+
+### Documentation-head CI and package evidence — 2026-12-20
+
+Importer PR #5 documentation head `85e1e85fa3200df362a1ecd2d2d98c3359108d0f` passed exact-head PR CI [50676594795](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50676594795) on Windows, Linux, and macOS. All three platform artifacts were inspected; each contains 20 entries and 15 parseable Python files, with ABI 1, RustGIS 0.11.0 minimum, process runtime, files-only permissions, and three non-mutating commands. Shared non-binary package files match across platforms after line-ending normalization. The private real-PPKX test was skipped on every platform because the fixture Actions secret is unavailable.
+
+This CI/package result does not establish the serialized nested-group array direction or live RustGIS behavior. Preserve the ordering limitation and keep project reconstruction/host mutation disabled until the separate real-PPKX and user-acceptance gates are satisfied.

@@ -1167,3 +1167,14 @@ CI run [50654532148](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 
 
 - [x] Refresh the latest published RustGIS release and current upstream source head: v0.11.0 remains the latest published release; current main `bb5df31ecaf8a62400de52f9fed3a29a1a2d7426` was reviewed for package, Add Data, FileGDB catalog, and plugin contracts. Exact source blob SHAs and unchanged compatibility conclusion are recorded in `NATIVE_CAPABILITY_AUDIT.md`.
+### Latest documentation-inclusive APRX preview CI and artifacts — 2026-12-20
+
+- [x] Confirmed PR #5 remains open, draft, and unmerged at documentation head `85e1e85fa3200df362a1ecd2d2d98c3359108d0f`; implementation head remains `ba850c13e8f751a53e2534af690a0af96dd3e042`.
+- [x] Exact-head PR CI [50676594795](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50676594795) passed Windows, Linux, and macOS.
+- [x] Each platform ran 184 unified foundation tests (183 passed, one private real-PPKX test skipped); style converter 5 passed, layout converter 4 passed, helper protocol 13 tests with expected platform-specific skips.
+- [x] Downloaded and inspected Linux artifact `17386566309`, Windows artifact `17386057828`, and macOS artifact `17385929271`: outer/inner ZIP integrity passed; each plugin has 20 unique entries and 15 parseable Python files; ABI 1, RustGIS 0.11.0 minimum, process runtime, files-only permissions, and the same three non-mutating commands verified; 18 common non-binary files match after line-ending normalization. Hashes are in importer `PROTOTYPE_STATUS.md`.
+- [x] Rechecked published RustGIS releases: v0.11.0 (2026-12-14, tag commit `277d8b3f0a659a79931e0eb1a58276c92b3691a7`) remains the latest published release. Current upstream main is `35ae86ec7eb1aaedb84649d9cb84986462b4863e`; relevant process-plugin and permission contracts remain compatible with the v0.11.0 target.
+- [ ] Obtain representative real PPKX evidence for the serialized `CIMGroupLayer.Layers` sequence and compare it with a known original Contents-pane order. The private fixture test was skipped because `ARCGIS_FIXTURES_TOKEN` is not configured; do not infer nested direction from “ordered”.
+- [ ] Keep live RustGIS Desktop testing, native project reconstruction, real-world conversion, and visual/fidelity acceptance separate. PR #5 remains draft, execution disabled, and manifest files-only.
+
+This documentation-head CI and artifact check does not close the real-fixture ordering gate.
