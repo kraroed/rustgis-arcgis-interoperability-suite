@@ -758,3 +758,6 @@ Notes: artifacts passed archive/package inspection, not RustGIS installation or 
 - [x] Confirm published RustGIS process-plugin contract requires `edit` for project-changing commands and adding layers.
 - [ ] Before implementing native reconstruction, review and approve the manifest permission increase to `files` + `edit`, with explicit user-facing append-only explanation.
 - [ ] Do not enable host mutations until fake-host lifecycle/fault-injection and disposable-project acceptance gates pass.
+### Current fake-host contract test CI — 2026-12-20
+
+PR #5 head `02784f4903a60902b4f49a0ac723fe276b44a0f6` is being checked in [run 50558435902](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50558435902). Windows, Linux, and macOS jobs are active in the preserved style-converter build stage; the new 11-test fake-host contract suite has not yet been reached. No artifacts are available. Private PPKX checkout is still unavailable to Actions and remains skipped. Do not mark this new test-only model as CI-verified until this exact-head run completes.
