@@ -995,4 +995,4 @@ Artifact IDs/hashes and test details are recorded in importer `PROTOTYPE_STATUS.
 - [ ] Add fake-host regressions for altered layer/group IDs, unexpected table additions/removals/changes during map import, and response loss after mutation.
 
 
-- [ ] Exact-head CI after status-document refresh at importer PR head `6899f2ef49bfdbeac2529e5331a1bf5b1ce9e075`; this is documentation-only on top of the validated code head, but reconcile its workflow run before continuing.
+- [ ] Exact-head CI after status-document refresh at importer PR head `6899f2ef49bfdbeac2529e5331a1bf5b1ce9e075`, run 50574073157; this is documentation-only on top of the validated code head, but reconcile its workflow run before continuing.
