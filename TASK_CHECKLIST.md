@@ -1164,3 +1164,6 @@ A 2026-12-20 review of the current Esri ArcGIS Pro 3.7 API and CIM v3 schema con
 - [ ] Keep live project reconstruction, native host execution, and visual/fidelity acceptance separate; PR #5 remains draft, execution disabled, and manifest files-only.
 
 CI run [50654532148](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50654532148) passed all three platform jobs, but each skipped private fixture checkout because the required token is not configured. Artifact inspection is automated packaging evidence, not real-fixture or Desktop acceptance.
+
+
+- [x] Refresh the latest published RustGIS release and current upstream source head: v0.11.0 remains the latest published release; current main `bb5df31ecaf8a62400de52f9fed3a29a1a2d7426` was reviewed for package, Add Data, FileGDB catalog, and plugin contracts. Exact source blob SHAs and unchanged compatibility conclusion are recorded in `NATIVE_CAPABILITY_AUDIT.md`.
