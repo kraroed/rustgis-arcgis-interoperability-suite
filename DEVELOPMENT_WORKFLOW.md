@@ -602,3 +602,7 @@ The execution-budget estimator and pre-mutation fake-host guard passed exact-hea
 ### APRX workspace-byte upper bound — 2026-12-19
 
 The test-only estimator now derives conservative per-layer input bounds from the full matched FileGDB workspace size in the package file inventory. This deliberately overcounts when several selected layers share one workspace; it is not a per-dataset measurement. The fake-host runner derives the mapping before its read-only map-count call and rejects unsafe/missing inventory. Six mapping tests and two runner integration tests were added; exact-head cross-platform CI is pending. The per-call deadline guard and real desktop calibration remain open.
+
+### APRX per-request deadline guard — 2026-12-19
+
+The test-only transaction runner now guards every fake-host request with a monotonic deadline, calibrated per-command upper bounds, and a workspace-byte throughput allowance for layer additions. Normal calls preserve a shared cleanup pool; rollback/restoration calls consume it. The model rejects undersized cleanup reserves and detects commands that exceed their measured upper bounds after dispatch. Tests cover refusal between operations and cleanup reserve exhaustion. Exact-head cross-platform CI is pending; actual disposable-project calibration remains required before any runtime execution. Do not enable project mutation or expand permissions.
