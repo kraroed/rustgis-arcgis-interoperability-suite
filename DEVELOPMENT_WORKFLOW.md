@@ -590,3 +590,7 @@ The desktop process-plugin command is capped at 120 seconds even if a longer tim
 ### APRX execution-budget prototype — 2026-12-19
 
 The importer now has a test-only execution-budget estimator and monotonic deadline guard. The model requires measured command upper bounds and defensible per-layer byte estimates; missing values fail closed. It accounts for existing-map snapshots, per-map lifecycle host calls, data-add throughput, and temporary cleanup. Eleven focused tests passed locally. Exact-head cross-platform CI remains pending. The helper is not packaged or connected to a real RustGIS host. Next gates are CI, fake-host proof of pre-mutation refusal, and approved disposable-desktop calibration. Do not infer measured performance from the proposed 90-second deadline/15-second cleanup reserve, and do not enable host mutation or add `edit` permission.
+
+### APRX budget preflight integration — 2026-12-19
+
+The fake-host lifecycle runner now optionally checks the conservative workload estimate after one read-only map inventory request and before map activation or any project mutation. Regression tests cover over-budget refusal and missing source-size refusal with unchanged project snapshots, plus the within-budget path. Exact-head cross-platform CI remains pending. The per-call deadline guard still needs integration around fake-host requests. Do not treat proposed 90s/15s values as measured performance or enable real host mutation.
