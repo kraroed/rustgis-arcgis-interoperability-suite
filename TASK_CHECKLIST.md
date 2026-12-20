@@ -1031,3 +1031,12 @@ Current runner test method count: 52. Expected unified foundation count is 141, 
 
 
 - [ ] Exact-head CI after status/design security-document refresh at importer PR head `9d60500c0e703c8390ad21a926fd5890fa571c48`, run 50575620613.
+
+
+### Group structure verification — implementation in progress
+
+- [x] Source audit confirms `group.add` sets direct layer children and parent, `group.setParent` updates parent, and `info.project` reports group `id`, `layers`, and `parent`.
+- [x] Runner derives expected parent/direct-child relationships from the schedule and checks them before save and after import.
+- [x] Fail-closed regressions cover staging and imported group parent/membership mismatch and boolean parent IDs.
+- [ ] Exact-head CI for importer head `b5a192fe1109ce43c88b784af32aeacc89656e35`, run 50575894395; inspect all platform jobs and artifacts.
+- [ ] Keep mixed layer/group outline order and sibling placement explicitly unverified; `info.project` does not expose enough ordering detail to assert it.
