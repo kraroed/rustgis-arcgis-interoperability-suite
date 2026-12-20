@@ -475,3 +475,24 @@ Source references:
 - [RustGIS v0.11.0 map import implementation](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/items.rs#L565-L708)
 - [RustGIS v0.11.0 project inventory tables](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/project.rs#L1520-L1538)
 - [RustGIS v0.11.0 sample map and layer identity renewal](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/sample.rs#L270-L278)
+
+
+## RustGIS v0.11.0 process-plugin trust and edit-permission boundary — 2026-12-20
+
+Important security qualification for this importer:
+
+- RustGIS documents `runtime: "process"` plugins as programs running on the user's computer and explicitly says they are **not sandboxed**. The manifest's `files`-only declaration is not an OS-level filesystem sandbox and must not be described as one. The process plugin can use ordinary operating-system file APIs; it must be treated as trusted executable code.
+- `map.save` is registered with `.view()` and `Effect::Files`: `.view()` sets `mutates = false`, so this command can be used under the current `files` permission without taking an automatic project-edit transaction.
+- `map.import` is registered with `Effect::Files` but does not call `.view()`. `CommandSpec::new` defaults to `mutates = true`; policy adds `Effect::Edits` to every mutating command. A plugin therefore needs `edit` permission to invoke `map.import`.
+- `PluginCommand::mutates()` is determined by whether the plugin manifest has `Permission::Edit`; enabling `edit` is a broad trust/transaction change for the plugin, not a narrowly scoped permission for one importer operation. The enclosing plugin command receives the host's guarded project-edit transaction.
+- `table.remove` is also mutating and requires `edit`.
+
+Consequences: the current `files`-only manifest intentionally cannot run the real `map.import`/table-cleanup transaction. The fake-host runner is not a live host adapter. Do not add `edit` permission until the user explicitly approves the broader process-plugin trust boundary, the exact command plan is audited, and disposable RustGIS Desktop acceptance is available. Do not claim the process plugin is sandboxed or that `files`-only confines its operating-system file access.
+
+Source references:
+- [RustGIS plugin runtime security description](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/plugins/src/lib.rs#L1-L18)
+- [RustGIS `map.save` and `map.import` declarations](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/items.rs#L68-L80)
+- [RustGIS command constructor defaults to mutating](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/lib.rs#L190-L210)
+- [RustGIS `.view()` disables automatic project mutation](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/lib.rs#L293-L301)
+- [RustGIS mutating commands gain the Edits effect](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/policy/effects.rs#L64-L75)
+- [RustGIS plugin edit-permission transaction flag](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/plugins/src/lib.rs#L400-L405)
