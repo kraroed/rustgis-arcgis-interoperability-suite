@@ -1083,7 +1083,7 @@ Current APRX test modules at accepted mixed-outline code head: transaction runne
 - [x] Preserve files-only permissions, `execution_enabled=false`, and draft PR status; no live host mutation is authorized.
 - [ ] Configure `ARCGIS_FIXTURES_TOKEN` with read-only access to private repository `kraroed/rustgis-arcgis-test-fixtures`, rerun CI, and verify the real PPKX inspection test executes rather than skips.
 - [ ] Validate nested `CIMGroupLayer.Layers` ordering against representative real PPKX data; public documentation only guarantees an ordered collection.
-- [ ] Docs/workflow hardening head `a5ce65529e57764705cec814e412998c1938359d` is awaiting exact-head push run 50641230742 and PR run 50641234780. Do not treat this docs/workflow refresh as accepted until both complete.
+- [x] Docs/workflow hardening head `a5ce65529e57764705cec814e412998c1938359d` passed exact-head push run [50641230742](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50641230742) and PR run [50641234780](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50641234780) on Windows/macOS/Linux. All three PR artifacts were downloaded and inspected; IDs `17371809325` (Windows), `17372421147` (Linux), and `17372063566` (macOS). Each is a valid 20-entry `.rgplugin`, contains the required APRX modules, retains `files`-only permissions, and has correct platform binaries; all 18 common non-binary entries match after CRLF/LF normalization. Hashes are recorded in the importer artifact table below and PR #5 remains draft.
 
 ### Next task — deterministic process-termination fault matrix
 
