@@ -729,7 +729,7 @@ The runner verifies group parent IDs, direct child layer membership, and group n
 
 ### Group-name verification — exact-head acceptance
 
-The runner verifies expected group names against `info.project` before save and after import. Expected names use RustGIS v0.11.0 `group.add` trimming behavior; the fake host mirrors non-empty text validation and whitespace trimming. Regressions cover stage/import name corruption and whitespace normalization. Corrected code head `9db0a7c16e42e4522d3c7bdf18ab4877d44364e9` passed exact-head Windows/macOS/Linux CI [run 50576595301](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50576591251); the 61-method runner module and 25-method budget module are included in the 150-test unified suite.
+The runner verifies expected group names against `info.project` before save and after import. Expected names use RustGIS v0.11.0 `group.add` trimming behavior; the fake host mirrors non-empty text validation and whitespace trimming. Regressions cover stage/import name corruption and whitespace normalization. Corrected code head `9db0a7c16e42e4522d3c7bdf18ab4877d44364e9` passed exact-head Windows/macOS/Linux CI [run 50576595301](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50576595301); the 61-method runner module and 25-method budget module are included in the 150-test unified suite.
 
 
 ### Mixed layer/group outline reconstruction — next implementation
@@ -745,3 +745,14 @@ The corrected group-name run `50576591251` completed successfully on Windows, ma
 Implementation code head `9db0a7c16e42e4522d3c7bdf18ab4877d44364e9` passed [Windows/macOS/Linux run 50576595301](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50576595301): 150 unified tests per OS (1 private fixture skipped), 62 preserved importer tests (1 warning), and 13 helper protocol tests (Windows 5 skips; macOS/Linux 2 each). All three artifacts were inspected: 20 safe entries each, 18 common non-binary files matched after line-ending normalization, manifest remained `files`-only, and platform binaries matched expected formats. Artifact hashes are recorded in importer `PROTOTYPE_STATUS.md`.
 
 The runner verifies group names before save and after import, including host trimming behavior. A deeper source audit found `info.project` provides enough component data to reconstruct RustGIS `Map::outline`; this corrects the earlier assumption that mixed order could not be verified. The status/design docs are refreshed at PR head `646a702774e712465ae339338f65a28baf057d20`; docs-inclusive CI [50576941258](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50576941258) is queued.
+
+
+### APRX mixed-outline direction audit — 2026-12-20
+
+The live importer branch has advanced through empty-group plan validation and a shared map-local layer/group ID allocator; the current head at this refresh is `a38a9bd5ca3b34742b2211b78fa7ed177f0e3af6`. Its exact-head push and PR CI runs are 50577261200 and 50577265297 and were still running at this documentation update. Do not treat these changes as accepted until both runs and artifacts are inspected.
+
+A source-level ordering check exposed another required normalization step. RustGIS `Map::outline` is top-first, and `layer.addData` delegates to `Map::add_dataset`, which inserts a new layer at the top of the map layer vector. The fake host still needs to model this prepend behavior. Esri documents `CIMMap` as an ordered layer list where each layer draws on top of preceding layers, and `CIMGroupLayer` as an ordered collection; the parser currently stores serialized array positions directly in `order_path`. Do not assume those raw paths already have RustGIS's top-first direction.
+
+Before implementing the outline comparator, establish and document the direction of both map-level and nested group child arrays, normalize them to RustGIS top-first order, and only then derive group anchors and empty-group placement rules. Test loose layers and nested groups independently. Keep the fake host strictly test-only and keep PR #5 draft, `files`-only, and without live mutation.
+
+Source references: [Esri CIMMap](https://pro.arcgis.com/en/pro-app/3.5/sdk/api-reference/topic2824.html), [Esri CIMGroupLayer](https://pro.arcgis.com/en/pro-app/3.5/sdk/api-reference/topic1991.html), [RustGIS Map::outline](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3277-L3312), [RustGIS layer insertion](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L3763-L3767), and [RustGIS add_dataset](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/map/src/lib.rs#L4045-L4050).
