@@ -1119,5 +1119,13 @@ The importer documentation refresh at head `68afcc3321f871eb9562ccd00945eb65748a
 - [ ] Configure `ARCGIS_FIXTURES_TOKEN` with read-only access to the private fixture repository and run the real PPKX inspection test.
 - [ ] Validate nested `CIMGroupLayer.Layers` direction against representative real PPKX evidence; keep the assumption unverified until then.
 
-The importer documentation refresh at head `68123f79bcabb9a9dc5f5e48a713da23a31dc556` passed docs-inclusive push CI [50645527833](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50645527833) on Windows/macOS/Linux. Docs-inclusive PR CI [50645532979](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50645532979) passed Windows/Linux; its macOS job remains queued. The `**/*.md` path filter is confirmed.
+The importer documentation refresh at head `68123f79bcabb9a9dc5f5e48a713da23a31dc556` passed docs-inclusive push CI [50645527833](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50645527833) on Windows/macOS/Linux. Docs-inclusive PR CI [50645532979](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50645532979) passed Windows/Linux/macOS; all three jobs completed successfully. The `**/*.md` path filter is confirmed.
 
+
+
+The PR artifacts from docs-inclusive run 50645532979 were subsequently downloaded and inspected: Windows `17374007177`, Linux `17373882615`, and macOS `17374302149`. All three outer/inner ZIPs passed integrity checks; each package has 20 unique safe entries, 15 compiling Python files, required APRX reader/graph/planner/executor modules, RustGIS 0.11.0 minimum, process runtime, and files-only permissions. The 18 common non-binary files match after CRLF/LF normalization. See importer `PROTOTYPE_STATUS.md` for hashes.
+
+- [x] User-reported RustGIS desktop read-only `Verify Extracted Project Data` smoke test against an extracted PPKX returned `status=verified`, two readable APRX projects, and two FileGDB workspaces catalog-read in the first 64-workspace batch. This does not verify nested group ordering or project reconstruction.
+- [ ] Configure `ARCGIS_FIXTURES_TOKEN` with read-only access to the private fixture repository and rerun CI so the private real-PPKX test executes rather than skips.
+- [ ] Validate nested `CIMGroupLayer.Layers` direction against representative real PPKX evidence; keep the assumption unverified until then.
+- [ ] Live project reconstruction and visual/fidelity acceptance remain separate future gates.
