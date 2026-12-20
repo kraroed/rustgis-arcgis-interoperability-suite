@@ -674,4 +674,4 @@ All three artifacts were downloaded and inspected:
 
 All packages contain 20 safe unique entries, no symlinks/path traversal/case collisions/development files, and 18 common non-binary members that match after CRLF/LF normalization. Manifest metadata is consistent: process runtime, ABI 1, RustGIS 0.11.0 minimum, `files`-only permission, and no live APRX execution command. Platform binaries are Linux ELF64 x86-64, macOS Mach-O arm64, and Windows PE32+ x86-64.
 
-The importer status-document update is now at PR head `6899f2ef49bfdbeac2529e5331a1bf5b1ce9e075`; a new docs-inclusive exact-head CI run is pending. The implementation code itself is unchanged from the fully validated code head above. Keep PR #5 draft.
+The importer status-document update is now at PR head `6899f2ef49bfdbeac2529e5331a1bf5b1ce9e075`; docs-inclusive exact-head CI run [50574073157](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50574073157) is running. The implementation code itself is unchanged from the fully validated code head above. Keep PR #5 draft.
