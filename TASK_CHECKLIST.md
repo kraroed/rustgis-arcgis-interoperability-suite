@@ -1038,5 +1038,10 @@ Current runner test method count: 52. Expected unified foundation count is 141, 
 - [x] Source audit confirms `group.add` sets direct layer children and parent, `group.setParent` updates parent, and `info.project` reports group `id`, `layers`, and `parent`.
 - [x] Runner derives expected parent/direct-child relationships from the schedule and checks them before save and after import.
 - [x] Fail-closed regressions cover staging and imported group parent/membership mismatch and boolean parent IDs.
-- [ ] Exact-head CI for importer head `b5a192fe1109ce43c88b784af32aeacc89656e35`, run 50575894395; inspect all platform jobs and artifacts.
+- [x] Implementation code head `b5a192fe1109ce43c88b784af32aeacc89656e35` passed exact-head Windows/Linux/macOS CI in run 50575894395; 147 unified tests passed per platform (1 private-fixture skip), 62 package-importer tests passed with one warning, and all three artifacts were inspected.
 - [ ] Keep mixed layer/group outline order and sibling placement explicitly unverified; `info.project` does not expose enough ordering detail to assert it.
+
+
+- [ ] Exact-head CI after group-structure status/design documentation refresh at PR head `87b650f20d5c5cacb75377e7594996f6fc3501a3`; reconcile the docs-inclusive run.
+- [ ] Verify expected group names against `info.project` after staging and import.
+- [ ] Investigate whether any published RustGIS v0.11.0 query exposes mixed layer/group outline order; if not, retain sibling/drawing order as an explicit fidelity limitation.
