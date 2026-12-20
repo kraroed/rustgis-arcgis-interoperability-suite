@@ -658,3 +658,20 @@ Current exact-head run [50573632648](https://github.com/kraroed/rustgis-arcgis-i
 ### Next source-audited transaction step — map import identity
 
 RustGIS v0.11.0 `map.import` adds only map objects: when reading a project/package it takes `project.maps`, not `project.tables`; it renews the map instance ID but does not renew contained layer IDs. The runner currently checks imported layer/group counts only. Next, strengthen post-import verification to exact layer/group ID sets and an unchanged project-global table inventory, including the failed/response-lost import path. Unexpected table changes during map import must be reported as imported/unverified, not guessed away.
+
+
+### Exact-ID table cleanup CI and artifact acceptance — 2026-12-20
+
+Implementation code head `c3ef677ef006deae192ebdab179edd42b25f96e1` passed all three OS jobs in [run 50573632648](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50573632648):
+- Unified plugin foundation: 132 passed per OS, 1 private PPKX fixture skipped.
+- Preserved package importer: 62 passed per OS, 1 warning.
+- Helper protocol: 13 tests per OS (Windows 5 platform skips; macOS/Linux 2 each).
+
+All three artifacts were downloaded and inspected:
+- Linux artifact 17344816163: outer SHA-256 `f3fd7dd3c3d2ca8b0601b1821d4973c7e536db60869ccffd7614f63e6e7874ed`; inner plugin `e37a3f908baecf2ceecafa582d659f717ab620574f483640aaecc9b9561531a1`.
+- macOS artifact 17344786045: outer SHA-256 `8e12ae42cf0f96b3db43a68fc220774ad417b093cf72897397ca2424672b927b`; inner plugin `ecef00e60d90280b2bcdbd199dbeb17f46526340e619f7aea7399233aa597279`.
+- Windows artifact 17343888875: outer SHA-256 `848c58fe8b7be499026d0b010f8edda0a7a7e28d64d6e70374c994d53609883d`; inner plugin `8b497404aceab60a478a54352c1ec6f2a8de53e679680ef89a465e82d0c62d8f`.
+
+All packages contain 20 safe unique entries, no symlinks/path traversal/case collisions/development files, and 18 common non-binary members that match after CRLF/LF normalization. Manifest metadata is consistent: process runtime, ABI 1, RustGIS 0.11.0 minimum, `files`-only permission, and no live APRX execution command. Platform binaries are Linux ELF64 x86-64, macOS Mach-O arm64, and Windows PE32+ x86-64.
+
+The importer status-document update is now at PR head `6899f2ef49bfdbeac2529e5331a1bf5b1ce9e075`; a new docs-inclusive exact-head CI run is pending. The implementation code itself is unchanged from the fully validated code head above. Keep PR #5 draft.
