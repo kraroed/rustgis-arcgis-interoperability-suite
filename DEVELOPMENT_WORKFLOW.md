@@ -598,3 +598,7 @@ The fake-host lifecycle runner now optionally checks the conservative workload e
 ### APRX budget prototype exact-head validation — 2026-12-19
 
 The execution-budget estimator and pre-mutation fake-host guard passed exact-head Windows/Linux/macOS CI in run 50563622046. The unified suite ran 106 tests per platform (one private PPKX fixture test skipped); all three packages passed archive/manifest/path-safety and cross-platform content inspection. The next work is per-call deadline integration, a defensible workspace-size upper-bound derivation (native `info.fileLayers` supplies names/count only), and real disposable-project calibration. Keep host mutation disabled and permissions unchanged.
+
+### APRX workspace-byte upper bound — 2026-12-19
+
+The test-only estimator now derives conservative per-layer input bounds from the full matched FileGDB workspace size in the package file inventory. This deliberately overcounts when several selected layers share one workspace; it is not a per-dataset measurement. The fake-host runner derives the mapping before its read-only map-count call and rejects unsafe/missing inventory. Six mapping tests and two runner integration tests were added; exact-head cross-platform CI is pending. The per-call deadline guard and real desktop calibration remain open.
