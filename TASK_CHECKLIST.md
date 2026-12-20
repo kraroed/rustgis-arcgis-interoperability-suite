@@ -1107,4 +1107,4 @@ Current APRX test modules at group-depth/order-path code head `b317d87fb2f5e2620
 - [ ] Validate nested `CIMGroupLayer.Layers` direction against representative real PPKX evidence; public docs guarantee an ordered collection but do not specify direction.
 - [ ] Add explicit duplicate/missing stable-identity outline regressions and keep live Desktop behavior unverified.
 
-The importer documentation refresh is at head `68afcc3321f871eb9562ccd00945eb65748a3fe7`; its docs-inclusive push/PR CI is pending.
+The importer documentation refresh at head `68afcc3321f871eb9562ccd00945eb65748a3fe7` passed docs-inclusive push CI [50644348355](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50644348355) and PR CI [50644353193](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50644353193) on Windows/macOS/Linux. The `**/*.md` workflow path filter is confirmed.
