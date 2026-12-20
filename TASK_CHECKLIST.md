@@ -869,3 +869,14 @@ The fake recovery model is not filesystem or desktop validation. The manifest re
 - [ ] Keep execution disabled, manifest `files`-only, and PR #5 draft. Separate `edit` permission and desktop-mutation approvals remain mandatory.
 
 This is test-only planning support, not runtime deadline enforcement, real-host timing, or desktop performance acceptance. The RustGIS v0.11.0 desktop command cap remains 120 seconds.
+
+### APRX budget gate — fake-host pre-mutation integration — 2026-12-19
+
+- [x] Integrate `require_schedule_budget` into the test-only transaction runner as an optional preflight.
+- [x] Use only one read-only `info.project` request to obtain the current map count before estimating; do not activate maps or mutate project state before refusal.
+- [x] Add three lifecycle regressions: over-budget refusal leaves the project snapshot unchanged; missing source-size data leaves it unchanged; a within-budget plan proceeds and returns the estimate.
+- [ ] Exact-head Windows/Linux/macOS CI for the budget model and runner integration.
+- [ ] Wire the monotonic deadline guard around each fake-host command, reserving time for cleanup; test a deadline reached between operations.
+- [ ] Keep production execution disabled until measured calibration and the separate permission/desktop approval gates are satisfied.
+
+The budget model remains test-only. The 90-second internal deadline and 15-second cleanup reserve are proposals, not measured timings. The real RustGIS desktop cap remains 120 seconds.
