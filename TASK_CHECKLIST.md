@@ -1042,6 +1042,10 @@ Current runner test method count: 52. Expected unified foundation count is 141, 
 - [ ] Keep mixed layer/group outline order and sibling placement explicitly unverified; `info.project` does not expose enough ordering detail to assert it.
 
 
-- [ ] Exact-head CI after group-structure status/design documentation refresh at PR head `87b650f20d5c5cacb75377e7594996f6fc3501a3`, run 50576239468; reconcile the docs-inclusive run.
-- [ ] Verify expected group names against `info.project` after staging and import.
+- [ ] Docs-inclusive run for the previous group-structure head was superseded by the group-name implementation at head `79bac994272b79c70620e89b26b2e16f1adcc314`, run 50576393099.
+- [x] Verify expected group names against `info.project` after staging and import; fake host mirrors RustGIS name trimming.
 - [ ] Investigate whether any published RustGIS v0.11.0 query exposes mixed layer/group outline order; if not, retain sibling/drawing order as an explicit fidelity limitation.
+- [ ] Exact-head CI for group-name verification at importer head `79bac994272b79c70620e89b26b2e16f1adcc314`, run 50576393099; inspect all jobs and artifacts.
+
+
+Current runner test method count: 61; execution-budget test method count: 25; expected unified foundation count: 150 pending exact-head CI.
