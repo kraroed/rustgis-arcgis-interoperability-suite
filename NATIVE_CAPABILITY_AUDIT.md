@@ -496,3 +496,18 @@ Source references:
 - [RustGIS `.view()` disables automatic project mutation](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/lib.rs#L293-L301)
 - [RustGIS mutating commands gain the Edits effect](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/policy/effects.rs#L64-L75)
 - [RustGIS plugin edit-permission transaction flag](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/plugins/src/lib.rs#L400-L405)
+
+
+## RustGIS v0.11.0 group structure inventory — 2026-12-20
+
+The published group command contract provides enough inventory to verify group parentage and direct layer membership:
+- `group.add` creates a group with direct child layer IDs and an optional parent group ID.
+- `group.setParent` changes the group's parent; its optional `before` argument also affects placement in the mixed Layers-pane outline.
+- `info.project` reports each group with `id`, `layers` (direct child layer IDs), and `parent` (parent group ID or null).
+
+The transaction runner now derives expected parent IDs and direct layer memberships from `group.add`/`group.setParent` schedule operations and verifies them both before saving and after import. It rejects boolean/non-numeric parent and child IDs. The published `info.project` response does not expose the complete mixed layer/group outline order or sibling placement, so the `before`/drawing-order fidelity remains unverified and must not be claimed.
+
+Source references:
+- [RustGIS v0.11.0 group command declarations](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/group.rs#L10-L35)
+- [RustGIS v0.11.0 group.add and group.setParent handlers](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/group.rs#L112-L225)
+- [RustGIS v0.11.0 info.project layer and group inventory](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/project.rs#L1435-L1532)
