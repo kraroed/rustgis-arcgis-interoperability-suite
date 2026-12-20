@@ -474,4 +474,4 @@ Source review of `crates/engine/src/cmd/items.rs::import_maps` establishes that 
 Source references:
 - [RustGIS v0.11.0 map import implementation](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/items.rs#L565-L708)
 - [RustGIS v0.11.0 project inventory tables](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/project.rs#L1520-L1538)
-- [RustGIS v0.11.0 sample map and layer identity renewal](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/sample.rs#L120-L140)
+- [RustGIS v0.11.0 sample map and layer identity renewal](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/sample.rs#L270-L278)
