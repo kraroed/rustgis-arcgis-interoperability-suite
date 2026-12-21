@@ -1231,3 +1231,15 @@ Importer documentation commits: design c10353570872b280efce69c74e0f0b331bcf7c83;
 ### First fixture-enabled CI attempt — schema assertion correction — 2026-12-21
 
 The fresh importer run successfully checked out the private fixture repository on all three platforms. The Linux PR job then failed at a stale test assertion expecting `archive_format` at the package-report root; the actual report schema places it under `inspection_summary`. The failure occurred before APRX graph parsing/aggregate assertions and is not a parser failure or fixture finding. Importer PR #5 head `8dca0853aaff986cd8286961d5abe897a6262ded` corrects the assertion. Fresh exact-head push/PR CI is now required; do not accept the previous run as fixture validation.
+
+
+### Fixture-enabled CI structural evidence — 2026-12-21
+
+- [x] Configure read-only `ARCGIS_FIXTURES_TOKEN` and verify private fixture checkout succeeds.
+- [x] Correct the stale archive-format test assertion to match the existing report schema.
+- [x] Verify Linux and Windows fixture-enabled package inspection (13 tests) and unified foundation (184 tests) pass on push and PR runs.
+- [x] Verify sanitized aggregate output and privacy assertions; no private names, paths, connection strings, or raw CIM are emitted.
+- [x] Confirm real-fixture structural coverage: aggregate group counts 0/0/12 and nested-reference counts 0/0/46 across fixture indices 1/2/3.
+- [ ] Confirm both macOS jobs complete successfully on the same exact importer head.
+- [ ] Obtain independent complete same-map expected Contents-pane order to resolve serialized nested sibling direction.
+- [ ] Keep nested planner interpretation provisional until that evidence exists; keep PR #5 draft, host execution disabled, and manifest permissions files-only.

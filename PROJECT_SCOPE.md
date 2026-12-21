@@ -821,3 +821,12 @@ The user confirmed that the unified importer repository's `ARCGIS_FIXTURES_TOKEN
 ### First fixture-enabled CI attempt — schema assertion correction — 2026-12-21
 
 The fresh importer run successfully checked out the private fixture repository on all three platforms. The Linux PR job then failed at a stale test assertion expecting `archive_format` at the package-report root; the actual report schema places it under `inspection_summary`. The failure occurred before APRX graph parsing/aggregate assertions and is not a parser failure or fixture finding. Importer PR #5 head `8dca0853aaff986cd8286961d5abe897a6262ded` corrects the assertion. Fresh exact-head push/PR CI is now required; do not accept the previous run as fixture validation.
+
+ 
+### Real private-fixture nested-group evidence — 2026-12-21
+
+The corrected importer fixture-enabled runs now pass the package inspection (13 tests) and unified plugin foundation (184 tests) on Linux and Windows, for both push run [50823828554](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50823828554) and PR run [50823836815](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50823836815). Private fixture checkout and both test steps succeeded; privacy assertions passed before aggregate-only output. The macOS jobs were still queued at documentation time, so full three-platform CI remains pending.
+
+Sanitized aggregates for fixture indices 1/2/3 respectively report group-layer counts 0/0/12 and nested map-layer reference counts 0/0/46. The third fixture reports 72 layer-tree nodes, 72 resolved references, and zero unresolved references. These aggregate counts confirm actual nested group structures in a real private package, but they do not reveal private fixture contents or establish serialized sibling direction versus ArcGIS Contents-pane visual order.
+
+Importer documentation was updated at commit `360b4f77f290b688698575ec97fe0cce5d14b53c`. Keep planner ordering provisional until an independent complete same-map expected Contents-pane sequence is available. PR #5 remains draft; host execution remains disabled; importer manifest permissions remain files-only. No ArcGIS Pro installation/license or user desktop testing is required.
