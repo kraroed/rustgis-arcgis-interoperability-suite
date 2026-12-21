@@ -1419,3 +1419,14 @@ The standing user requirement is to include a complete copy-ready continuation p
 At importer head `3452d8902fb067f02905dc7cb7711f1ddae9aa45`, push run [50839301021](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50839301021) has completed successfully on macOS, Linux, and Windows. The ordinary-group regression test `test_ordinary_group_layer_children_follow_serialized_array_order` passed in all three push jobs. All three jobs checked out the private fixture repository. Three platform artifacts were uploaded (Linux, Windows, macOS); they have not yet been downloaded or inspected, so package integrity is not claimed.
 
 PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50839313619) has successful Windows and Linux jobs; macOS remains queued at this update. The same ordinary-group regression test passed in both completed PR jobs, and both checked out the private fixtures. Two PR artifacts (Windows and Linux) were uploaded and have not yet been inspected. Keep the full PR cross-platform gate pending until macOS completes. PR #5 remains open, draft, and unmerged; branch `feature/license-free-aprx-inspection`; base `improvement/ppkx-inspection-coverage-report`; host execution disabled; manifest permissions files-only. No RustGIS installation, real-world conversion, or desktop visual acceptance was performed in this CI cycle.
+
+
+### Exact-head APRX CI and artifact verification — 2026-12-21
+
+- [x] Importer head `3452d8902fb067f02905dc7cb7711f1ddae9aa45`: exact-head push run `50839301021` passed Windows/Linux/macOS; exact-head PR run `50839313619` passed Windows/Linux/macOS.
+- [x] Ordinary-group serialized-child-order regression passed in all six jobs; all six jobs checked out private fixtures.
+- [x] Downloaded and inspected all three PR-run artifacts: Linux `17455171260`, macOS `17454293916`, Windows `17454194601`. Each contains one platform `.rgplugin`, 20 entries, expected APRX reader/graph/import-plan modules, and platform-specific binaries.
+- [x] All 15 Python files in each artifact parsed successfully. All manifests target RustGIS `0.11.0` and request exactly `files` permission.
+- [x] Targeted package scan found no fixture-repository name, known private fixture filenames, or token-shaped credential in packaged text/configuration. Windows text line endings are CRLF; Linux/macOS are LF.
+- [ ] Desktop install/runtime acceptance in RustGIS v0.11.0, live native FileGDB catalog verification, real-world project conversion, and visual/fidelity review remain unperformed.
+- [ ] PR #5 remains open/draft/unmerged pending subsequent acceptance gates and explicit user approval. Host execution disabled; no permission change.
