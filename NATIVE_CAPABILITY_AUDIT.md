@@ -647,3 +647,13 @@ This CI/package result does not establish the serialized nested-group array dire
 Importer documentation-only head `74fec29f158dfb7c8d3427122814f04233c06320` passed push CI [50677230673](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50677230673) and PR CI [50677234952](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50677234952) on Windows, Linux, and macOS. All three PR artifacts were inspected and retain ABI 1, RustGIS minimum 0.11.0, process runtime, files-only permission, and three non-mutating commands. This confirms package compatibility with the published v0.11.0 baseline for this docs-only head; it is not a RustGIS installation or Desktop acceptance test.
 
 The private real-PPKX test was skipped because `ARCGIS_FIXTURES_TOKEN` remains unconfigured. The nested `CIMGroupLayer.Layers` direction remains unverified; map-level ordering documentation cannot substitute for a real serialized sequence compared against a known original Contents-pane order.
+
+
+
+### APRX nested group-order evidence refresh — 2026-12-21
+
+The optional Esri Utility Network Display visual-oracle test now executes successfully against the private fixture package and confirms the documented CIMSubtypeGroupLayer direct-child sequence (Unknown, Pipe Casing). Repeated matching map instances are resolved by a unique ordered signature; production parser/order code remains unchanged.
+
+At importer documentation head `5b79045af3ad9eaa36fb972dfa66a79673497aad`, push Linux passed with 13 package-inspection tests and 185 unified foundation tests; the visual oracle ran and passed. Push Windows was still in progress and macOS queued; PR Linux/Windows were still in progress and macOS queued. Earlier macOS jobs were cancelled by concurrency and are not accepted as passes. Exact-head runs: [push 50834256605](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50834256605) and [PR 50834267245](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50834267245).
+
+The fourth fixture includes both ordinary CIMGroupLayer and subtype group types (2 and 12 respectively), but no ordinary-group screenshot oracle has been established. The tutorial-derived Madrid Solar Project example documents an ordinary group with two named children, but its workflow adds a live web feature layer to a new map and does not provide a saved matching APRX/PPKX in the tutorial. It is therefore not yet a valid serialized-versus-original-project oracle. Keep ordinary CIMGroupLayer direction provisional.
