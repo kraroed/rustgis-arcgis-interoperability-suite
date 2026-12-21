@@ -1330,3 +1330,15 @@ The fresh importer run successfully checked out the private fixture repository o
 - [ ] Add the public Utility Network Display project package to the private fixture repository.
 - [ ] Run fixture-enabled CI and verify the serialized subtype-group sequence against the screenshot.
 - [ ] Add a separate ordinary CIMGroupLayer fixture/oracle if required.
+
+
+### Utility Network Display visual-oracle fixture added — 2026-12-21
+
+- [x] Confirmed the public Utility Network Display project package is present in the private fixture repository `main` at commit `a5c746e774dc15092514e6f7ecac34ccfbec9a7f`.
+- [x] Confirmed the existing importer push/PR runs began before that fixture commit and the Windows/Linux visual-oracle test skipped because the package was not in their checkout.
+- [ ] Run fresh exact-head importer push and PR CI after the fixture addition; verify the optional visual-oracle test executes rather than skips.
+- [ ] Compare the serialized subtype-group child order against the published initial Contents-pane sequence.
+- [ ] Obtain a separate ordinary CIMGroupLayer fixture/oracle if ordinary group ordering remains in scope.
+- [ ] Keep planner ordering provisional, PR #5 draft, host execution disabled, and manifest permissions files-only.
+
+The prior structural fixture evidence remains limited to CIMSubtypeGroupLayer: 12 instances, 46 group-child references, ten multi-child groups, and zero unresolved references. No ordinary CIMGroupLayer instances were found. No sibling direction is inferred from those counts.
