@@ -916,3 +916,13 @@ Importer head advanced to `4d11f35f273eb7cc3825de8fdc218c7dc048a2a2`. The privac
 ### Graph privacy assertions before group-child logging — 2026-12-21
 
 Importer head advanced to `6baaa191d8a0ac31549d1c4277087cb390ed3737`. The private fixture test now asserts every APRX graph-summary privacy flag—project/item names, member/workspace paths, connection strings, dataset names, and raw CIM—before emitting the aggregate group-child histogram and multiplicity counts. Package and import-plan privacy checks remain in place. Fresh exact-head push/PR CI is required to validate the completed aggregate-report path.
+
+ 
+### Official group-layer visual-reference audit — 2026-12-21
+
+Additional Esri documentation review did not produce the required nested-order oracle:
+- The [ArcGIS Pro 2.7 ModelBuilder output screenshot](https://pro.arcgis.com/en/pro-app/2.7/get-started/whats-new-in-arcgis-pro.htm) shows a Contents-pane ModelBuilder group with one visible child. It confirms the group/child UI shape, but a one-child group cannot distinguish sibling ordering.
+- The [Work with group layers documentation](https://pro.arcgis.com/en/pro-app/3.0/help/mapping/layer-properties/work-with-group-layers.htm) states that layers within a group can be in any order and that drawing order still applies; it does not define how serialized CIMGroupLayer.Layers array indices map to top-first or bottom-first Contents-pane order.
+- The [Make a geoprocessing model tutorial](https://doc.esri.com/en/arcgis-pro/latest/get-started/make-a-geoprocessing-model.html) refers to a ModelBuilder group layer containing the buffer layer but does not publish the complete expanded sibling sequence for the same map.
+
+Therefore no official visual source currently establishes nested serialized direction for the private fixture. Keep the planner's nested interpretation provisional. The new sanitized group-child histogram will establish whether real groups with multiple children exist, but counts alone are not order evidence.

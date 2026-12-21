@@ -1265,3 +1265,11 @@ The fresh importer run successfully checked out the private fixture repository o
 
 - [x] Assert all graph-summary privacy flags before aggregate fixture logging.
 - [ ] Verify synthetic graph summary, package-level aggregation, and fixture-enabled push/PR CI at importer head `6baaa191d8a0ac31549d1c4277087cb390ed3737`.
+
+
+### Official group-layer visual-reference audit — 2026-12-21
+
+- [x] Review Esri's ModelBuilder group-layer screenshot: one child only, so no sibling-order evidence.
+- [x] Review ArcGIS Pro group-layer help: group children can be in any order; no serialized CIM array mapping specified.
+- [x] Review geoprocessing model tutorial: group layer is described, but no complete same-map expanded Contents-pane sequence is published.
+- [ ] Obtain a complete same-map expected sibling order independently before resolving serialized nested direction.
