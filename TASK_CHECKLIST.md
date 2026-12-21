@@ -1243,3 +1243,12 @@ The fresh importer run successfully checked out the private fixture repository o
 - [ ] Confirm both macOS jobs complete successfully on the same exact importer head.
 - [ ] Obtain independent complete same-map expected Contents-pane order to resolve serialized nested sibling direction.
 - [ ] Keep nested planner interpretation provisional until that evidence exists; keep PR #5 draft, host execution disabled, and manifest permissions files-only.
+
+
+### Group-child multiplicity follow-up — 2026-12-21
+
+- [x] Add privacy-safe group child-count histogram, multi-child group count, and maximum child count to APRX graph summaries.
+- [x] Add synthetic regression assertions for a two-child CIMGroupLayer and summary privacy.
+- [ ] Verify fresh importer push/PR CI for head `448397c048e23a36e3a5bacfeaff69dc442c60f1`.
+- [ ] Inspect only aggregate output to establish whether the real fixture includes groups with multiple children.
+- [ ] Keep serialized sibling direction provisional until an independent complete same-map Contents-pane sequence is available.
