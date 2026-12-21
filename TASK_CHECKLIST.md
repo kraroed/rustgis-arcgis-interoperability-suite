@@ -1273,3 +1273,12 @@ The fresh importer run successfully checked out the private fixture repository o
 - [x] Review ArcGIS Pro group-layer help: group children can be in any order; no serialized CIM array mapping specified.
 - [x] Review geoprocessing model tutorial: group layer is described, but no complete same-map expanded Contents-pane sequence is published.
 - [ ] Obtain a complete same-map expected sibling order independently before resolving serialized nested direction.
+
+
+### Group-layer statistics scope correction — 2026-12-21
+
+- [x] Align group-child aggregation with planner classification of all layer types containing GroupLayer.
+- [x] Emit aggregate group-layer type counts and child-count histogram only; no object names or paths.
+- [x] Propagate the type histogram through the package-level report.
+- [x] Add synthetic CIMGroupLayer and CIMSubtypeGroupLayer coverage.
+- [ ] Verify exact-head fixture-enabled push/PR CI for `17b501463d6f6858d47d661b46095ba38d4cc2a1`.

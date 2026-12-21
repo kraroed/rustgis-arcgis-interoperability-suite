@@ -857,3 +857,8 @@ Additional Esri documentation review did not produce the required nested-order o
 - The [Make a geoprocessing model tutorial](https://doc.esri.com/en/arcgis-pro/latest/get-started/make-a-geoprocessing-model.html) refers to a ModelBuilder group layer containing the buffer layer but does not publish the complete expanded sibling sequence for the same map.
 
 Therefore no official visual source currently establishes nested serialized direction for the private fixture. Keep the planner's nested interpretation provisional. The new sanitized group-child histogram will establish whether real groups with multiple children exist, but counts alone are not order evidence.
+
+ 
+### Group-layer statistics scope correction — 2026-12-21
+
+Importer head advanced to `17b501463d6f6858d47d661b46095ba38d4cc2a1`. The initial child histogram counted only exact CIMGroupLayer nodes, while the planner's group classification includes any layer type containing GroupLayer. The graph summary now covers all recognized group-layer types, emits their type-count histogram, and computes child-count histogram/multi-child/max-child aggregates across those types. The package-level report propagates both histograms and counts. Synthetic regression coverage includes CIMGroupLayer and CIMSubtypeGroupLayer. This corrects aggregate scope only; it does not change parser behavior or ordering. Fresh exact-head push/PR CI must validate the change.
