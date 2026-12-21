@@ -1207,3 +1207,12 @@ Sources: [ArcGIS Pro 3.7 Contents pane](https://doc.esri.com/en/arcgis-pro/3.7/h
 - [ ] Preserve license-free runtime, PR #5 draft, host execution disabled, and files-only manifest permissions.
 
 Full evidence assessment is recorded in importer `NATIVE_APRX_RECONSTRUCTION_DESIGN.md` and `PROTOTYPE_STATUS.md`. Public references: [Make a layout](https://doc.esri.com/en/arcgis-pro/latest/get-started/add-maps-to-a-layout.html) and [Get started with ArcGIS Utility Network for stormwater](https://learn.arcgis.com/en/projects/get-started-with-arcgis-utility-network-for-stormwater/).
+
+### Ordering-evidence wording audit — 2026-12-21
+
+- [x] Clarified the importer design/status history so fake-host mixed-outline tests are described as scheduler/host-contract tests under the current provisional interpretation, not as proof of serialized nested-group direction.
+- [x] Corrected the stale status checklist: structural depth/path validation and its synthetic regressions are completed; the remaining ordering gate is real serialized-group comparison against a known same-map expanded Contents-pane sequence.
+- [ ] Keep the nested direction unverified and do not change the planner until that comparison is available.
+- [ ] Keep PR #5 draft, execution disabled, and manifest permissions files-only.
+
+Importer documentation commits: design c10353570872b280efce69c74e0f0b331bcf7c83; status 08e58a90583c6a255178928a14863b51d76bb615. Exact-head CI is pending at the time of this entry.
