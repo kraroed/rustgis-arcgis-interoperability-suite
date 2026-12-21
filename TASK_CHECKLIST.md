@@ -1303,3 +1303,10 @@ The fresh importer run successfully checked out the private fixture repository o
 - [x] Restrict group-layer type histogram labels to fixed allowlisted values.
 - [x] Add regression coverage proving unknown CIM type strings and object identifiers are not emitted.
 - [ ] Verify fresh exact-head fixture-enabled CI at importer head `c03bd8aacb4bf54448bf5cd18b2d5a0586846578`.
+
+
+### Group-child accounting boundary — 2026-12-21
+
+- [x] Separate group-child references from all nested map-layer references.
+- [x] Validate child histogram against group-child count only.
+- [ ] Verify exact-head push/PR CI at importer head `5928ba5ba089726a34d0ebbf833b963b61c7f611`.

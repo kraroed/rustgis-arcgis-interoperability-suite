@@ -946,3 +946,8 @@ Importer head advanced to `590bfdf6fc4aae5b9053253db5f66a3b531c6d82`. The privat
 ### Sanitized group-layer type allowlist — 2026-12-21
 
 Importer head advanced to `c03bd8aacb4bf54448bf5cd18b2d5a0586846578`. The aggregate group-layer type histogram now emits only the fixed labels `CIMGroupLayer`, `CIMSubtypeGroupLayer`, or `OtherGroupLayerType`; unknown type strings from fixture CIM are not copied to CI output. A regression test injects a sensitive unknown type/object identity and asserts that only the fixed bucket appears. This is an additional privacy safeguard before interpreting group-child multiplicity. Fresh exact-head CI is required.
+
+ 
+### Group-child accounting boundary — 2026-12-21
+
+Importer head advanced to `5928ba5ba089726a34d0ebbf833b963b61c7f611`. The parser traverses nested layer collections beyond group layers (including other composite-layer definitions), so total nested map-layer references are not necessarily equal to group-child references. A separate group-child reference count is now emitted, and the child-count histogram is checked against that group-only count. Total nested references remain separately reported. This keeps the new statistics semantically scoped and privacy-safe. Fresh exact-head CI must validate.
