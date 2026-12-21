@@ -1356,3 +1356,8 @@ The prior structural fixture evidence remains limited to CIMSubtypeGroupLayer: 1
 - [ ] Keep ordinary CIMGroupLayer ordering and general planner direction provisional; keep PR #5 draft, host execution disabled, and manifest permissions files-only.
 
 The earlier macOS jobs on code head `5c96e6450ce467457a7c579482d5047b3feb9ae8` were cancelled after subsequent documentation commits triggered new runs; cancellation is not a pass. Current exact-head runs: [push 50834256605](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50834256605) and [PR 50834267245](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50834267245).
+
+
+### Exact-head CI status refresh — 2026-12-21
+
+At importer documentation head `5b79045af3ad9eaa36fb972dfa66a79673497aad`, push Linux and Windows have now both completed successfully. Both jobs ran the visual-oracle test successfully, passed 13 package-inspection tests and 185 unified foundation tests, and checked out the private fixture repository. PR Linux has passed; PR Windows remains in progress. macOS remains queued in both workflows. Do not close the cross-platform gate until macOS and all PR jobs complete. Runs: [push 50834256605](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50834256605), [PR 50834267245](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50834267245).
