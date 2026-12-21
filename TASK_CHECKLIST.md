@@ -1320,7 +1320,7 @@ The fresh importer run successfully checked out the private fixture repository o
 - [x] Confirm no regular CIMGroupLayer instances exist in the current private fixture set.
 - [x] Verify privacy assertions and aggregate consistency checks before logging.
 - [ ] Add a same-map subtype-group visual-oracle fixture (candidate: Esri Utility Network Display package) and compare its serialized child sequence with the tutorial's initial Contents-pane screenshot.
-- [ ] Obtain a separate ordinary CIMGroupLayer fixture/oracle if regular group layer ordering remains in scope.
+- [x] Obtain an independently documented same-map ordinary CIMGroupLayer visual oracle from the supplied Temporal Resolution package; see the confirmed-order section below.
 - [ ] Keep planner ordering provisional until evidence is sufficient.
 
 
@@ -1330,7 +1330,7 @@ The fresh importer run successfully checked out the private fixture repository o
 - [x] Keep test output and failures generic; never emit fixture names, child names, paths, or raw CIM.
 - [ ] Add the public Utility Network Display project package to the private fixture repository.
 - [ ] Run fixture-enabled CI and verify the serialized subtype-group sequence against the screenshot.
-- [ ] Add a separate ordinary CIMGroupLayer fixture/oracle if required.
+- [x] Add a separate ordinary CIMGroupLayer visual oracle; see the confirmed-order section below.
 
 
 ### Utility Network Display visual-oracle fixture added — 2026-12-21
@@ -1339,7 +1339,7 @@ The fresh importer run successfully checked out the private fixture repository o
 - [x] Confirmed the existing importer push/PR runs began before that fixture commit and the Windows/Linux visual-oracle test skipped because the package was not in their checkout.
 - [ ] Run fresh exact-head importer push and PR CI after the fixture addition; verify the optional visual-oracle test executes rather than skips.
 - [ ] Compare the serialized subtype-group child order against the published initial Contents-pane sequence.
-- [ ] Obtain a separate ordinary CIMGroupLayer fixture/oracle if ordinary group ordering remains in scope.
+- [x] Obtain a same-map ordinary CIMGroupLayer package/screenshot oracle; see the confirmed-order section below.
 - [ ] Keep planner ordering provisional, PR #5 draft, host execution disabled, and manifest permissions files-only.
 
 The prior structural fixture evidence remains limited to CIMSubtypeGroupLayer: 12 instances, 46 group-child references, ten multi-child groups, and zero unresolved references. No ordinary CIMGroupLayer instances were found. No sibling direction is inferred from those counts.
@@ -1353,8 +1353,8 @@ The prior structural fixture evidence remains limited to CIMSubtypeGroupLayer: 1
 - [x] Confirm sanitized fixture index 4 contains 2 CIMGroupLayer and 12 CIMSubtypeGroupLayer instances, 108 group-child references, and zero unresolved map-layer references.
 - [x] Confirm Linux test execution at documentation head `5b79045af3ad9eaa36fb972dfa66a79673497aad`; the oracle passed, 13 package-inspection tests passed, and 185 unified foundation tests passed.
 - [ ] Complete exact-head push and PR CI on Windows, Linux, and macOS. At this update Linux push passed; Windows was still running; macOS was queued. PR Linux/Windows were still running and macOS was queued.
-- [ ] Obtain a separate ordinary CIMGroupLayer fixture with an independently documented same-map Contents-pane child sequence.
-- [ ] Keep ordinary CIMGroupLayer ordering and general planner direction provisional; keep PR #5 draft, host execution disabled, and manifest permissions files-only.
+- [x] Obtain an ordinary CIMGroupLayer package with an independently documented same-map Contents-pane child sequence (Temporal Resolution).
+- [ ] Keep extrapolation beyond the independently evidenced ordinary-group and subtype-group cases provisional; keep PR #5 draft, host execution disabled, and manifest permissions files-only.
 
 The earlier macOS jobs on code head `5c96e6450ce467457a7c579482d5047b3feb9ae8` were cancelled after subsequent documentation commits triggered new runs; cancellation is not a pass. Current exact-head runs: [push 50834256605](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50834256605) and [PR 50834267245](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50834267245).
 
@@ -1374,7 +1374,7 @@ The ordinary `CIMGroupLayer` ordering gate remains open. Esri's current group-la
 
 A promising candidate is Esri's [Explore imagery — Temporal resolution tutorial](https://learn.arcgis.com/en/projects/explore-imagery-temporal-resolution/). Its instructions link the downloadable `Temporal_resolution.ppkx` package (ArcGIS item `b092d1ac4f5b456a939e9841ce334c2f`), state that the package opens with the Prey Lang map selected, and then direct the reader to inspect the expanded Time series group. The linked initial Contents-pane screenshot shows four direct children in this visible order: PS - Today 03-02-2026.tif; PS - Suspicious road activity 02-02-2021.tif; PS - Legal deforestation starts 04-29-2020.tif; PS - Pre-deforestation 01-04-2020.tif. This appears to pair an initial-state screenshot with its downloadable project package, making it a stronger candidate than the rejected Madrid Solar example.
 
-This candidate is NOT yet an accepted oracle. The package bytes have not yet been obtained/inspected in this environment, so the group has not been confirmed as an ordinary `CIMGroupLayer`, and no serialized child order has been compared. Do not change production ordering. Next gate: obtain the exact public package, parse the matching Prey Lang map, confirm the Time series layer type and direct-child references, then compare the ordered child names against the screenshot. If package access or exact map matching cannot be established, record the candidate as blocked and keep ordering provisional.
+Historical status at the time of this entry: the package had not yet been inspected. This candidate was subsequently confirmed by direct inspection of the user-supplied package; see **Ordinary CIMGroupLayer order confirmed by Temporal Resolution package — 2026-12-21** below. The later evidence supersedes this earlier provisional note.
 
 
 ### CI state correction after documentation commits — 2026-12-21
@@ -1406,4 +1406,9 @@ A compact, sanitized synthetic APRX regression test has been added at importer c
 
 The test addition does not change production ordering behavior. The exact-package evidence remains limited to the inspected ordinary-group example: ascending serialized child-array order matched the initial Contents-pane order for that map. Do not generalize this to every CIM collection or group subtype.
 
-**Validation status at this documentation update:** PR #5 remains open, draft, and unmerged. The new test commit is awaiting fresh exact-head push and pull-request CI. The prior documentation head `d587eac2ac1ce76bfd4359de34260fd53ec2c7e3` passed all three push and PR platform jobs; its CI cannot validate this newly added test. Keep host execution disabled, manifest permission files-only, and all ArcGIS Pro/ArcPy/Esri-license dependencies out of the primary workflow.
+**Validation status after exact-head CI refresh:** At importer head `3452d8902fb067f02905dc7cb7711f1ddae9aa45`, the ordinary-group regression test passed in completed push macOS/Linux and PR Windows/Linux jobs. Push Windows remained in progress and PR macOS remained queued at the latest poll. The push workflow `50839301021` was in progress; PR workflow `50839313619` was queued. The private fixture checkout succeeded in each completed job. The exact-head cross-platform gate is not complete until push Windows and PR macOS finish. No artifact has been claimed as inspected. PR #5 remains open, draft, and unmerged; host execution disabled; manifest permission files-only; ArcGIS Pro/ArcPy/Esri-license dependencies remain excluded from the primary workflow.
+
+
+### Response handoff requirement synchronized — 2026-12-21
+
+The standing user requirement is to include a complete copy-ready continuation prompt at the end of every assistant response during active suite work, even when remaining in the same conversation. The prompt starts with a suggested `RustGIS ArcGIS Importer — ...` conversation title and a first-message prompt beginning `Refresh memory —`; it preserves the active task, repositories, branch/PR/head, verified progress, CI/artifact state, unresolved issues, mandatory constraints, documentation obligations, and next acceptance criterion. This is now explicit in `AGENTS.md` §8 and `DEVELOPMENT_WORKFLOW.md` §Conversation handoff and continuity.
