@@ -1321,3 +1321,12 @@ The fresh importer run successfully checked out the private fixture repository o
 - [ ] Add a same-map subtype-group visual-oracle fixture (candidate: Esri Utility Network Display package) and compare its serialized child sequence with the tutorial's initial Contents-pane screenshot.
 - [ ] Obtain a separate ordinary CIMGroupLayer fixture/oracle if regular group layer ordering remains in scope.
 - [ ] Keep planner ordering provisional until evidence is sufficient.
+
+
+### Optional subtype-group visual-oracle test — 2026-12-21
+
+- [x] Prepare a conditional same-map order test against the public Esri Utility Network Display tutorial screenshot.
+- [x] Keep test output and failures generic; never emit fixture names, child names, paths, or raw CIM.
+- [ ] Add the public Utility Network Display project package to the private fixture repository.
+- [ ] Run fixture-enabled CI and verify the serialized subtype-group sequence against the screenshot.
+- [ ] Add a separate ordinary CIMGroupLayer fixture/oracle if required.

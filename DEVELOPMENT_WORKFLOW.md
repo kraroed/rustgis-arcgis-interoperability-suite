@@ -966,3 +966,8 @@ Sanitized aggregate findings:
 Privacy assertions and aggregate consistency checks passed before output. No private fixture details are disclosed. This is real structural evidence for CIMSubtypeGroupLayer only; it does not prove serialized sibling direction or validate ordinary CIMGroupLayer. Keep planner ordering provisional.
 
 **Candidate visual oracle:** Esri's [Configure a map for ArcGIS Utility Network tutorial](https://learn.arcgis.com/en/projects/configure-a-map-for-arcgis-utility-network/) shows the original map's expanded subtype group with two children in the Contents pane and links to the matching public [Utility Network Display project package](https://arcgis.com/sharing/rest/content/items/7b4ffab427e4486582049184b062d9ce/data). Adding this package to the private fixture repo would enable a same-map serialized-versus-visible subtype-group comparison. The tutorial page identifies the screenshot as the initial project state, before later edits.
+
+ 
+### Optional same-map subtype-group oracle test prepared — 2026-12-21
+
+Importer head advanced to `104a0c63ee450851139d401f898bbdf8c51eb799`. A conditional fixture test is ready for Esri's public Utility Network Display project package. If present in the private fixture checkout, it captures the APRX graph in memory, selects the documented Structure Line CIMSubtypeGroupLayer, and compares its serialized child sequence with the tutorial's initial Contents-pane screenshot sequence. The test uses fixed generic failure messages and emits no group/child names, paths, object identifiers, or raw CIM. It skips until the optional package is added. Full package extraction remains prohibited.
