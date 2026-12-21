@@ -662,3 +662,9 @@ The fourth fixture includes both ordinary CIMGroupLayer and subtype group types 
 ### Exact-head visual-oracle CI status — 2026-12-21
 
 At importer documentation head `5b79045af3ad9eaa36fb972dfa66a79673497aad`, the visual-oracle test passed on push Linux and Windows and PR Linux. Each completed job checked out private fixtures and passed 13 package-inspection tests and 185 unified foundation tests. PR Windows remained in progress and macOS was queued in both runs at this update. Earlier macOS jobs were cancelled and are not counted as successful. The subtype result does not establish ordinary CIMGroupLayer ordering.
+
+### Exact-head CI and group-order evidence refresh — 2026-12-21
+
+At importer head `5b79045af3ad9eaa36fb972dfa66a79673497aad`, push Linux/Windows and PR Linux/Windows passed. Both macOS jobs are still queued. The completed jobs checked out private fixtures and passed 13 package-inspection tests, 185 unified foundation tests, and the subtype-group visual oracle. The oracle validates only the documented subtype-group sequence; it does not validate ordinary `CIMGroupLayer` ordering. [Push run 50834256605](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50834256605); [PR run 50834267245](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50834267245).
+
+Esri's group-layer documentation says group sublayers can be in any order but does not define how the serialized `CIMGroupLayer.Layers` array maps to the Contents pane. The Madrid Solar example lacks a matching saved project package and is not an acceptable visual oracle. Ordinary group ordering remains provisional; do not change production order based on the subtype result or generic drawing-order documentation.
