@@ -1342,3 +1342,17 @@ The fresh importer run successfully checked out the private fixture repository o
 - [ ] Keep planner ordering provisional, PR #5 draft, host execution disabled, and manifest permissions files-only.
 
 The prior structural fixture evidence remains limited to CIMSubtypeGroupLayer: 12 instances, 46 group-child references, ten multi-child groups, and zero unresolved references. No ordinary CIMGroupLayer instances were found. No sibling direction is inferred from those counts.
+
+
+### Utility Network Display subtype-group visual oracle — 2026-12-21
+
+- [x] Confirm the public Utility Network Display package is present in the private fixture checkout.
+- [x] Correct oracle selection to tolerate repeated map instances only when their ordered child signatures agree.
+- [x] Verify the oracle executes (not skips) and matches the published initial Contents-pane sequence: Unknown, Pipe Casing.
+- [x] Confirm sanitized fixture index 4 contains 2 CIMGroupLayer and 12 CIMSubtypeGroupLayer instances, 108 group-child references, and zero unresolved map-layer references.
+- [x] Confirm Linux test execution at documentation head `5b79045af3ad9eaa36fb972dfa66a79673497aad`; the oracle passed, 13 package-inspection tests passed, and 185 unified foundation tests passed.
+- [ ] Complete exact-head push and PR CI on Windows, Linux, and macOS. At this update Linux push passed; Windows was still running; macOS was queued. PR Linux/Windows were still running and macOS was queued.
+- [ ] Obtain a separate ordinary CIMGroupLayer fixture with an independently documented same-map Contents-pane child sequence.
+- [ ] Keep ordinary CIMGroupLayer ordering and general planner direction provisional; keep PR #5 draft, host execution disabled, and manifest permissions files-only.
+
+The earlier macOS jobs on code head `5c96e6450ce467457a7c579482d5047b3feb9ae8` were cancelled after subsequent documentation commits triggered new runs; cancellation is not a pass. Current exact-head runs: [push 50834256605](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50834256605) and [PR 50834267245](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50834267245).
