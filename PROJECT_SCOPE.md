@@ -862,3 +862,8 @@ Therefore no official visual source currently establishes nested serialized dire
 ### Group-layer statistics scope correction — 2026-12-21
 
 Importer head advanced to `17b501463d6f6858d47d661b46095ba38d4cc2a1`. The initial child histogram counted only exact CIMGroupLayer nodes, while the planner's group classification includes any layer type containing GroupLayer. The graph summary now covers all recognized group-layer types, emits their type-count histogram, and computes child-count histogram/multi-child/max-child aggregates across those types. The package-level report propagates both histograms and counts. Synthetic regression coverage includes CIMGroupLayer and CIMSubtypeGroupLayer. This corrects aggregate scope only; it does not change parser behavior or ordering. Fresh exact-head push/PR CI must validate the change.
+
+ 
+### CIMGroupLayer SDK semantics review — 2026-12-21
+
+Esri's [CIMGroupLayer SDK reference](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic1991.html) describes CIMGroupLayer as a "simple ordered collection" of other layers, and its [Layers property](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic2001.html) exposes the child layer URIs as a string array. This confirms that child sequence is semantically ordered and worth preserving exactly. The API reference does not state whether index zero is the first/topmost or last/bottommost item in the ArcGIS Pro Contents pane. It therefore strengthens the case for preserving raw serialized indices but does not resolve the direction question. Do not infer direction from the phrase "ordered collection."

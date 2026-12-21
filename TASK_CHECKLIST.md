@@ -1282,3 +1282,10 @@ The fresh importer run successfully checked out the private fixture repository o
 - [x] Propagate the type histogram through the package-level report.
 - [x] Add synthetic CIMGroupLayer and CIMSubtypeGroupLayer coverage.
 - [ ] Verify exact-head fixture-enabled push/PR CI for `17b501463d6f6858d47d661b46095ba38d4cc2a1`.
+
+
+### CIMGroupLayer SDK semantics review — 2026-12-21
+
+- [x] Confirm Esri defines CIMGroupLayer as an ordered collection and exposes child URIs as an array.
+- [x] Record that the SDK does not define the array-to-Contents-pane top/bottom mapping.
+- [ ] Keep exact serialized sequence preserved; do not assign visual direction without independent same-map evidence.
