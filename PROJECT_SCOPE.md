@@ -867,3 +867,8 @@ Importer head advanced to `17b501463d6f6858d47d661b46095ba38d4cc2a1`. The initia
 ### CIMGroupLayer SDK semantics review — 2026-12-21
 
 Esri's [CIMGroupLayer SDK reference](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic1991.html) describes CIMGroupLayer as a "simple ordered collection" of other layers, and its [Layers property](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic2001.html) exposes the child layer URIs as a string array. This confirms that child sequence is semantically ordered and worth preserving exactly. The API reference does not state whether index zero is the first/topmost or last/bottommost item in the ArcGIS Pro Contents pane. It therefore strengthens the case for preserving raw serialized indices but does not resolve the direction question. Do not infer direction from the phrase "ordered collection."
+
+ 
+### Group aggregate consistency checks — 2026-12-21
+
+Importer head advanced to `590bfdf6fc4aae5b9053253db5f66a3b531c6d82`. The private-fixture test now fails closed unless (a) the group-layer type histogram count equals the import-plan group-layer count and (b) the group-child histogram's weighted total equals the graph's nested map-layer reference count. Both checks run before aggregate output. Fresh exact-head push/PR CI must validate these checks.

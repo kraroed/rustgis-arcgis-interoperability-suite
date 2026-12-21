@@ -1289,3 +1289,10 @@ The fresh importer run successfully checked out the private fixture repository o
 - [x] Confirm Esri defines CIMGroupLayer as an ordered collection and exposes child URIs as an array.
 - [x] Record that the SDK does not define the array-to-Contents-pane top/bottom mapping.
 - [ ] Keep exact serialized sequence preserved; do not assign visual direction without independent same-map evidence.
+
+
+### Group aggregate consistency checks — 2026-12-21
+
+- [x] Assert graph group-type count equals import-plan group count.
+- [x] Assert weighted group-child histogram equals nested map-layer reference count.
+- [ ] Verify fresh exact-head push/PR CI at importer head `590bfdf6fc4aae5b9053253db5f66a3b531c6d82`.
