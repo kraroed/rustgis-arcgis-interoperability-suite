@@ -842,3 +842,8 @@ A further review of the official [Esri Make a geoprocessing model tutorial](http
 ### Package-level group-child statistics wiring — 2026-12-21
 
 Importer head advanced to `4d11f35f273eb7cc3825de8fdc218c7dc048a2a2`. The privacy-safe per-project group-child histogram, multi-child group count, and maximum child count are now propagated into the package-level APRX graph summary consumed by the private-fixture test. The test reads only these aggregate fields; the report does not include per-group identifiers, names, paths, or serialized order arrays. This fixes the aggregation boundary before fixture analysis. Fresh push/PR CI at this head must pass before accepting the added statistics.
+
+ 
+### Graph privacy assertions before group-child logging — 2026-12-21
+
+Importer head advanced to `6baaa191d8a0ac31549d1c4277087cb390ed3737`. The private fixture test now asserts every APRX graph-summary privacy flag—project/item names, member/workspace paths, connection strings, dataset names, and raw CIM—before emitting the aggregate group-child histogram and multiplicity counts. Package and import-plan privacy checks remain in place. Fresh exact-head push/PR CI is required to validate the completed aggregate-report path.

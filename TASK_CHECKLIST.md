@@ -1259,3 +1259,9 @@ The fresh importer run successfully checked out the private fixture repository o
 - [x] Propagate group-child histograms and multi-child/max-child counts from per-project summaries into the package-level APRX graph report.
 - [ ] Verify synthetic graph summary tests and private-fixture push/PR CI on exact head `4d11f35f273eb7cc3825de8fdc218c7dc048a2a2`.
 - [ ] Inspect aggregate group-child multiplicity results only; preserve the unresolved visual-order evidence gate.
+
+
+### Graph summary privacy gate — 2026-12-21
+
+- [x] Assert all graph-summary privacy flags before aggregate fixture logging.
+- [ ] Verify synthetic graph summary, package-level aggregation, and fixture-enabled push/PR CI at importer head `6baaa191d8a0ac31549d1c4277087cb390ed3737`.
