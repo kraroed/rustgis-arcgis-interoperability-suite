@@ -1216,3 +1216,13 @@ Full evidence assessment is recorded in importer `NATIVE_APRX_RECONSTRUCTION_DES
 - [ ] Keep PR #5 draft, execution disabled, and manifest permissions files-only.
 
 Importer documentation commits: design c10353570872b280efce69c74e0f0b331bcf7c83; status 08e58a90583c6a255178928a14863b51d76bb615. Exact-head CI is pending at the time of this entry.
+
+ 
+### Private-fixture credential configured — 2026-12-21
+
+- [x] User confirmed `ARCGIS_FIXTURES_TOKEN` is configured in the unified importer repository with read-only access to the private fixture repository.
+- [x] Importer test update emits fixed-schema aggregate counts only and asserts import-plan privacy flags before logging; no fixture names, paths, connection strings, dataset names, or raw CIM are logged.
+- [ ] Fresh exact-head push and PR CI for importer head `402848a066c572de64aeb3abf0237030ae291438` successfully checks out the private fixtures on Windows, macOS, and Linux.
+- [ ] Inspect only sanitized aggregate log lines and confirm whether the newly added package contains group-layer/nested references; confirm no private details are disclosed.
+- [ ] Obtain a complete same-map expected Contents-pane order before accepting serialized `CIMGroupLayer.Layers` direction. Counts and serialized indices alone do not prove visual order.
+- [ ] Keep planner ordering provisional, PR #5 draft, host execution disabled, and manifest permissions files-only.

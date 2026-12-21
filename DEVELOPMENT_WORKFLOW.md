@@ -878,3 +878,10 @@ This run verifies the documentation-only head and package reproducibility; it do
 A focused Esri documentation review was recorded in importer design/status documents and the suite task checklist. Esri documents the visible Contents-pane drawing order as top-down and says group sublayers may be arranged in any order. The CIMGroupLayer `Layers` property is described as an ordered collection, but its serialized direction is not specified. This is useful semantic context, not proof of the serialized direction.
 
 No code or tests changed. Keep the provisional nested-array interpretation unverified; synthetic fixtures only prove index preservation. The next fidelity-evidence gate remains a real serialized nested-group sequence compared with a known expected Contents-pane sequence. This is a maintainer evidence gate for a fidelity claim, not an ArcGIS Pro runtime requirement or a user prerequisite for the license-free workflow. PR #5 remains draft, execution disabled, and the manifest files-only. Exact-head CI for the documentation update is pending.
+
+ 
+### Private-fixture CI credential configured — 2026-12-21
+
+The user confirmed that the unified importer repository's read-only `ARCGIS_FIXTURES_TOKEN` Actions secret is configured. Importer PR #5 now has a sanitized aggregate-output test/documentation commit at `402848a066c572de64aeb3abf0237030ae291438`. Fresh push and PR workflow runs are expected from this commit; record their run IDs and platform results after querying GitHub. Earlier runs [50818672941](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50818672941) and [50818664227](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50818664227) were created before secret configuration and explicitly skipped private checkout. Do not reuse those results as fixture validation.
+
+The new test prints only a fixed aggregate schema and checks privacy flags. Inspect job-step status to verify checkout actually ran; then inspect only the sanitized aggregate log lines. Keep the private fixture contents out of reports and artifacts. A fixture structural result does not establish nested order direction or desktop fidelity.
