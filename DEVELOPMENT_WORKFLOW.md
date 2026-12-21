@@ -1031,3 +1031,21 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 ### Exact-head CI and artifact inspection update — 2026-12-21
 
 For importer head `3452d8902fb067f02905dc7cb7711f1ddae9aa45`, push run `50839301021` and PR run `50839313619` both completed successfully on Windows, Linux, and macOS. The ordinary-group order regression passed in all six jobs, and all six checked out the private fixture repository. All three PR-run platform artifacts were downloaded and inspected (Linux `17455171260`, macOS `17454293916`, Windows `17454194601`). Each archive contains the expected single platform `.rgplugin`, 20 package entries, expected APRX reader/graph/import-plan modules, platform-specific binaries, and 15 Python files that parse successfully. All manifests specify RustGIS minimum `0.11.0` and exactly the `files` permission. Targeted scans found no known private fixture identifiers or token-shaped credentials in packaged text/configuration. Windows text files use CRLF; Linux/macOS use LF. This is structural artifact and targeted privacy verification only, not a complete security audit or runtime validation. Desktop install, live native catalog read, real-world conversion, and visual/fidelity acceptance remain pending. Keep PR #5 open/draft/unmerged and permissions files-only.
+
+
+## Exact-head ordering regression CI and release check — 2026-12-21
+
+Importer PR #5 exact head 07a968198745f5644c4872a2a5fbdb51762096fb passed PR run [50922309140](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50922309140) on Windows, macOS, and Linux. Each platform checked out the private fixture repository, ran the unified plugin test suite (186 tests), and passed test_ordinary_group_layer_children_follow_serialized_array_order. Sanitized aggregate summaries were emitted for the private fixture inputs.
+
+All three PR-run artifacts were downloaded and inspected:
+- Windows 17488734051: outer SHA-256 c64fac4741503352b122006dc9c32d0aa356a8a5066f8ef0d7b5fcd92da8f7f8; inner .rgplugin SHA-256 ffd9f00da6518d811edaaf5acf8a5ac6770dbc9bf8569a25876f1b8f86f6bf82.
+- macOS 17489419589: outer SHA-256 74e2c8bbbd106b4621f4d79e92cc25212d2857d873a49238fc34b3b17dbd3335; inner .rgplugin SHA-256 fd67633e01e9cbb7b87311c8839aff26b06760e9b8f3d5c802b2d6de154808ec.
+- Linux 17490098857: outer SHA-256 6886d75cca3e30a1a72e8a12d1e4e2f0c6e22af066d01ab31661946e02da4794; inner .rgplugin SHA-256 ee09fe15df53dd43d9f28d4eb46656e99809e6573df1fc50bfe6dbb66e5fa5f5.
+
+Each outer ZIP and inner package passed CRC/integrity checks. Each inner package has 20 entries and all 15 Python sources parse. The manifest is version 0.1.0, minimum RustGIS 0.11.0, and requests only files. This is structural package verification, not installation/runtime acceptance.
+
+The separate push run [50922304586](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50922304586) remains queued at the macOS job (ID 157193799203); Windows and Linux passed and uploaded artifacts. Keep the push workflow pending until that job completes. The successful PR run is independent exact-head evidence and must not be conflated with the incomplete push run.
+
+The latest published RustGIS release is now v0.12.0 (2026-12-21). Its native Add Data path opens ArcGIS packages and adds contained datasets, while the released implementation still reports project-document resources such as APRX/map/layout/layer files as dropped. Keep PR #5's v0.11.0 target unchanged pending a deliberate compatibility review; release publication does not establish that the user installed v0.12.0 or that the importer runs on it. See the v0.12.0 entry in NATIVE_CAPABILITY_AUDIT.md.
+
+PR #5 remains open, draft, and unmerged. Host execution remains disabled; manifest permission remains files-only. No project reconstruction or visual-fidelity acceptance is claimed.

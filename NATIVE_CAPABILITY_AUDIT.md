@@ -714,3 +714,18 @@ The test addition does not change production ordering behavior. The exact-packag
 At importer head `3452d8902fb067f02905dc7cb7711f1ddae9aa45`, push run [50839301021](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50839301021) has completed successfully on macOS, Linux, and Windows. The ordinary-group regression test `test_ordinary_group_layer_children_follow_serialized_array_order` passed in all three push jobs. All three jobs checked out the private fixture repository. Three platform artifacts were uploaded (Linux, Windows, macOS); they have not yet been downloaded or inspected, so package integrity is not claimed.
 
 PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50839313619) has successful Windows and Linux jobs; macOS remains queued at this update. The same ordinary-group regression test passed in both completed PR jobs, and both checked out the private fixtures. Two PR artifacts (Windows and Linux) were uploaded and have not yet been inspected. Keep the full PR cross-platform gate pending until macOS completes. PR #5 remains open, draft, and unmerged; branch `feature/license-free-aprx-inspection`; base `improvement/ppkx-inspection-coverage-report`; host execution disabled; manifest permissions files-only. No RustGIS installation, real-world conversion, or desktop visual acceptance was performed in this CI cycle.
+
+
+## Published RustGIS v0.12.0 release review — 2026-12-21
+
+The latest published release is now [RustGIS v0.12.0](https://github.com/opengeos/RustGIS/releases/tag/v0.12.0), published 2026-12-21 (release tag target 143e916b667f8c49f614f86204360d83e338fac5). The previously documented v0.11.0 target remains the validated API baseline for the current ArcGIS Import PR #5; do not silently change that target or infer that the user has installed v0.12.0.
+
+Relevant v0.12.0 capability change: native ArcGIS package opening through Add Data was released (RustGIS PR [#4629](https://github.com/opengeos/RustGIS/pull/4629), building on safe package unpacking in [#4515](https://github.com/opengeos/RustGIS/pull/4515)). The release notes say ArcGIS packages can be opened through Add Data. The implementation description states that the native workflow unpacks .ppkx and related packages and adds contained datasets through the native data-add path. It explicitly reports project-document resources such as .aprx, .mapx, .lyrx, .pagx, .mxd, and .lyr as dropped package documents pending separate project support. Therefore this capability may replace or complement parts of package data extraction/addition in a future v0.12-compatible workflow, but it is not evidence of APRX map/group reconstruction or preservation of project documents.
+
+Compatibility actions before changing the importer target or enabling runtime reconstruction:
+- Compare the published v0.12.0 plugin/command contract and native package APIs with the v0.11.0 APIs pinned by PR #5.
+- Determine whether native package Add Data can safely be reused without bypassing the importer's user-selected extraction workflow, source inspection, sanitized dependency report, or project reconstruction plan.
+- Keep the APRX CIM graph, ordering, and project-document reconstruction work separate from native package dataset addition.
+- Record v0.12.0 installation/runtime evidence separately; release publication and source/PR inspection do not prove the user's installed version or desktop behavior.
+
+This review is a release-note and merged-source capability finding only. No v0.12.0 desktop installation or runtime test was performed.

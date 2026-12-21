@@ -1430,3 +1430,15 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 - [x] Targeted package scan found no fixture-repository name, known private fixture filenames, or token-shaped credential in packaged text/configuration. Windows text line endings are CRLF; Linux/macOS are LF.
 - [ ] Desktop install/runtime acceptance in RustGIS v0.11.0, live native FileGDB catalog verification, real-world project conversion, and visual/fidelity review remain unperformed.
 - [ ] PR #5 remains open/draft/unmerged pending subsequent acceptance gates and explicit user approval. Host execution disabled; no permission change.
+
+
+## Exact-head ordinary-group regression CI and latest RustGIS release check — 2026-12-21
+
+- [x] Reconcile importer PR #5 at exact head 07a968198745f5644c4872a2a5fbdb51762096fb, branch feature/license-free-aprx-inspection, base improvement/ppkx-inspection-coverage-report; PR remains open, draft, and unmerged.
+- [x] PR workflow run [50922309140](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50922309140) passed Windows, macOS, and Linux at that exact head.
+- [x] Each PR platform job checked out the private fixture repository and completed the unified plugin test suite (186 tests per platform). The ordinary-group regression test_ordinary_group_layer_children_follow_serialized_array_order passed on all three platforms; sanitized private-fixture summaries were emitted.
+- [x] Downloaded and inspected all three PR-run artifacts: Windows 17488734051, macOS 17489419589, Linux 17490098857. Each outer ZIP and inner .rgplugin passed integrity checks; each inner package contains 20 entries, APRX reader/graph/planner modules, and 15 Python files that parse successfully. All manifests declare minimum RustGIS 0.11.0 and exactly files permission.
+- [ ] Push run [50922304586](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50922304586) is not complete: Windows and Linux succeeded; macOS job 157193799203 remains queued. Its Windows/Linux artifacts are uploaded; do not claim the push workflow is fully green until macOS completes.
+- [x] Checked latest published RustGIS release: v0.12.0, published 2026-12-21. Native Add Data package support was added, but the release/merged implementation explicitly reports ArcGIS project-document resources as dropped. Keep v0.11.0 as the current PR #5 compatibility target pending a deliberate v0.12.0 API review; do not infer user installation.
+- [ ] Before any runtime reconstruction change, complete the v0.12.0 native plugin/API compatibility comparison and update the capability audit with source-level evidence.
+- [ ] No desktop install, v0.12.0 runtime test, project reconstruction, or visual fidelity acceptance is claimed by this CI/release review.
