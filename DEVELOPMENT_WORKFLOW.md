@@ -14,6 +14,8 @@ This workflow applies to the unified ArcGIS Import plugin, its converter modules
 
 ## Conversation handoff and continuity
 
+**Standing response rule:** At the end of every assistant response during active suite work, include one complete, copy-ready handoff prompt—even if the conversation is continuing and no new conversation is being recommended. Start with a suggested title in the format `RustGIS ArcGIS Importer — ...`, followed by a first-message prompt beginning `Refresh memory —`. Preserve the exact active task, repositories, branch/PR and head SHA, verified progress, latest CI/artifact state, unresolved issue, mandatory constraints, documentation obligations, and next acceptance criterion. The user should not need to reconstruct any of these details. State that ChatGPT can suggest a title but cannot directly rename the conversation.
+
 When a long project conversation approaches a point where continuity may be at risk, proactively suggest a fresh conversation with a complete handoff. Include (1) a suggested conversation title and (2) one copy-ready first message beginning with `Refresh memory —` that names the exact active work path, repositories/branch/PR, unresolved issue, and next acceptance criterion. The user should only need to copy the prompt and apply the suggested title if the ChatGPT interface does not set it automatically. Do not imply that the assistant can rename the conversation directly or monitor the exact context-window threshold.
 
 ## Standard milestone loop
