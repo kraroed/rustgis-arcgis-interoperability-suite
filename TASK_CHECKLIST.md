@@ -1252,3 +1252,10 @@ The fresh importer run successfully checked out the private fixture repository o
 - [ ] Verify fresh importer push/PR CI for head `448397c048e23a36e3a5bacfeaff69dc442c60f1`.
 - [ ] Inspect only aggregate output to establish whether the real fixture includes groups with multiple children.
 - [ ] Keep serialized sibling direction provisional until an independent complete same-map Contents-pane sequence is available.
+
+
+### Package-level aggregate wiring — 2026-12-21
+
+- [x] Propagate group-child histograms and multi-child/max-child counts from per-project summaries into the package-level APRX graph report.
+- [ ] Verify synthetic graph summary tests and private-fixture push/PR CI on exact head `4d11f35f273eb7cc3825de8fdc218c7dc048a2a2`.
+- [ ] Inspect aggregate group-child multiplicity results only; preserve the unresolved visual-order evidence gate.
