@@ -902,3 +902,13 @@ Privacy assertions and aggregate consistency checks passed before output. No pri
 ### Optional same-map subtype-group oracle test prepared — 2026-12-21
 
 Importer head advanced to `104a0c63ee450851139d401f898bbdf8c51eb799`. A conditional fixture test is ready for Esri's public Utility Network Display project package. If present in the private fixture checkout, it captures the APRX graph in memory, selects the documented Structure Line CIMSubtypeGroupLayer, and compares its serialized child sequence with the tutorial's initial Contents-pane screenshot sequence. The test uses fixed generic failure messages and emits no group/child names, paths, object identifiers, or raw CIM. It skips until the optional package is added. Full package extraction remains prohibited.
+
+
+
+### Subtype-group ordering oracle result — 2026-12-21
+
+Importer code head `5c96e6450ce467457a7c579482d5047b3feb9ae8` changes only the optional visual-oracle test's selection logic: repeated instances of the documented subtype group are accepted only when every candidate yields the same ordered child signature. Missing candidates and conflicting signatures still fail with sanitized aggregate counts. Production parser and ordering logic were not changed.
+
+The test successfully compares the serialized direct children against the published Esri Utility Network Display tutorial's initial Contents-pane sequence (Unknown, Pipe Casing). At subsequent documentation head `5b79045af3ad9eaa36fb972dfa66a79673497aad`, the push Linux job passed and its logs show the oracle test passed, all 13 package-inspection tests passed, all 185 unified foundation tests passed, and private fixtures were checked out. Exact-head push Windows was still running and macOS queued; PR Linux/Windows were still running and macOS queued. The prior macOS jobs were cancelled by concurrency after documentation commits, not passed. See [push run 50834256605](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50834256605) and [PR run 50834267245](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50834267245).
+
+Fixture index 4 has 14 group layers (2 CIMGroupLayer and 12 CIMSubtypeGroupLayer), 108 group-child references, 14 groups with multiple children, maximum child count 23, 130 resolved map-layer references, and zero unresolved references. These aggregate counts do not prove ordinary CIMGroupLayer ordering. The visual oracle validates the cited subtype-group case only. Keep ordinary group ordering and the general planner direction provisional until an ordinary group has an independent same-map visual oracle. PR #5 remains draft and unmerged; host execution remains disabled; manifest permissions remain files-only.
