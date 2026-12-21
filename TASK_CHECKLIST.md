@@ -1196,3 +1196,14 @@ This documentation-head CI and artifact check does not close the real-fixture or
 - [ ] Keep PR #5 draft, execution disabled, and manifest files-only.
 
 Sources: [ArcGIS Pro 3.7 Contents pane](https://doc.esri.com/en/arcgis-pro/3.7/help/mapping/map-authoring/contents-pane.html), [ArcGIS Pro group layers](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/work-with-group-layers.html), and [CIMGroupLayer.Layers API](https://pro.arcgis.com/en/pro-app/3.6/sdk/api-reference/topic2001.html). The design and importer status records contain the full interpretation.
+
+### Official PPKX fixture provenance review — 2026-12-21
+
+- [x] Identified `Make_a_layout.ppkx` as the official Esri Make a layout quick-start tutorial package (ArcGIS Online item `e17cdd54fe5b4cac9d84ecbfbd1ec159`).
+- [x] Identified `Stormwater_Utility_Network.ppkx` as the official Esri stormwater utility-network tutorial package (ArcGIS Online item `b279eb6f6f2140048b371cc3564c200a`).
+- [x] Reviewed the public Contents-pane screenshots and surrounding tutorial steps. The Make a layout screenshot shows layout elements, not map nested groups. The stormwater screenshot shows GPS Points/symbology; its text references Dirty Areas under Stormwater Utility Network but does not show the full expanded child order.
+- [ ] Do not treat either tutorial's published images as the expected-order oracle for serialized nested group arrays.
+- [ ] Keep the nested-group serialized-direction fidelity gate open until a complete same-map expanded Contents-pane order is available for comparison with the real PPKX CIM sequence.
+- [ ] Preserve license-free runtime, PR #5 draft, host execution disabled, and files-only manifest permissions.
+
+Full evidence assessment is recorded in importer `NATIVE_APRX_RECONSTRUCTION_DESIGN.md` and `PROTOTYPE_STATUS.md`. Public references: [Make a layout](https://doc.esri.com/en/arcgis-pro/latest/get-started/add-maps-to-a-layout.html) and [Get started with ArcGIS Utility Network for stormwater](https://learn.arcgis.com/en/projects/get-started-with-arcgis-utility-network-for-stormwater/).
