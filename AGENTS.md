@@ -84,6 +84,8 @@ After every completed feature, bug fix, meaningful test change, milestone, compa
 
 ## 8. Required final report
 
+- **Standing response-handoff requirement:** At the end of every assistant response during active RustGIS ArcGIS Interoperability Suite work, include a complete, copy-ready continuation prompt, even when continuing in the same conversation. Put a suggested conversation title first, then a prompt beginning `Refresh memory —`. Preserve the exact active task, repositories, branch/PR and head SHA, verified progress, current CI/artifacts, unresolved issues, project constraints, documentation requirements, and next acceptance criterion. Do not make the user reconstruct the handoff. Be clear that ChatGPT can suggest a title but cannot directly rename the conversation.
+
 Every meaningful engineering response must separate:
 
 1. **Changed:** repository, branch, commit, and files/features changed.
