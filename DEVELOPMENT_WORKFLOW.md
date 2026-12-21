@@ -941,3 +941,8 @@ Esri's [CIMGroupLayer SDK reference](https://doc.esri.com/en/arcgis-pro/latest/s
 ### Group aggregate consistency checks — 2026-12-21
 
 Importer head advanced to `590bfdf6fc4aae5b9053253db5f66a3b531c6d82`. The private-fixture test now fails closed unless (a) the group-layer type histogram count equals the import-plan group-layer count and (b) the group-child histogram's weighted total equals the graph's nested map-layer reference count. Both checks run before aggregate output. Fresh exact-head push/PR CI must validate these checks.
+
+ 
+### Sanitized group-layer type allowlist — 2026-12-21
+
+Importer head advanced to `c03bd8aacb4bf54448bf5cd18b2d5a0586846578`. The aggregate group-layer type histogram now emits only the fixed labels `CIMGroupLayer`, `CIMSubtypeGroupLayer`, or `OtherGroupLayerType`; unknown type strings from fixture CIM are not copied to CI output. A regression test injects a sensitive unknown type/object identity and asserts that only the fixed bucket appears. This is an additional privacy safeguard before interpreting group-child multiplicity. Fresh exact-head CI is required.

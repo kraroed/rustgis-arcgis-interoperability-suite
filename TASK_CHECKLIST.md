@@ -1296,3 +1296,10 @@ The fresh importer run successfully checked out the private fixture repository o
 - [x] Assert graph group-type count equals import-plan group count.
 - [x] Assert weighted group-child histogram equals nested map-layer reference count.
 - [ ] Verify fresh exact-head push/PR CI at importer head `590bfdf6fc4aae5b9053253db5f66a3b531c6d82`.
+
+
+### Group-layer type-label privacy — 2026-12-21
+
+- [x] Restrict group-layer type histogram labels to fixed allowlisted values.
+- [x] Add regression coverage proving unknown CIM type strings and object identifiers are not emitted.
+- [ ] Verify fresh exact-head fixture-enabled CI at importer head `c03bd8aacb4bf54448bf5cd18b2d5a0586846578`.
