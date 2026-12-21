@@ -16,6 +16,7 @@ Complete this gate before making any project-specific status claim, recommendati
 - [ ] Establish the session baseline: approved scope/milestone, current implementation, exact verified code/CI/artifact, outstanding gates, latest user test, and next acceptance criterion.
 - [ ] Present a concise startup report with repository refs/SHAs and evidence. If any essential source cannot be accessed, mark the gate blocked and do not guess or proceed with dependent work.
 - [ ] If recommending a fresh conversation for continuity, provide a suggested title and a complete copy-ready `Refresh memory —` prompt carrying the exact active task and next acceptance criterion; do not imply the assistant can rename the conversation.
+- [ ] At the end of every assistant response during active suite work, include a complete copy-ready handoff prompt with a suggested `RustGIS ArcGIS Importer — ...` title and a first message beginning `Refresh memory —`, preserving current task, repositories/branch/PR/head, verified progress, CI/artifacts, blockers, constraints, documentation obligations, and next acceptance criterion—even when not recommending a new conversation.
 
 ## Task record
 
