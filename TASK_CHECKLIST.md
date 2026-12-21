@@ -1310,3 +1310,14 @@ The fresh importer run successfully checked out the private fixture repository o
 - [x] Separate group-child references from all nested map-layer references.
 - [x] Validate child histogram against group-child count only.
 - [ ] Verify exact-head push/PR CI at importer head `5928ba5ba089726a34d0ebbf833b963b61c7f611`.
+
+
+### Private fixture structural analysis — 2026-12-21
+
+- [x] Complete fixture-enabled push CI on Windows, macOS, and Linux at importer head `5928ba5ba089726a34d0ebbf833b963b61c7f611`.
+- [x] Confirm 12 CIMSubtypeGroupLayer instances, 46 group-child references, ten multi-child groups, maximum ten children, and zero unresolved map-layer references in fixture index 3.
+- [x] Confirm no regular CIMGroupLayer instances exist in the current private fixture set.
+- [x] Verify privacy assertions and aggregate consistency checks before logging.
+- [ ] Add a same-map subtype-group visual-oracle fixture (candidate: Esri Utility Network Display package) and compare its serialized child sequence with the tutorial's initial Contents-pane screenshot.
+- [ ] Obtain a separate ordinary CIMGroupLayer fixture/oracle if regular group layer ordering remains in scope.
+- [ ] Keep planner ordering provisional until evidence is sufficient.

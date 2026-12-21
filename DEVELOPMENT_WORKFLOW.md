@@ -951,3 +951,18 @@ Importer head advanced to `c03bd8aacb4bf54448bf5cd18b2d5a0586846578`. The aggreg
 ### Group-child accounting boundary — 2026-12-21
 
 Importer head advanced to `5928ba5ba089726a34d0ebbf833b963b61c7f611`. The parser traverses nested layer collections beyond group layers (including other composite-layer definitions), so total nested map-layer references are not necessarily equal to group-child references. A separate group-child reference count is now emitted, and the child-count histogram is checked against that group-only count. Total nested references remain separately reported. This keeps the new statistics semantically scoped and privacy-safe. Fresh exact-head CI must validate.
+
+ 
+### Completed private fixture structural analysis — 2026-12-21
+
+Importer head `5928ba5ba089726a34d0ebbf833b963b61c7f611` passed the push workflow on all three platforms in [run 50827680534](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50827680534). All platforms checked out private fixtures, passed 13 package inspection tests, and passed 184 unified plugin foundation tests. Same-head PR run [50827693106](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50827693106) passed Linux and Windows; macOS was still queued at the time of this note.
+
+Sanitized aggregate findings:
+- Fixture indices 1 and 2 contain zero group layers.
+- Fixture index 3 contains 12 group-like layers, all CIMSubtypeGroupLayer; no regular CIMGroupLayer instances were found.
+- The third fixture contains 46 group-child references across those 12 groups. Child-count distribution: 1 child × 2 groups, 2 × 4, 3 × 2, 5 × 2, 10 × 2. Ten groups have multiple children; maximum child count is 10.
+- All 72 map-layer references in the third fixture resolved; none were unresolved.
+
+Privacy assertions and aggregate consistency checks passed before output. No private fixture details are disclosed. This is real structural evidence for CIMSubtypeGroupLayer only; it does not prove serialized sibling direction or validate ordinary CIMGroupLayer. Keep planner ordering provisional.
+
+**Candidate visual oracle:** Esri's [Configure a map for ArcGIS Utility Network tutorial](https://learn.arcgis.com/en/projects/configure-a-map-for-arcgis-utility-network/) shows the original map's expanded subtype group with two children in the Contents pane and links to the matching public [Utility Network Display project package](https://arcgis.com/sharing/rest/content/items/7b4ffab427e4486582049184b062d9ce/data). Adding this package to the private fixture repo would enable a same-map serialized-versus-visible subtype-group comparison. The tutorial page identifies the screenshot as the initial project state, before later edits.
