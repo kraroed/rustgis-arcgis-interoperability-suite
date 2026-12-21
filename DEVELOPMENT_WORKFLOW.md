@@ -971,3 +971,10 @@ Privacy assertions and aggregate consistency checks passed before output. No pri
 ### Optional same-map subtype-group oracle test prepared — 2026-12-21
 
 Importer head advanced to `104a0c63ee450851139d401f898bbdf8c51eb799`. A conditional fixture test is ready for Esri's public Utility Network Display project package. If present in the private fixture checkout, it captures the APRX graph in memory, selects the documented Structure Line CIMSubtypeGroupLayer, and compares its serialized child sequence with the tutorial's initial Contents-pane screenshot sequence. The test uses fixed generic failure messages and emits no group/child names, paths, object identifiers, or raw CIM. It skips until the optional package is added. Full package extraction remains prohibited.
+
+
+### Ordinary CIMGroupLayer evidence boundary — 2026-12-21
+
+Current Esri documentation for group layers describes the Contents pane and explicitly allows sublayers to be in any order, but it does not specify the serialization direction of `CIMGroupLayer.Layers` relative to the visible pane. This is not sufficient evidence to infer array reversal. The Madrid Solar tutorial's ordinary group is created during a live tutorial workflow; a matching saved APRX/PPKX at the same initial state was not found, so it cannot serve as a same-map oracle. Keep ordinary group ordering provisional and production logic unchanged until a downloadable saved project and independently documented initial Contents-pane sequence are paired.
+
+Exact importer head `5b79045af3ad9eaa36fb972dfa66a79673497aad`: push Linux/Windows and PR Linux/Windows passed; macOS is queued in both runs. The four completed jobs ran the subtype visual oracle, 13 package-inspection tests, and 185 unified foundation tests with private fixtures checked out. See runs 50834256605 and 50834267245.
