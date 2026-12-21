@@ -1226,3 +1226,8 @@ Importer documentation commits: design c10353570872b280efce69c74e0f0b331bcf7c83;
 - [ ] Inspect only sanitized aggregate log lines and confirm whether the newly added package contains group-layer/nested references; confirm no private details are disclosed.
 - [ ] Obtain a complete same-map expected Contents-pane order before accepting serialized `CIMGroupLayer.Layers` direction. Counts and serialized indices alone do not prove visual order.
 - [ ] Keep planner ordering provisional, PR #5 draft, host execution disabled, and manifest permissions files-only.
+
+ 
+### First fixture-enabled CI attempt — schema assertion correction — 2026-12-21
+
+The fresh importer run successfully checked out the private fixture repository on all three platforms. The Linux PR job then failed at a stale test assertion expecting `archive_format` at the package-report root; the actual report schema places it under `inspection_summary`. The failure occurred before APRX graph parsing/aggregate assertions and is not a parser failure or fixture finding. Importer PR #5 head `8dca0853aaff986cd8286961d5abe897a6262ded` corrects the assertion. Fresh exact-head push/PR CI is now required; do not accept the previous run as fixture validation.
