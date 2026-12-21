@@ -657,3 +657,8 @@ The optional Esri Utility Network Display visual-oracle test now executes succes
 At importer documentation head `5b79045af3ad9eaa36fb972dfa66a79673497aad`, push Linux passed with 13 package-inspection tests and 185 unified foundation tests; the visual oracle ran and passed. Push Windows was still in progress and macOS queued; PR Linux/Windows were still in progress and macOS queued. Earlier macOS jobs were cancelled by concurrency and are not accepted as passes. Exact-head runs: [push 50834256605](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50834256605) and [PR 50834267245](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50834267245).
 
 The fourth fixture includes both ordinary CIMGroupLayer and subtype group types (2 and 12 respectively), but no ordinary-group screenshot oracle has been established. The tutorial-derived Madrid Solar Project example documents an ordinary group with two named children, but its workflow adds a live web feature layer to a new map and does not provide a saved matching APRX/PPKX in the tutorial. It is therefore not yet a valid serialized-versus-original-project oracle. Keep ordinary CIMGroupLayer direction provisional.
+
+
+### Exact-head visual-oracle CI status — 2026-12-21
+
+At importer documentation head `5b79045af3ad9eaa36fb972dfa66a79673497aad`, the visual-oracle test passed on push Linux and Windows and PR Linux. Each completed job checked out private fixtures and passed 13 package-inspection tests and 185 unified foundation tests. PR Windows remained in progress and macOS was queued in both runs at this update. Earlier macOS jobs were cancelled and are not counted as successful. The subtype result does not establish ordinary CIMGroupLayer ordering.
