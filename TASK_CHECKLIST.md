@@ -1529,3 +1529,12 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 - [x] Add aggregate-only map/group field-presence and child label-value comparison diagnostics at importer commit `5ac74d34ae4438a568f78babf61a61865220c2e6`.
 - [ ] Pass exact-head CI for `5ac74d34ae4438a568f78babf61a61865220c2e6` on Windows, Linux, and macOS with private fixtures checked out; inspect sanitized output.
 - [ ] Establish the actual CIM map identity and visible-label representation before selecting the parent group. Do not weaken the eight-label screenshot oracle or change production ordering.
+
+### Nested APRX label search — 2026-12-22
+
+- [x] Reconcile exact-head push run [51154242991](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51154242991) and PR run [51154253953](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51154253953) at importer docs head `70c1769dfedf0a40b3af63e76b58712337417776`: Windows passed, Linux failed the candidate-identity oracle, and macOS was queued at the last poll.
+- [x] Inspect both Linux logs: identical aggregate diagnostics show 14 group candidates, two fully resolved eight-child candidates, zero expected screenshot labels in tested child `name`/`description`/`uri` fields, and no proven target map/group. This is not an ordering mismatch.
+- [x] Extend test-only diagnostics at importer commit `fe4542be1ccaba5f3d517410a9b43401ecd00730` to search all CIM nodes and count exact/substring screenshot-label matches by CIM type and selected textual field. No source values or raw CIM are emitted.
+- [ ] Pass exact-head importer push and PR CI on Windows, Linux, and macOS with the private fixture checkout; inspect the all-node label-match aggregates.
+- [ ] If expected labels appear on other CIM node types, trace their relationship to the actual map/group references without printing private values. If they do not appear, reassess the screenshot-to-package evidence before further parser changes.
+- [ ] Keep the eight-label screenshot order unchanged, nested ordering provisional, production graph/order unchanged, PR #5 open/draft/unmerged, host execution disabled, manifest files-only, and RustGIS minimum target v0.11.0.
