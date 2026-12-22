@@ -1568,3 +1568,16 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 - [x] Add test-only per-expected-label parent-presence and order-depth counters in importer commit d45aaeb8f47887b1ee1bee70568e6622f85e95cc.
 - [ ] Inspect Linux output from exact-head push run 51162209568 and PR run 51162220337. Do not conclude expected labels are map-root until per-label counts confirm it.
 - [ ] Establish the actual parent relationship and serialized sibling sequence before changing production traversal or accepting nested order.
+
+
+## Nested APRX parent relationship investigation — 2026-12-22
+
+- [x] Exact-head per-label diagnostics distinguish root references from failed parent-node joins.
+- [x] Evidence at importer head `b20ec796c098c17c976ceb35385d8e03b80a4a43`: all eight tutorial labels have 0 parented and 2 map-root occurrences each, at order depth 1.
+- [x] Confirm that two other eight-child groups are false candidates; do not use them as ordering evidence.
+- [ ] Inspect exact-head CI for test-only parent-label search commit `50626c42a0cda7a079fcff58cbf252a18af9d803`.
+- [ ] Identify whether the parent label/relationship lives in a CIM structure outside the current map-layer reference traversal, or whether the screenshot and fixture do not correspond.
+- [ ] Only after parent identity and direct children are established, test serialized sibling order; do not change production ordering from the current evidence.
+
+PR #5 remains open, draft, and unmerged. No production parser/ordering change, permission escalation, RustGIS installation, or desktop acceptance is authorized or claimed.
+
