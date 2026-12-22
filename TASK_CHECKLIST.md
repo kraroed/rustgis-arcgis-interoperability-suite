@@ -1547,3 +1547,13 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 - [ ] Inspect exact-head push/PR CI after documentation commits and review the map-reference aggregates.
 - [ ] Establish whether the eight references share one parent and determine their serialized order before changing graph traversal or accepting the screenshot oracle.
 - [ ] Keep PR #5 open/draft/unmerged, host execution disabled, manifest files-only, and RustGIS minimum target v0.11.0.
+
+
+### Nested APRX parent oracle — map-reference relationship findings — 2026-12-22
+
+- [x] Reconcile exact-head importer CI for documentation head 59cda1571bfc66709eb0062c51272a7e47a13568: Linux push and Linux/macOS PR jobs failed the existing parent-candidate assertion; PR Windows passed; push macOS was queued at last poll. These are oracle-identification failures, not ordering mismatches.
+- [x] Inspect sanitized map-reference counts: all eight screenshot labels occur twice as map-layer references across the captured maps; their types are heterogeneous (CIMVectorTileLayer, CIMUtilityNetworkLayer, CIMSubtypeGroupLayer, CIMGroupLayer). Overall map references: 22 map-root and 108 with parents; order-path depths 1 and 2 respectively.
+- [x] Add test-only parent type/direct-child-count/expected-label-coverage diagnostics in importer commit 215012c2b0ab9bee2f7983002fa2a2b71850da71. No production graph or ordering behavior changed.
+- [ ] Inspect exact-head push and PR CI for commit 215012c2b0ab9bee2f7983002fa2a2b71850da71; determine whether the expected labels share a common parent and whether that parent has additional direct children.
+- [ ] Do not change production traversal or ordering until parent relationships and the actual serialized sibling sequence are established. Keep the eight-label screenshot oracle provisional.
+- [ ] Keep PR #5 open/draft/unmerged, host execution disabled, manifest files-only, and RustGIS minimum target v0.11.0.
