@@ -1502,7 +1502,7 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 ## Nested APRX group-order investigation — 2026-12-22
 
 - [x] Re-read suite governance, importer README/status/design, and relevant package-inspection tests before continuing.
-- [x] Reconcile the two prior exact-head runs: Linux push/PR failed the nested-parent candidate lookup; the completed push Windows job also failed that lookup. The push Windows job subsequently completed successfully only after the preserved importer test step; the unified foundation test step failed on the same oracle.
+- [x] Reconcile the two prior exact-head runs: Linux push/PR failed the nested-parent candidate lookup; the completed push Windows job also failed that lookup. The push Windows job concluded with failure: the preserved importer test step passed, but the unified foundation test step failed on the same oracle.
 - [x] Inspect sanitized diagnostics: two Structure Line candidates, zero candidate parents, zero complete parent child sets. Confirm this is parent identification failure, not ordering mismatch.
 - [x] Inspect graph implementation: recursive parent references are emitted as `parent_layer_part` and `parent_layer_object_path`; do not change production graph or ordering without evidence.
 - [ ] Validate the signature-based parent candidate test at importer head `d60ddce49a91aa3d625f076f787ee3ec2adcd068` on push and PR Windows/Linux/macOS with private fixtures checked out.
