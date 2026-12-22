@@ -1592,3 +1592,12 @@ PR #5 remains open, draft, and unmerged. No production parser/ordering change, p
 - [ ] Reframe or retire the nested-group oracle only after map identity and serialized root order are confirmed; no production traversal/order changes before then.
 
 Exact-head push run [51163249077](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51163249077) and PR run [51163260558](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51163260558) had Linux nested-oracle failures; macOS was queued and Windows was in progress at the inspection checkpoint. This is a test-oracle/parent-identification issue, not evidence of an order mismatch. PR #5 remains open/draft/unmerged; files-only manifest and disabled host execution remain mandatory.
+
+
+### APRX map-root parent identity and ordered sibling oracle — 2026-12-22
+
+Importer follow-up commit [558948d617923a668b8d6934952ef0006254c552](https://github.com/kraroed/rustgis-arcgis-import/commit/558948d617923a668b8d6934952ef0006254c552) replaces the failed nested-group assumption with a test-only map-root oracle. It requires an exact normalized `CIMMap.name` match for the visible heading, all eight tutorial labels exactly once per matching map, resolved depth-1/root references, and the expected serialized sibling sequence. The production APRX graph and ordering code are unchanged.
+
+The prior exact-head runs 51163249077 (push) and 51163260558 (PR) found two CIMMap-name substring matches and all eight labels as map-root references twice each. Linux failed the old group-candidate assertion. Windows' raw log also contained the same failing unittest, but the job was reported successful because PowerShell did not propagate the test process's nonzero exit code; the unified test step now uses Bash on Windows. macOS was cancelled. The new exact-head push/PR CI is the acceptance gate; do not claim the map-root interpretation or ordering until the new oracle passes on all three platforms.
+
+Keep Temporal Resolution ordinary CIMGroupLayer ordering and Structure Line subtype ordering as independent evidence. Keep PR #5 open/draft/unmerged, host execution disabled, and the importer manifest files-only.
