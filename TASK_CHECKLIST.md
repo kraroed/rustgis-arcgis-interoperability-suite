@@ -1451,3 +1451,14 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 - [x] Exact-head PR workflow `50922309140` was already green on all three platforms; its three platform artifacts were downloaded and structurally inspected as recorded above.
 - [ ] Desktop installation/runtime acceptance, live native FileGDB catalog verification, real-world project conversion, and visual/fidelity review remain unperformed.
 - [ ] PR #5 remains open, draft, and unmerged pending subsequent acceptance gates and explicit user approval. Host execution disabled; manifest permissions files-only.
+
+
+## v0.12.0 API compatibility and exact-head CI gate — 2026-12-22
+
+- [x] Compare RustGIS v0.11.0 and v0.12.0 plugin ABI, permission enum, plugin documentation, command surface, and relevant group/layer/project command implementations.
+- [x] Confirm plugin ABI remains version 1 and permissions remain `edit`, `files`, and `network`; retain the importer's minimum RustGIS 0.11.0 and files-only permission.
+- [x] Confirm the v0.11.0 reconstruction command subset remains present in v0.12.0: `map.import`, `layer.addData`, `group.add`, `group.move`, `group.set`, `group.scaleRange`, `group.setParent`, `layer.group`, `layer.move`, and `info.project`.
+- [x] Record the boundary: v0.12.0 adds package-aware native Add Data; v0.11.0 refuses Esri packages; v0.12.0 adds contained datasets but drops ArcGIS project documents. This does not implement APRX reconstruction.
+- [x] Close exact-head CI at importer head `7f79fde826438594d7be380ee50b6bea36b64ebe`: push run [51077145160](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51077145160) and PR run [51077161432](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51077161432) both completed successfully on Windows, Linux, and macOS. Latest PR attempt 5 jobs: macOS `157822480392`, Windows `157822483740`, Linux `157822579718`.
+- [ ] Define a deterministic v0.11.0 project-reconstruction plan schema and tests for an empty native project skeleton, one-map import, and safe layer/group operations before any host execution.
+- [ ] Desktop install/runtime acceptance, live native FileGDB catalog verification, real-world project conversion, and visual/fidelity review remain unperformed. PR #5 remains open/draft/unmerged; host execution disabled; manifest permission files-only.
