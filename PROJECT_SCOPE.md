@@ -1005,3 +1005,10 @@ This is a test candidate, not an accepted result. Exact-head push and PR workflo
 ### Nested-group oracle diagnostic refinement — 2026-12-22
 
 The first broadened CI diagnostic still found zero target and parent label matches, so the visible Contents-pane labels have not yet been tied to CIM references. Importer commit `0522129b53f13fe6fe33cb52e4db5b4168962f08` refines the test to normalize candidate labels (case-folding and removing punctuation/spacing) and emit only counts for matching target/parent label tokens. This will distinguish a name-normalization mismatch from an absent candidate without logging private fixture names or paths. The nested group type and serialized order remain unknown pending exact-head CI.
+
+
+### Replacement nested-group oracle — 2026-12-22
+
+The proposed Dirty Areas screenshot was not usable as a map-layer graph oracle for the current Utility Network Display fixture: sanitized diagnostics found zero matching target labels in the parsed map-layer references. This does not establish how utility-network internal sublayers are represented; the candidate was dropped rather than treated as a CIMGroupLayer.
+
+The replacement is the tutorial's initial-state Contents-pane screenshot at step 4. It shows `Water Distribution Editor` expanded with eight direct children in visible order: Light Gray Reference, Water Utility Network, Water Device, Water Assembly, Water Junction, Structure Junction, Structure Line, Water Networks. Structure Line is visibly a child group and its own two-child subtype order already has a passing visual-oracle test. Importer commit `14300636327776d16cbb52dc4e0185c9c2d778cf` adds `test_utility_network_display_nested_parent_group_order_matches_esri_tutorial` to compare the parent group's serialized order and verify the nested group child. This is pending exact-head three-platform CI; no production ordering change is authorized by the test alone.
