@@ -1056,3 +1056,12 @@ PR #5 remains open, draft, and unmerged. Host execution remains disabled; manife
 The push workflow [50922304586](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50922304586) at importer head `07a968198745f5644c4872a2a5fbdb51762096fb` has completed successfully. Only the previously cancelled macOS job was rerun; it passed as job `157203519592`. Windows job `157203521684` and Linux job `157203602409` are successful in the latest attempt. The exact-head PR workflow `50922309140` had already passed all three platforms, with its platform artifacts downloaded and structurally inspected.
 
 The earlier note that the push macOS job remained queued is historical and superseded by this completion record. No code changes were made for the rerun. Keep PR #5 open/draft/unmerged, host execution disabled, and manifest permissions files-only. Desktop/runtime, project reconstruction, conversion, and visual-fidelity acceptance remain separate gates.
+
+
+## RustGIS v0.12.0 compatibility review and exact-head validation — 2026-12-22
+
+The v0.12.0 source-level compatibility comparison is complete. The plugin ABI remains version 1, the permission model remains unchanged, and the reconstruction command subset used by the importer design is present in both v0.11.0 and v0.12.0. RustGIS v0.12.0 adds native package-aware Add Data, but v0.11.0 refuses Esri package files and v0.12.0's package workflow drops project-document resources. Keep the current PR #5 target at v0.11.0 and do not conflate native package dataset addition with APRX project reconstruction. Details are recorded in `NATIVE_CAPABILITY_AUDIT.md` and importer `PROTOTYPE_STATUS.md`.
+
+The importer exact head `7f79fde826438594d7be380ee50b6bea36b64ebe` passed both push run [51077145160](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51077145160) and PR run [51077161432](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51077161432) on Windows, Linux, and macOS. The PR run's latest attempt 5 jobs were macOS `157822480392`, Windows `157822483740`, and Linux `157822579718`, all successful. PR #5 remains open, draft, and unmerged.
+
+Next gate: define and test a deterministic v0.11.0 reconstruction-plan schema (empty project skeleton, one-map import, data additions, group hierarchy/order) without enabling host execution. Keep manifest permission files-only and preserve license-free operation. Desktop/runtime, actual conversion, and visual-fidelity acceptance remain separate and unclaimed.
