@@ -218,11 +218,11 @@ For each review:
 
 | Field | Baseline |
 |---|---|
-| RustGIS version | 0.11.0 |
-| Release date | 2026-12-14 |
-| Baseline recorded | 2026-12-17 |
-| Compatibility status | v0.11.0 remains the latest published target baseline; current upstream main has unreleased native ArcGIS package and expanded FileGDB listing/add-data behavior. Source-level refresh recorded 2026-12-20; full suite validation pending |
-| Latest upstream source reviewed | `opengeos/RustGIS` main `dc0e4ed05df23cb7f6810e356d76301b2c83e7e6` (2026-12-20T01:50:12Z); not a published release |\n| Native ArcGIS package capability | Present in upstream main via `1cc17f86`, not in published v0.11.0; see `NATIVE_CAPABILITY_AUDIT.md` |\n| Review cadence | Weekly |
+| Latest published RustGIS release | 0.12.0 (2026-12-21) |
+| PR #5 minimum-version compatibility target | 0.11.0 |
+| Latest compatibility review | 2026-12-22 |
+| Compatibility status | Published latest is v0.12.0; ArcGIS Import PR #5 intentionally remains minimum RustGIS 0.11.0. Plugin ABI v1 and the inspected reconstruction command subset are unchanged across tags; v0.12.0 native package Add Data drops project documents. Source-level review only; no v0.12 desktop/runtime test |
+| Latest release source reviewed | `opengeos/RustGIS` v0.12.0 tag `143e916b667f8c49f614f86204360d83e338fac5` |\n| Native ArcGIS package capability | Published in v0.12.0; adds contained datasets but drops APRX/MAPX/LYRX/PAGX/MXD/LYR project documents; see `NATIVE_CAPABILITY_AUDIT.md` |\n| Review cadence | Weekly |
 | Deadline policy | No fixed deadlines; quality and phase gates govern progress |
 
 
@@ -969,3 +969,16 @@ The test addition does not change production ordering behavior. The exact-packag
 At importer head `3452d8902fb067f02905dc7cb7711f1ddae9aa45`, push run [50839301021](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50839301021) has completed successfully on macOS, Linux, and Windows. The ordinary-group regression test `test_ordinary_group_layer_children_follow_serialized_array_order` passed in all three push jobs. All three jobs checked out the private fixture repository. Three platform artifacts were uploaded (Linux, Windows, macOS); they have not yet been downloaded or inspected, so package integrity is not claimed.
 
 PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50839313619) has successful Windows and Linux jobs; macOS remains queued at this update. The same ordinary-group regression test passed in both completed PR jobs, and both checked out the private fixtures. Two PR artifacts (Windows and Linux) were uploaded and have not yet been inspected. Keep the full PR cross-platform gate pending until macOS completes. PR #5 remains open, draft, and unmerged; branch `feature/license-free-aprx-inspection`; base `improvement/ppkx-inspection-coverage-report`; host execution disabled; manifest permissions files-only. No RustGIS installation, real-world conversion, or desktop visual acceptance was performed in this CI cycle.
+
+
+## RustGIS v0.12.0 release and APRX reconstruction compatibility update — 2026-12-22
+
+The latest published RustGIS release is [v0.12.0](https://github.com/opengeos/RustGIS/releases/tag/v0.12.0), published 2026-12-21 at tag target `143e916b667f8c49f614f86204360d83e338fac5`. This supersedes older ledger statements that v0.11.0 is the latest published release. The unified ArcGIS Import PR #5 intentionally retains `minRustgisVersion: 0.11.0`; release publication does not imply the user installed v0.12.0.
+
+A source-level comparison of v0.11.0 (`277d8b3f0a659a79931e0eb1a58276c92b3691a7`) and v0.12.0 reviewed `docs/plugins.md`, `crates/plugins/src/manifest.rs`, `crates/engine/command-surface.txt`, and relevant group/layer/project command implementations. Plugin ABI remains version 1, the permission model remains `edit`/`files`/`network`, and the inspected native reconstruction commands remain present in both releases: `map.import`, `layer.addData`, `group.add`, `group.move`, `group.set`, `group.scaleRange`, `group.setParent`, `layer.group`, `layer.move`, and `info.project`. The inspected group-parent/move and layer-move implementations retain their v0.11 semantics.
+
+RustGIS v0.12.0 adds native package-aware Add Data; v0.11.0's Add Data path refuses Esri package files. The v0.12.0 package path adds contained datasets but drops project-document resources (APRX, MAPX, LYRX, PAGX, MXD, and LYR). It does not reconstruct project maps, groups, order, layouts, or project metadata. Keep package data ingestion separate from APRX reconstruction and retain the v0.11.0 compatibility target unless a version change is explicitly approved and runtime-tested.
+
+The existing planning-only reconstruction prototype is schema version 1 with a deterministic command schedule and fake-host transaction runner. Tests cover empty reachable maps, staging/save/import, stable IDs, nested groups, mixed outline ordering, failure injection, rollback, and budget preflight. This remains test-only; no production host adapter or real host execution is enabled. The proposed `edit` + `files` permission, install-prompt explanation, and disposable-project desktop test plan remain unapproved. Keep the packaged manifest files-only and PR #5 draft/open/unmerged.
+
+Current exact importer head `b3394c0cce4fc17a72c9f4e1fb674203a048f763` contains documentation-only updates after validated code. Exact-head push run [51112108813](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51112108813) and PR run [51112124784](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51112124784) are pending at the time of this entry; suite governance run [51112126438](https://github.com/kraroed/rustgis-arcgis-interoperability-suite/actions/runs/51112126438) passed. Do not treat pending importer workflows as green. M4/M6 and the overall phase acceptance gates remain open because desktop installation, real-world conversion, output inspection, and fidelity review have not been performed.
