@@ -729,3 +729,10 @@ Compatibility actions before changing the importer target or enabling runtime re
 - Record v0.12.0 installation/runtime evidence separately; release publication and source/PR inspection do not prove the user's installed version or desktop behavior.
 
 This review is a release-note and merged-source capability finding only. No v0.12.0 desktop installation or runtime test was performed.
+
+
+## Importer exact-head push CI rerun completed — 2026-12-22
+
+The separate push workflow [50922304586](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50922304586) for importer head `07a968198745f5644c4872a2a5fbdb51762096fb` is now completed successfully. Its previously cancelled macOS job was rerun individually and passed (job `157203519592`); Windows `157203521684` and Linux `157203602409` also passed. This corrects the earlier pending/cancelled status recorded in the historical entries above. The exact-head PR workflow `50922309140` was independently green on all three platforms and its artifacts were structurally inspected.
+
+This CI result validates the tested source/test suite on those runners only. It does not establish RustGIS desktop runtime behavior, native package-add interoperability, APRX reconstruction, or visual fidelity. PR #5 remains open, draft, and unmerged; no host execution or permission escalation is authorized.
