@@ -1491,3 +1491,9 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 - [x] Add `test_utility_network_display_nested_parent_group_order_matches_esri_tutorial` at importer commit `14300636327776d16cbb52dc4e0185c9c2d778cf`; compare the parent child order and require Structure Line to resolve as a group child.
 - [ ] Pass exact-head push and PR CI on macOS, Windows, and Linux with the private fixture checkout; inspect sanitized result before accepting the parent-group order.
 - [ ] Keep production nested-group ordering provisional until the oracle passes; do not generalize beyond the evidenced parent group and nested child type.
+
+
+### Nested parent matcher refinement — 2026-12-22
+
+- [x] Replace visible parent-label matching with parent-reference traversal from the already-verified Structure Line subtype child (importer commit `ef459d6dd997f0db10ac1ad475b2e7685e5cf207`).
+- [ ] Review sanitized candidate counts and exact eight-child signature on macOS, Windows, and Linux before accepting nested parent ordering.
