@@ -1442,3 +1442,12 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 - [x] Checked latest published RustGIS release: v0.12.0, published 2026-12-21. Native Add Data package support was added, but the release/merged implementation explicitly reports ArcGIS project-document resources as dropped. Keep v0.11.0 as the current PR #5 compatibility target pending a deliberate v0.12.0 API review; do not infer user installation.
 - [ ] Before any runtime reconstruction change, complete the v0.12.0 native plugin/API compatibility comparison and update the capability audit with source-level evidence.
 - [ ] No desktop install, v0.12.0 runtime test, project reconstruction, or visual fidelity acceptance is claimed by this CI/release review.
+
+
+### Push CI rerun completed — importer 07a968198 — 2026-12-22
+
+- [x] Push workflow [50922304586](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50922304586) completed successfully at exact importer head `07a968198745f5644c4872a2a5fbdb51762096fb`.
+- [x] Previously cancelled macOS job `157203519592` was rerun individually and passed; Windows job `157203521684` and Linux job `157203602409` also report success in the latest attempt.
+- [x] Exact-head PR workflow `50922309140` was already green on all three platforms; its three platform artifacts were downloaded and structurally inspected as recorded above.
+- [ ] Desktop installation/runtime acceptance, live native FileGDB catalog verification, real-world project conversion, and visual/fidelity review remain unperformed.
+- [ ] PR #5 remains open, draft, and unmerged pending subsequent acceptance gates and explicit user approval. Host execution disabled; manifest permissions files-only.
