@@ -1508,3 +1508,13 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 - [ ] Validate the signature-based parent candidate test at importer head `d60ddce49a91aa3d625f076f787ee3ec2adcd068` on push and PR Windows/Linux/macOS with private fixtures checked out.
 - [ ] Accept only the specific eight-child parent example if all platforms find one consistent, fully resolved child signature and its ascending order matches the initial Esri screenshot.
 - [ ] Keep PR #5 open/draft/unmerged, host execution disabled, files-only manifest, and v0.11.0 minimum target. Do not claim installation, conversion, or desktop fidelity.
+
+
+### Nested APRX parent-group oracle — diagnostic refinement — 2026-12-22
+
+- [x] Reconcile exact-head importer push run [51151353469](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51151353469) and PR run [51151371750](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51151371750) at `cab5181e10351a0d40dc7a042a2d808242f7b4a8`: Linux failed the oracle, Windows passed, and macOS was queued at the last poll.
+- [x] Inspect sanitized Linux result: two fully resolved eight-child candidate groups; all 16 child names present and unique within each candidate; all child objects are `CIMFeatureLayer`; no expected screenshot labels matched; Structure Line was not recognized as a group child. This is candidate identity/name mapping failure, not an ordering mismatch.
+- [x] Add aggregate-only map-name, target-parent-label, target-map candidate, and direct CIM field-presence diagnostics at importer commit `ebc8e7822d881d9e78ce6a69be3a512b74fe5af0`.
+- [ ] Pass exact-head push and PR CI for `ebc8e7822d881d9e78ce6a69be3a512b74fe5af0` on macOS, Windows, and Linux with private fixtures checked out; inspect only sanitized aggregate output.
+- [ ] Establish whether the target map/group is absent from the current candidate sets or the visible labels are stored in another CIM field. Do not relax the eight-label screenshot sequence or change production ordering until the correct visual-oracle group is identified and its serialized order is compared.
+- [ ] Keep PR #5 open/draft/unmerged, host execution disabled, manifest files-only, and RustGIS minimum target v0.11.0. Do not claim desktop installation, real-world conversion, or visual fidelity.
