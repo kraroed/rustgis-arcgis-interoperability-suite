@@ -29,8 +29,9 @@ Current engineering notes:
 
 ## Current baseline
 
-- RustGIS baseline: **v0.11.0** (released 2026-12-14).
-- Compatibility status: baseline recorded; formal native-capability audit and per-plugin validation are pending.
+- Latest published RustGIS release: **v0.12.0** (released 2026-12-21).
+- ArcGIS Import PR #5 minimum-version target remains **v0.11.0** pending its separately documented compatibility and runtime acceptance gates.
+- v0.12.0 adds native ArcGIS package Add Data but drops project-document resources; it does not replace APRX project reconstruction. See `NATIVE_CAPABILITY_AUDIT.md` and `PROJECT_SCOPE.md`.
 - No claim is made here that every target format or converter has passed production validation.
 
 
