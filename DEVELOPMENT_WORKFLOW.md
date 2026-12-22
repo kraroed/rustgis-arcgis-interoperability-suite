@@ -1088,3 +1088,10 @@ The Dirty Areas screenshot candidate was dropped because its visible label did n
 
 
 The first nested-parent oracle matcher failed to find the assumed visible parent label in the parsed CIM graph. The revised test at importer commit `ef459d6dd997f0db10ac1ad475b2e7685e5cf207` resolves the parent by following the parent-reference fields of the independently verified Structure Line subtype group, then checks the eight direct children and screenshot order. Await exact-head three-platform CI; do not infer order from the previous candidate failure.
+
+
+## Nested APRX group-order investigation — 2026-12-22
+
+The prior importer exact-head runs [push 51148137554](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51148137554) and [PR 51148150916](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51148150916) at `d906f4442e4390c4316d1693551c06f747217379` did not pass the nested-parent oracle. Linux failed with sanitized counts `nested_child_candidates=2`, `candidate_parents=0`, `candidate_child_sets=0`; the completed push Windows job showed the same result. The ordinary-group synthetic regression and independent subtype oracle passed. This was a parent-candidate resolution failure, not an ordering mismatch.
+
+The graph source was inspected and the test's parent-reference field names match the graph schema. The test was refined at importer commit `d60ddce49a91aa3d625f076f787ee3ec2adcd068` to locate a candidate parent by its complete eight-child direct-child signature across group-layer instances. It continues to require resolved children, a nested group child, and a single consistent serialized signature. Exact-head workflow run IDs for this new commit have not yet been observed; do not treat the prior runs as validation of this revision. Next gate: confirm push and PR CI on Windows/Linux/macOS with private fixtures checked out, inspect sanitized oracle output, and only then decide whether this specific parent-group order is established. No production ordering change is authorized by current evidence.
