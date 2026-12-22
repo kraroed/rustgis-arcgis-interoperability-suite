@@ -1497,3 +1497,14 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 
 - [x] Replace visible parent-label matching with parent-reference traversal from the already-verified Structure Line subtype child (importer commit `ef459d6dd997f0db10ac1ad475b2e7685e5cf207`).
 - [ ] Review sanitized candidate counts and exact eight-child signature on macOS, Windows, and Linux before accepting nested parent ordering.
+
+
+## Nested APRX group-order investigation — 2026-12-22
+
+- [x] Re-read suite governance, importer README/status/design, and relevant package-inspection tests before continuing.
+- [x] Reconcile the two prior exact-head runs: Linux push/PR failed the nested-parent candidate lookup; the completed push Windows job also failed that lookup. The push Windows job subsequently completed successfully only after the preserved importer test step; the unified foundation test step failed on the same oracle.
+- [x] Inspect sanitized diagnostics: two Structure Line candidates, zero candidate parents, zero complete parent child sets. Confirm this is parent identification failure, not ordering mismatch.
+- [x] Inspect graph implementation: recursive parent references are emitted as `parent_layer_part` and `parent_layer_object_path`; do not change production graph or ordering without evidence.
+- [ ] Validate the signature-based parent candidate test at importer head `d60ddce49a91aa3d625f076f787ee3ec2adcd068` on push and PR Windows/Linux/macOS with private fixtures checked out.
+- [ ] Accept only the specific eight-child parent example if all platforms find one consistent, fully resolved child signature and its ascending order matches the initial Esri screenshot.
+- [ ] Keep PR #5 open/draft/unmerged, host execution disabled, files-only manifest, and v0.11.0 minimum target. Do not claim installation, conversion, or desktop fidelity.
