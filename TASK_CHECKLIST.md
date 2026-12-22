@@ -1581,3 +1581,14 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 
 PR #5 remains open, draft, and unmerged. No production parser/ordering change, permission escalation, RustGIS installation, or desktop acceptance is authorized or claimed.
 
+
+
+### Nested APRX parent-label search follow-up — 2026-12-22
+
+- [x] Run the recursive sanitized parent-label search at importer head `20ed5d8a83bd65128e4dd8174c5cbefed9b7926e`; Linux push/PR diagnostics show two matches in `CIMMap.name`, with additional aggregate matches in other node types/fields.
+- [x] Reconcile with per-label evidence: all eight tutorial labels are map-root references twice each at depth 1; group-layer reference names do not match the visible parent label.
+- [ ] Confirm whether the visible `Water Distribution Editor` row is the map heading rather than a group layer, using the tutorial screenshot/source context.
+- [ ] Add a sanitized per-map ordered root-reference signature and compare it with the eight-label tutorial sequence.
+- [ ] Reframe or retire the nested-group oracle only after map identity and serialized root order are confirmed; no production traversal/order changes before then.
+
+Exact-head push run [51163249077](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51163249077) and PR run [51163260558](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51163260558) had Linux nested-oracle failures; macOS was queued and Windows was in progress at the inspection checkpoint. This is a test-oracle/parent-identification issue, not evidence of an order mismatch. PR #5 remains open/draft/unmerged; files-only manifest and disabled host execution remain mandatory.
