@@ -1557,3 +1557,6 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 - [ ] Inspect exact-head push and PR CI for commit 215012c2b0ab9bee2f7983002fa2a2b71850da71; determine whether the expected labels share a common parent and whether that parent has additional direct children.
 - [ ] Do not change production traversal or ordering until parent relationships and the actual serialized sibling sequence are established. Keep the eight-label screenshot oracle provisional.
 - [ ] Keep PR #5 open/draft/unmerged, host execution disabled, manifest files-only, and RustGIS minimum target v0.11.0.
+
+
+**Exact-head CI refresh — 2026-12-22:** Importer PR #5 now points to head 7f297bb361bb04a9683edf1b2c45ca6929a139ee (base c8051710226c304f7da41c01767eb552f5ffcbd6). Push run 51161286937 and PR run 51161296953 were created for that exact head. At the latest poll, push Windows/Linux were in progress and macOS queued; all three PR platform jobs were in progress. Do not mark this diagnostic gate complete until all jobs finish and the sanitized parent-coverage output is inspected.
