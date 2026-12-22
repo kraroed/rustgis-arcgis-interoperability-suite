@@ -1065,3 +1065,10 @@ The v0.12.0 source-level compatibility comparison is complete. The plugin ABI re
 The importer exact head `7f79fde826438594d7be380ee50b6bea36b64ebe` passed both push run [51077145160](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51077145160) and PR run [51077161432](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51077161432) on Windows, Linux, and macOS. The PR run's latest attempt 5 jobs were macOS `157822480392`, Windows `157822483740`, and Linux `157822579718`, all successful. PR #5 remains open, draft, and unmerged.
 
 The planning-only schema version 1, schedule builder, and fake-host transaction runner already exist; tests cover empty reachable maps, staging/save/import, stable IDs, nested groups, mixed outline ordering, failure injection, rollback, and budget preflight. These remain test-only and do not constitute a production host adapter. The next user gate is explicit approval of the proposed `edit` + `files` permission, install-prompt explanation, and disposable-project desktop test plan. Until then, keep the manifest files-only, execution disabled, and PR #5 draft. Desktop/runtime, actual conversion, and visual-fidelity acceptance remain separate and unclaimed.
+
+
+## APRX reconstruction command permission review — 2026-12-22
+
+The v0.11.0 source audit confirms that `map.activate` and `info.project` are view-only, `map.save` is view-only with a file effect, and the required project/layer/group creation and append commands are mutating. `layer.addData` and `map.import` require both edit and files; `map.save` requires files; group and map mutations require edit. Detailed command-by-command source references are recorded in the importer permission/test plan and suite `NATIVE_CAPABILITY_AUDIT.md`.
+
+This resolves command classification but does not approve the proposed permission change. The current plugin remains files-only and execution-disabled until the user explicitly approves edit+files, the not-sandboxed process-plugin explanation, and the disposable-project desktop test plan.
