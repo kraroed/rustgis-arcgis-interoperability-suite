@@ -1619,3 +1619,18 @@ Importer head `558948d617923a668b8d6934952ef0006254c552` has exact-head push run
 - [x] Keep PR #5 open/draft/unmerged, host execution disabled, manifest permissions files-only, and RustGIS minimum target v0.11.0.
 - [ ] Continue with the next independent ordering/fidelity acceptance criterion; no production order change is justified by this investigation.
 - [ ] Do not claim desktop installation, real-world project reconstruction, or visual-fidelity acceptance until separately tested.
+
+
+### CIMMap drawing-order direction correction — 2026-12-22
+
+- [x] Review the Esri `CIMMap` class contract: the map contains an ordered layer list and each layer draws on top of its preceding layers; the `CIMMap.Layers` property is the layer-repository-path array.
+- [x] Confirm the Contents pane's Drawing Order tab is top-to-bottom, with layers at the top drawing above those below.
+- [x] Identify that the prior map-root oracle compared ascending serialized indices directly with the top-to-bottom tutorial sequence, conflating serialized list order with visual order.
+- [x] Correct the test-only map-root oracle to compare the reverse of ascending `CIMMap.layers` indices with the screenshot's top-to-bottom sequence. Importer commit: `596e8b5fc7bccf416e6f0587276d673d8ead43af`.
+- [x] Update importer README, status, and reconstruction design to supersede the prior direct-equality interpretation. No production graph, parser, planner, or execution behavior changed.
+- [ ] Run exact-head push and PR CI on Linux, Windows, and macOS; inspect sanitized oracle output and confirm both matching maps pass the corrected reverse-order comparison.
+- [ ] If the corrected oracle fails, keep map-root visual order unaccepted and investigate the fixture/API mapping; do not weaken the assertion or change production ordering to force a pass.
+- [x] Keep ordinary Temporal Resolution `CIMGroupLayer` and Structure Line subtype-group evidence separate; the `CIMMap` API contract does not define their child-array direction.
+- [x] Keep PR #5 open/draft/unmerged, host execution disabled, manifest permissions files-only, and RustGIS minimum target v0.11.0.
+
+Sources: [Esri CIMMap class remarks](https://pro.arcgis.com/en/pro-app/3.4/sdk/api-reference/topic2824.html), [CIMMap.Layers property](https://pro.arcgis.com/en/pro-app/3.4/sdk/api-reference/topic2825.html), and [Contents pane drawing-order semantics](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/map-authoring/contents-pane.html).
