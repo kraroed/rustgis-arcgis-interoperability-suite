@@ -1538,3 +1538,12 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 - [ ] Pass exact-head importer push and PR CI on Windows, Linux, and macOS with the private fixture checkout; inspect the all-node label-match aggregates.
 - [ ] If expected labels appear on other CIM node types, trace their relationship to the actual map/group references without printing private values. If they do not appear, reassess the screenshot-to-package evidence before further parser changes.
 - [ ] Keep the eight-label screenshot order unchanged, nested ordering provisional, production graph/order unchanged, PR #5 open/draft/unmerged, host execution disabled, manifest files-only, and RustGIS minimum target v0.11.0.
+
+### Mixed CIM layer labels and map-reference trace — 2026-12-22
+
+- [x] Inspect exact-head CI for `30b8c639a157ae52c346fedad6edc59299d14362`: Windows passed; Linux push/PR and macOS push failed the candidate-identification assertion; PR macOS remained in progress at last poll.
+- [x] Confirm all eight screenshot labels exist in the parsed CIM graph, represented by mixed types: `CIMVectorTileLayer`, `CIMUtilityNetworkLayer`, `CIMSubtypeGroupLayer`, and `CIMGroupLayer`. The earlier feature-layer-only candidate assumption was too narrow.
+- [x] Add sanitized map-reference relationship diagnostics in importer commit `cad6211ea85edfa780cc2427321862afaa2deca1`: label counts by layer type, parent-presence counts, and order-path depths.
+- [ ] Inspect exact-head push/PR CI after documentation commits and review the map-reference aggregates.
+- [ ] Establish whether the eight references share one parent and determine their serialized order before changing graph traversal or accepting the screenshot oracle.
+- [ ] Keep PR #5 open/draft/unmerged, host execution disabled, manifest files-only, and RustGIS minimum target v0.11.0.
