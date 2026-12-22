@@ -1193,3 +1193,14 @@ The current preview reports `serialized_order_preserved` and `map_layer_array_vi
 
 Push run [51197350800](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51197350800) had Linux/Windows in progress and macOS queued; PR run [51197359753](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51197359753) had all three platform jobs in progress at the latest inspection. The preceding reverse-order attempt run [51196940899](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51196940899) is not acceptance evidence for the current head. Await exact-head PR Linux/Windows/macOS results before accepting the preview contract. Do not claim a push run for the corrected head unless one is observed.
 
+
+
+### Latest exact-head CI — conservative CIMMap direction update — 2026-12-22
+
+Importer head `07358025a4043e395a1b4013ea6fa27d24cb7678` includes the preview direction disclosure and current design/status corrections. PR #5 remains open, draft, and unmerged; base is `c8051710226c304f7da41c01767eb552f5ffcbd6`.
+
+- Push run [51197754407](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51197754407): Linux, Windows, and macOS jobs were in progress at the latest inspection. Linux and macOS were checking out private fixtures; Windows was still at repository checkout.
+- PR run [51197764551](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51197764551): all three platform jobs were queued at the latest inspection.
+- No test result or artifact from this head is accepted yet. The preceding `596e8b5` reversal attempt and `5dfd110` intermediate head are superseded; only exact-head runs for `07358025` can validate the current source and docs.
+- The next gate is exact-head push and PR CI on all three platforms, including execution of the fixture-specific map-root oracle and the new preview-contract regression. The arbitrary-project map-array visual direction remains `unverified`.
+

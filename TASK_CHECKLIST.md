@@ -1649,3 +1649,14 @@ Sources: [Esri CIMMap class remarks](https://pro.arcgis.com/en/pro-app/3.4/sdk/a
 - [ ] Obtain explicit source evidence mapping `CIMMap.Layers` serialized indices to Contents-pane direction before replacing the conservative unverified status.
 - [x] Keep ordinary Temporal Resolution `CIMGroupLayer` and Structure Line subtype-group evidence separate. Keep PR #5 open/draft/unmerged, host execution disabled, manifest permissions files-only, and RustGIS minimum target v0.11.0.
 
+
+
+### Latest exact-head CI — conservative CIMMap direction update — 2026-12-22
+
+Importer head `07358025a4043e395a1b4013ea6fa27d24cb7678` includes the preview direction disclosure and current design/status corrections. PR #5 remains open, draft, and unmerged; base is `c8051710226c304f7da41c01767eb552f5ffcbd6`.
+
+- Push run [51197754407](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51197754407): Linux, Windows, and macOS jobs were in progress at the latest inspection. Linux and macOS were checking out private fixtures; Windows was still at repository checkout.
+- PR run [51197764551](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51197764551): all three platform jobs were queued at the latest inspection.
+- No test result or artifact from this head is accepted yet. The preceding `596e8b5` reversal attempt and `5dfd110` intermediate head are superseded; only exact-head runs for `07358025` can validate the current source and docs.
+- The next gate is exact-head push and PR CI on all three platforms, including execution of the fixture-specific map-root oracle and the new preview-contract regression. The arbitrary-project map-array visual direction remains `unverified`.
+
