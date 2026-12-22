@@ -1183,3 +1183,13 @@ Importer PR #5 head `596e8b5fc7bccf416e6f0587276d673d8ead43af` updates the map-r
 - PR run [51196951831](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51196951831): Linux and Windows jobs were in progress; macOS was queued at the latest inspection.
 - Do not accept the corrected map-root visual-order oracle until exact-head push and PR runs pass on all three platforms and the sanitized oracle confirms both matching maps satisfy the reverse-order comparison.
 - Keep ordinary Temporal Resolution `CIMGroupLayer` and Structure Line subtype-group evidence independent. PR #5 remains open/draft/unmerged; host execution disabled; manifest permissions files-only; RustGIS minimum target v0.11.0.
+
+
+### CIMMap serialized-order direction — superseding follow-up — 2026-12-22
+
+Importer head `596e8b5fc7bccf416e6f0587276d673d8ead43af` briefly changed the map-root oracle to reverse ascending serialized indices based on an interpretation of the `CIMMap` class remarks. That interpretation was not sufficiently supported: the `CIMMap.Layers` property page only defines an array of layer repository paths and does not explicitly map serialized index direction to the Contents-pane sequence. The interim reverse-order change is superseded by importer head `5dfd110e5208c8ce50d71ba3bcd36fd01ad92e6a`.
+
+The current preview reports `serialized_order_preserved` and `map_layer_array_visual_direction: unverified`. The exact Utility Network Display fixture test retains the observed ascending serialized sequence match with explicit fixture-only scope. No production parser, graph traversal, planner ordering, or execution behavior changed.
+
+PR run [51197350800](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51197350800) is pending for the corrected head; Linux was queued at the latest inspection. The preceding reverse-order attempt run [51196940899](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51196940899) is not acceptance evidence for the current head. Await exact-head PR Linux/Windows/macOS results before accepting the preview contract. Do not claim a push run for the corrected head unless one is observed.
+

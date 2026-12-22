@@ -1636,3 +1636,16 @@ Exact-head CI is now registered: push run [51196940899](https://github.com/kraro
 - [x] Keep PR #5 open/draft/unmerged, host execution disabled, manifest permissions files-only, and RustGIS minimum target v0.11.0.
 
 Sources: [Esri CIMMap class remarks](https://pro.arcgis.com/en/pro-app/3.4/sdk/api-reference/topic2824.html), [CIMMap.Layers property](https://pro.arcgis.com/en/pro-app/3.4/sdk/api-reference/topic2825.html), and [Contents pane drawing-order semantics](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/map-authoring/contents-pane.html).
+
+
+### CIMMap serialized-order direction — conservative interpretation — 2026-12-22
+
+- [x] Review the Esri `CIMMap` class remarks, `CIMMap.Layers` property description, Contents-pane drawing-order documentation, and the actual published tutorial screenshot.
+- [x] Determine that the public property description identifies an array of layer repository paths but does not explicitly map ascending serialized indices to the top-to-bottom Contents-pane sequence. Do not infer a universal serialized direction from the class remarks alone.
+- [x] Supersede the interim reverse-order test change. The fixture-specific test retains its observed ascending serialized sequence match; this is evidence for that exact tutorial package only, not a universal CIMMap direction rule.
+- [x] Update the read-only preview to report `serialized_order_preserved` and `map_layer_array_visual_direction: unverified` for arbitrary projects. Production parser, graph traversal, planner sorting, and host execution remain unchanged.
+- [x] Update importer README, PROTOTYPE_STATUS.md, NATIVE_APRX_RECONSTRUCTION_DESIGN.md, and preview/test regressions. Importer head: `5dfd110e5208c8ce50d71ba3bcd36fd01ad92e6a`.
+- [ ] Complete exact-head PR CI on Linux, Windows, and macOS and inspect sanitized fixture-oracle output. PR run [51197350800](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51197350800) is pending; Linux was queued at the latest inspection.
+- [ ] Obtain explicit source evidence mapping `CIMMap.Layers` serialized indices to Contents-pane direction before replacing the conservative unverified status.
+- [x] Keep ordinary Temporal Resolution `CIMGroupLayer` and Structure Line subtype-group evidence separate. Keep PR #5 open/draft/unmerged, host execution disabled, manifest permissions files-only, and RustGIS minimum target v0.11.0.
+
