@@ -1472,9 +1472,9 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 - [ ] User explicitly approves `edit` + `files`, acknowledges the process plugin is not sandboxed, and approves the disposable-project test plan. Until then, do not change the files-only manifest or enable execution.
 
 
-### Nested ordinary CIMGroupLayer ordering oracle — 2026-12-22
+### Nested group ordering oracle — 2026-12-22
 
 - [x] Identify the Esri Utility Network tutorial's nested Contents-pane hierarchy `Water Utility Network` → `Dirty Areas` and five visible child names/order.
-- [x] Add sanitized fixture test `test_utility_network_display_nested_ordinary_group_order_matches_esri_tutorial` at importer commit `32a558940c483dbf9377d67a386a95a24520d5ba`; require same-map ordinary group parent/child, resolved direct children, and consistent candidate signatures.
+- [x] Add sanitized fixture test `test_utility_network_display_nested_group_order_matches_esri_tutorial` at importer commit `b63134cae05e7b6aee41c7c9379899d91d5153d5`; identify same-map parent/child pair, report fixed type buckets, require resolved direct children, and require consistent candidate signatures.
 - [ ] Pass exact-head push and PR CI on macOS, Windows, and Linux with the private fixture checkout; inspect sanitized results before accepting the nested ordinary-group order.
 - [ ] Do not change production ordering unless the visual oracle passes; if it fails or cannot resolve the candidate, keep nested interpretation provisional and investigate without exposing fixture details.
