@@ -1085,3 +1085,6 @@ The initial broadened nested-group diagnostic still found no target or parent la
 
 
 The Dirty Areas screenshot candidate was dropped because its visible label did not resolve to any map-layer reference in the fixture's sanitized graph. The replacement oracle is the tutorial's initial-state Water Distribution Editor group, which visibly contains eight direct children including the nested Structure Line group. Importer commit `14300636327776d16cbb52dc4e0185c9c2d778cf` adds a sanitized test to compare that parent group order and confirm the nested group child. Await exact-head three-platform push/PR CI before accepting it; no production ordering change is included.
+
+
+The first nested-parent oracle matcher failed to find the assumed visible parent label in the parsed CIM graph. The revised test at importer commit `ef459d6dd997f0db10ac1ad475b2e7685e5cf207` resolves the parent by following the parent-reference fields of the independently verified Structure Line subtype group, then checks the eight direct children and screenshot order. Await exact-head three-platform CI; do not infer order from the previous candidate failure.
