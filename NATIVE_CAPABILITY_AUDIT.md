@@ -751,3 +751,22 @@ Compared the published v0.11.0 tag (`277d8b3f0a659a79931e0eb1a58276c92b3691a7`) 
 Decision: retain the v0.11.0 minimum version and design reconstruction against that version's existing native APIs. Treat v0.12.0 package Add Data as an optional future data-ingestion capability only, subject to explicit version approval and runtime testing. This is a source-level contract review, not desktop/runtime compatibility evidence.
 
 The exact importer head `7f79fde826438594d7be380ee50b6bea36b64ebe` now has successful exact-head push [51077145160](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51077145160) and PR [51077161432](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51077161432) workflows. The PR workflow's latest attempt 5 passed on macOS (`157822480392`), Windows (`157822483740`), and Linux (`157822579718`). This closes the latest cross-platform CI gate only; it does not prove desktop runtime, package import, project reconstruction, or visual fidelity. PR #5 remains open/draft/unmerged, host execution disabled, and manifest permission files-only.
+
+
+## v0.11.0 APRX reconstruction command permission audit — 2026-12-22
+
+Direct source review resolved the host-command permission classification for the test-only reconstruction transaction. In RustGIS v0.11.0, `CommandSpec::view()` sets `mutates = false`; otherwise `CommandSpec::new` starts with `mutates = true`. The policy derives `Effect::Edits` from `mutates`, and the plugin policy checks `Permission::Edit` for `Edits`; declared `Effect::Files` separately requires `Permission::Files`.
+
+| Command | Source classification | Permission |
+|---|---|---|
+| `map.new`, `map.remove` | Mutating | `edit` |
+| `map.activate` | `.view()`, no edit effect | No `edit` requirement of its own |
+| `layer.addData` | Mutating + Files | `edit` + `files` |
+| `group.add`, `group.setParent` | Mutating | `edit` |
+| `map.save` | `.view()` + Files | `files` |
+| `map.import` | Mutating + Files | `edit` + `files` |
+| `info.project` | Read-only `.view()` | No `edit` requirement of its own |
+
+Primary source references: [navigate.rs](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/navigate.rs), [items.rs](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/items.rs), [layer.rs](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/layer.rs), [group.rs](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/group.rs), [CommandSpec::view and mutates](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/lib.rs), [effect derivation](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/policy/effects.rs), [plugin effect decisions](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/policy/decide.rs), and [plugin host command bridge](https://github.com/opengeos/RustGIS/blob/v0.11.0/crates/engine/src/cmd/plugins.rs).
+
+This confirms that `map.activate` is view-only; the `edit` requirement is still necessary for map.new/remove, layer.addData, group.add/setParent, and map.import. `map.save` needs files but not edit by itself. This is source-level permission analysis only. The process-plugin runtime is not sandboxed, so manifest permissions are host-request gates, not operating-system isolation. The user's approval for `edit` + `files` and the disposable-project desktop test plan remains outstanding; retain the current files-only manifest and execution-disabled state.
