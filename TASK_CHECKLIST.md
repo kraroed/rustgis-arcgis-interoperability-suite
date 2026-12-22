@@ -1518,3 +1518,14 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 - [ ] Pass exact-head push and PR CI for `ebc8e7822d881d9e78ce6a69be3a512b74fe5af0` on macOS, Windows, and Linux with private fixtures checked out; inspect only sanitized aggregate output.
 - [ ] Establish whether the target map/group is absent from the current candidate sets or the visible labels are stored in another CIM field. Do not relax the eight-label screenshot sequence or change production ordering until the correct visual-oracle group is identified and its serialized order is compared.
 - [ ] Keep PR #5 open/draft/unmerged, host execution disabled, manifest files-only, and RustGIS minimum target v0.11.0. Do not claim desktop installation, real-world conversion, or visual fidelity.
+
+
+### Nested APRX visual oracle — map identity follow-up — 2026-12-22
+
+- [x] Inspect exact-head Linux push run [51153384769](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51153384769) and PR run [51153397423](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51153397423) at importer head `ebc8e7822d881d9e78ce6a69be3a512b74fe5af0`.
+- [x] Confirm two map names are present but neither matches the assumed `Utility Network Display` CIM map name; zero of 14 group candidates belongs to that assumed map-name identity.
+- [x] Confirm two eight-child candidate groups are fully resolved, with eight unique child names each; zero expected screenshot labels match; all 16 children are `CIMFeatureLayer`; no Structure Line group child is identified.
+- [x] Confirm tested child object fields `name`, `description`, and `uri` are present, while tested alternative display-name fields are absent. No raw values emitted.
+- [x] Add aggregate-only map/group field-presence and child label-value comparison diagnostics at importer commit `5ac74d34ae4438a568f78babf61a61865220c2e6`.
+- [ ] Pass exact-head CI for `5ac74d34ae4438a568f78babf61a61865220c2e6` on Windows, Linux, and macOS with private fixtures checked out; inspect sanitized output.
+- [ ] Establish the actual CIM map identity and visible-label representation before selecting the parent group. Do not weaken the eight-label screenshot oracle or change production ordering.
