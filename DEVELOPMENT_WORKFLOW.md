@@ -1082,3 +1082,6 @@ This candidate remains unaccepted until exact-head push and PR CI pass on all th
 
 
 The initial broadened nested-group diagnostic still found no target or parent label matches. Importer commit `0522129b53f13fe6fe33cb52e4db5b4168962f08` now normalizes candidate labels and emits only aggregate target/parent match counts. Await exact-head CI before claiming the tutorial hierarchy has been mapped to the serialized CIM graph; no nested order result is established.
+
+
+The Dirty Areas screenshot candidate was dropped because its visible label did not resolve to any map-layer reference in the fixture's sanitized graph. The replacement oracle is the tutorial's initial-state Water Distribution Editor group, which visibly contains eight direct children including the nested Structure Line group. Importer commit `14300636327776d16cbb52dc4e0185c9c2d778cf` adds a sanitized test to compare that parent group order and confirm the nested group child. Await exact-head three-platform push/PR CI before accepting it; no production ordering change is included.
