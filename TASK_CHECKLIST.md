@@ -1478,3 +1478,7 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 - [x] Add sanitized fixture test `test_utility_network_display_nested_group_order_matches_esri_tutorial` at importer commit `b63134cae05e7b6aee41c7c9379899d91d5153d5`; identify same-map parent/child pair, report fixed type buckets, require resolved direct children, and require consistent candidate signatures.
 - [ ] Pass exact-head push and PR CI on macOS, Windows, and Linux with the private fixture checkout; inspect sanitized results before accepting the nested ordinary-group order.
 - [ ] Do not change production ordering unless the visual oracle passes; if it fails or cannot resolve the candidate, keep nested interpretation provisional and investigate without exposing fixture details.
+
+
+- [x] Refine nested-group candidate matching to normalize case, whitespace, and punctuation and report only sanitized target/parent label-match counts (importer commit `0522129b53f13fe6fe33cb52e4db5b4168962f08`).
+- [ ] Review the new sanitized diagnostic counts; establish whether the tutorial hierarchy maps to parsed CIM group references before interpreting any order.
