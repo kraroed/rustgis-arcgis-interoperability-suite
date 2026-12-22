@@ -1161,3 +1161,15 @@ Keep Temporal Resolution ordinary CIMGroupLayer ordering and Structure Line subt
 #### Exact-head CI started for map-root oracle — 2026-12-22
 
 Importer head `558948d617923a668b8d6934952ef0006254c552` has exact-head push run [51164809426](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51164809426) (pending) and PR run [51164821016](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51164821016) (queued; Linux and Windows jobs running, macOS queued at latest poll). The test step uses Bash to ensure Windows propagates unittest failures. Do not mark the map-root relationship or serialized order accepted until the new sanitized oracle passes on all three platforms.
+
+
+### APRX tutorial map-root ordering — completed CI checkpoint — 2026-12-22
+
+Importer PR #5 head `558948d617923a668b8d6934952ef0006254c552` replaces the incorrect nested-group assumption with a test-only map-root oracle. The official Esri tutorial Contents-pane screenshot shows **Water Distribution Editor** as the map heading (map icon), with layer rows beneath it. The oracle requires exact normalized `CIMMap.name` identity, the eight expected labels exactly once per matching map, resolved root/depth-1 references, and the expected serialized order.
+
+Exact-head results:
+- Push [51164809426](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51164809426): Linux, Windows, and macOS successful.
+- PR [51164821016](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51164821016): Linux, Windows, and macOS successful.
+- Linux PR job ran 187 tests successfully. Its sanitized oracle output reported two matching map names, 65 map-layer references per map, all eight expected labels twice total, and both maps complete, root-resolved, and in expected serialized order.
+
+The earlier nested-group oracle failure is resolved as an incorrect parent-type assumption, not a production order defect. No production graph/order code changed. Keep Temporal Resolution ordinary-group and Structure Line subtype order as separate evidence tracks. PR #5 remains open/draft/unmerged; host execution disabled; manifest permissions files-only; RustGIS target v0.11.0. No desktop installation, native reconstruction, real-world conversion, or visual-fidelity acceptance is established.
