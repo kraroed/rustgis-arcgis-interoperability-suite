@@ -1072,3 +1072,10 @@ The planning-only schema version 1, schedule builder, and fake-host transaction 
 The v0.11.0 source audit confirms that `map.activate` and `info.project` are view-only, `map.save` is view-only with a file effect, and the required project/layer/group creation and append commands are mutating. `layer.addData` and `map.import` require both edit and files; `map.save` requires files; group and map mutations require edit. Detailed command-by-command source references are recorded in the importer permission/test plan and suite `NATIVE_CAPABILITY_AUDIT.md`.
 
 This resolves command classification but does not approve the proposed permission change. The current plugin remains files-only and execution-disabled until the user explicitly approves edit+files, the not-sandboxed process-plugin explanation, and the disposable-project desktop test plan.
+
+
+## Nested ordinary-group ordering investigation — 2026-12-22
+
+A second same-package visual-oracle test was added for the nested `Water Utility Network` → `Dirty Areas` group hierarchy shown in Esri's Utility Network tutorial. It requires both groups to be ordinary `CIMGroupLayer` objects in the same map and compares the five direct children against the published Contents-pane sequence. The test is sanitized and does not extract the package or emit fixture identifiers. Importer commit: `32a558940c483dbf9377d67a386a95a24520d5ba`.
+
+This candidate remains unaccepted until exact-head push and PR CI pass on all three platforms with the private fixture checkout. Keep production ordering unchanged until that evidence is complete; do not generalize the earlier ordinary direct-child or subtype-group oracle results to nested ordinary groups.
