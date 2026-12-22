@@ -1079,3 +1079,6 @@ This resolves command classification but does not approve the proposed permissio
 A second same-package visual-oracle test was added for the nested `Water Utility Network` → `Dirty Areas` hierarchy shown in Esri's Utility Network tutorial. Its first ordinary-only filter found zero candidates; that failure did not prove an order mismatch. The revised test at importer commit `b63134cae05e7b6aee41c7c9379899d91d5153d5` records sanitized type buckets for the parent and target group before comparing the five direct children against the published Contents-pane sequence.
 
 This candidate remains unaccepted until exact-head push and PR CI pass on all three platforms with the private fixture checkout. Keep production ordering unchanged until that evidence is complete; do not generalize the earlier ordinary direct-child or subtype-group oracle results to nested ordinary groups.
+
+
+The initial broadened nested-group diagnostic still found no target or parent label matches. Importer commit `0522129b53f13fe6fe33cb52e4db5b4168962f08` now normalizes candidate labels and emits only aggregate target/parent match counts. Await exact-head CI before claiming the tutorial hierarchy has been mapped to the serialized CIM graph; no nested order result is established.
