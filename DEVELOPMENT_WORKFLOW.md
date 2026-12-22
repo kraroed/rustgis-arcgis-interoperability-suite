@@ -1156,3 +1156,8 @@ Importer follow-up commit [558948d617923a668b8d6934952ef0006254c552](https://git
 The prior exact-head runs 51163249077 (push) and 51163260558 (PR) found two CIMMap-name substring matches and all eight labels as map-root references twice each. Linux failed the old group-candidate assertion. Windows' raw log also contained the same failing unittest, but the job was reported successful because PowerShell did not propagate the test process's nonzero exit code; the unified test step now uses Bash on Windows. macOS was cancelled. The new exact-head push/PR CI is the acceptance gate; do not claim the map-root interpretation or ordering until the new oracle passes on all three platforms.
 
 Keep Temporal Resolution ordinary CIMGroupLayer ordering and Structure Line subtype ordering as independent evidence. Keep PR #5 open/draft/unmerged, host execution disabled, and the importer manifest files-only.
+
+
+#### Exact-head CI started for map-root oracle — 2026-12-22
+
+Importer head `558948d617923a668b8d6934952ef0006254c552` has exact-head push run [51164809426](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51164809426) (pending) and PR run [51164821016](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51164821016) (queued; Linux and Windows jobs running, macOS queued at latest poll). The test step uses Bash to ensure Windows propagates unittest failures. Do not mark the map-root relationship or serialized order accepted until the new sanitized oracle passes on all three platforms.
