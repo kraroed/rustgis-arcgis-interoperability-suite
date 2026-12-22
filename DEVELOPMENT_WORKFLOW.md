@@ -1049,3 +1049,10 @@ The separate push run [50922304586](https://github.com/kraroed/rustgis-arcgis-im
 The latest published RustGIS release is now v0.12.0 (2026-12-21). Its native Add Data path opens ArcGIS packages and adds contained datasets, while the released implementation still reports project-document resources such as APRX/map/layout/layer files as dropped. Keep PR #5's v0.11.0 target unchanged pending a deliberate compatibility review; release publication does not establish that the user installed v0.12.0 or that the importer runs on it. See the v0.12.0 entry in NATIVE_CAPABILITY_AUDIT.md.
 
 PR #5 remains open, draft, and unmerged. Host execution remains disabled; manifest permission remains files-only. No project reconstruction or visual-fidelity acceptance is claimed.
+
+
+## Push workflow cancellation follow-up closed — 2026-12-22
+
+The push workflow [50922304586](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50922304586) at importer head `07a968198745f5644c4872a2a5fbdb51762096fb` has completed successfully. Only the previously cancelled macOS job was rerun; it passed as job `157203519592`. Windows job `157203521684` and Linux job `157203602409` are successful in the latest attempt. The exact-head PR workflow `50922309140` had already passed all three platforms, with its platform artifacts downloaded and structurally inspected.
+
+The earlier note that the push macOS job remained queued is historical and superseded by this completion record. No code changes were made for the rerun. Keep PR #5 open/draft/unmerged, host execution disabled, and manifest permissions files-only. Desktop/runtime, project reconstruction, conversion, and visual-fidelity acceptance remain separate gates.
