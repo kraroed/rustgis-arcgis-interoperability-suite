@@ -1560,3 +1560,11 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 
 
 **Exact-head CI refresh — 2026-12-22:** Importer PR #5 now points to head 7f297bb361bb04a9683edf1b2c45ca6929a139ee (base c8051710226c304f7da41c01767eb552f5ffcbd6). Push run 51161286937 and PR run 51161296953 were created for that exact head. At the latest poll, push Windows/Linux were in progress and macOS queued; all three PR platform jobs were in progress. Do not mark this diagnostic gate complete until all jobs finish and the sanitized parent-coverage output is inspected.
+
+
+### Per-label parent-presence refinement — 2026-12-22
+
+- [x] Reconcile exact-head CI at 7f297bb361bb04a9683edf1b2c45ca6929a139ee: Linux push and Linux/macOS PR failed the existing parent-candidate assertion; Windows passed. Parent-coverage counters were empty for all eight expected labels despite 108 total map references having parents.
+- [x] Add test-only per-expected-label parent-presence and order-depth counters in importer commit d45aaeb8f47887b1ee1bee70568e6622f85e95cc.
+- [ ] Inspect Linux output from exact-head push run 51162209568 and PR run 51162220337. Do not conclude expected labels are map-root until per-label counts confirm it.
+- [ ] Establish the actual parent relationship and serialized sibling sequence before changing production traversal or accepting nested order.
