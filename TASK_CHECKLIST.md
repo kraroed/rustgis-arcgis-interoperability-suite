@@ -1629,6 +1629,8 @@ Importer head `558948d617923a668b8d6934952ef0006254c552` has exact-head push run
 - [x] Correct the test-only map-root oracle to compare the reverse of ascending `CIMMap.layers` indices with the screenshot's top-to-bottom sequence. Importer commit: `596e8b5fc7bccf416e6f0587276d673d8ead43af`.
 - [x] Update importer README, status, and reconstruction design to supersede the prior direct-equality interpretation. No production graph, parser, planner, or execution behavior changed.
 - [ ] Run exact-head push and PR CI on Linux, Windows, and macOS; inspect sanitized oracle output and confirm both matching maps pass the corrected reverse-order comparison.
+
+Exact-head CI is now registered: push run [51196940899](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51196940899) had all three jobs in progress at inspection; PR run [51196951831](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51196951831) had Linux/Windows in progress and macOS queued. These are pending, not passes.
 - [ ] If the corrected oracle fails, keep map-root visual order unaccepted and investigate the fixture/API mapping; do not weaken the assertion or change production ordering to force a pass.
 - [x] Keep ordinary Temporal Resolution `CIMGroupLayer` and Structure Line subtype-group evidence separate; the `CIMMap` API contract does not define their child-array direction.
 - [x] Keep PR #5 open/draft/unmerged, host execution disabled, manifest permissions files-only, and RustGIS minimum target v0.11.0.

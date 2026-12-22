@@ -1173,3 +1173,13 @@ Exact-head results:
 - Linux PR job ran 187 tests successfully. Its sanitized oracle output reported two matching map names, 65 map-layer references per map, all eight expected labels twice total, and both maps complete, root-resolved, and in expected serialized order.
 
 The earlier nested-group oracle failure is resolved as an incorrect parent-type assumption, not a production order defect. No production graph/order code changed. Keep Temporal Resolution ordinary-group and Structure Line subtype order as separate evidence tracks. PR #5 remains open/draft/unmerged; host execution disabled; manifest permissions files-only; RustGIS target v0.11.0. No desktop installation, native reconstruction, real-world conversion, or visual-fidelity acceptance is established.
+
+
+### Importer CIMMap drawing-order correction — exact-head CI pending — 2026-12-22
+
+Importer PR #5 head `596e8b5fc7bccf416e6f0587276d673d8ead43af` updates the map-root visual-oracle test to compare ascending serialized `CIMMap.layers` indices in reverse against the top-to-bottom Contents-pane sequence, as required by Esri's CIMMap drawing-order contract. No production parser, graph, planner, or execution behavior changed.
+
+- Push run [51196940899](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51196940899): Linux, Windows, and macOS jobs were in progress at the latest inspection.
+- PR run [51196951831](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51196951831): Linux and Windows jobs were in progress; macOS was queued at the latest inspection.
+- Do not accept the corrected map-root visual-order oracle until exact-head push and PR runs pass on all three platforms and the sanitized oracle confirms both matching maps satisfy the reverse-order comparison.
+- Keep ordinary Temporal Resolution `CIMGroupLayer` and Structure Line subtype-group evidence independent. PR #5 remains open/draft/unmerged; host execution disabled; manifest permissions files-only; RustGIS minimum target v0.11.0.
