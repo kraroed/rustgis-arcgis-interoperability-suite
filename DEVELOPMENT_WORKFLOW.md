@@ -1131,3 +1131,8 @@ Importer test-only commit 215012c2b0ab9bee2f7983002fa2a2b71850da71 adds parent t
 
 
 **Exact-head CI refresh — 2026-12-22:** PR #5 head 7f297bb361bb04a9683edf1b2c45ca6929a139ee (base c8051710226c304f7da41c01767eb552f5ffcbd6) has push run [51161286937](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51161286937) and PR run [51161296953](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51161296953). At last poll, push Windows/Linux were in progress and macOS queued; PR Windows/Linux/macOS were all in progress. This run includes the parent-type/direct-child-count/coverage diagnostic added in commit 215012c2b0ab9bee2f7983002fa2a2b71850da71. Await completion, inspect sanitized output, and only then decide whether a graph traversal change is warranted. No production graph/order changes are included.
+
+
+### Per-label parent-presence refinement — 2026-12-22
+
+At importer head 7f297bb361bb04a9683edf1b2c45ca6929a139ee, exact-head Linux output showed zero expected labels with resolved parent type/child count, while map-reference totals showed 108 references with parents. The diagnostic's grouping therefore failed to connect the expected labels to those parents; it did not prove that the expected labels themselves were map-root references. Test-only commit d45aaeb8f47887b1ee1bee70568e6622f85e95cc adds per-label parent-presence and order-depth counters. Push run 51162209568 and PR run 51162220337 were still running when documented. Inspect those outputs before changing the graph model. No production graph or order code has changed.
