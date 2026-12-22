@@ -1074,8 +1074,8 @@ The v0.11.0 source audit confirms that `map.activate` and `info.project` are vie
 This resolves command classification but does not approve the proposed permission change. The current plugin remains files-only and execution-disabled until the user explicitly approves edit+files, the not-sandboxed process-plugin explanation, and the disposable-project desktop test plan.
 
 
-## Nested ordinary-group ordering investigation — 2026-12-22
+## Nested group ordering investigation — 2026-12-22
 
-A second same-package visual-oracle test was added for the nested `Water Utility Network` → `Dirty Areas` group hierarchy shown in Esri's Utility Network tutorial. It requires both groups to be ordinary `CIMGroupLayer` objects in the same map and compares the five direct children against the published Contents-pane sequence. The test is sanitized and does not extract the package or emit fixture identifiers. Importer commit: `32a558940c483dbf9377d67a386a95a24520d5ba`.
+A second same-package visual-oracle test was added for the nested `Water Utility Network` → `Dirty Areas` hierarchy shown in Esri's Utility Network tutorial. Its first ordinary-only filter found zero candidates; that failure did not prove an order mismatch. The revised test at importer commit `b63134cae05e7b6aee41c7c9379899d91d5153d5` records sanitized type buckets for the parent and target group before comparing the five direct children against the published Contents-pane sequence.
 
 This candidate remains unaccepted until exact-head push and PR CI pass on all three platforms with the private fixture checkout. Keep production ordering unchanged until that evidence is complete; do not generalize the earlier ordinary direct-child or subtype-group oracle results to nested ordinary groups.
