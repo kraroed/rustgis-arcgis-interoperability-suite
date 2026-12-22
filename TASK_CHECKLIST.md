@@ -1482,3 +1482,12 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 
 - [x] Refine nested-group candidate matching to normalize case, whitespace, and punctuation and report only sanitized target/parent label-match counts (importer commit `0522129b53f13fe6fe33cb52e4db5b4168962f08`).
 - [ ] Review the new sanitized diagnostic counts; establish whether the tutorial hierarchy maps to parsed CIM group references before interpreting any order.
+
+
+### Replacement nested parent-group oracle — 2026-12-22
+
+- [x] Drop the Dirty Areas screenshot candidate after sanitized CI diagnostics found no matching map-layer reference in the fixture; do not infer utility-network internal structure.
+- [x] Identify the initial-state Water Distribution Editor Contents-pane screenshot with eight direct children, including nested Structure Line.
+- [x] Add `test_utility_network_display_nested_parent_group_order_matches_esri_tutorial` at importer commit `14300636327776d16cbb52dc4e0185c9c2d778cf`; compare the parent child order and require Structure Line to resolve as a group child.
+- [ ] Pass exact-head push and PR CI on macOS, Windows, and Linux with the private fixture checkout; inspect sanitized result before accepting the parent-group order.
+- [ ] Keep production nested-group ordering provisional until the oracle passes; do not generalize beyond the evidenced parent group and nested child type.
