@@ -1606,3 +1606,16 @@ Keep Temporal Resolution ordinary CIMGroupLayer ordering and Structure Line subt
 #### Exact-head CI started for map-root oracle — 2026-12-22
 
 Importer head `558948d617923a668b8d6934952ef0006254c552` has exact-head push run [51164809426](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51164809426) (pending) and PR run [51164821016](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51164821016) (queued; Linux and Windows jobs running, macOS queued at latest poll). The test step uses Bash to ensure Windows propagates unittest failures. Do not mark the map-root relationship or serialized order accepted until the new sanitized oracle passes on all three platforms.
+
+
+### APRX tutorial map heading and map-root ordering — 2026-12-22
+
+- [x] Confirm the official Esri Contents-pane semantics: the published tutorial screenshot shows **Water Distribution Editor** with the map icon at the Contents-pane root and layer entries beneath it; it is not a group-layer row. Source: [Configure a map for ArcGIS Utility Network](https://learn.arcgis.com/en/projects/configure-a-map-for-arcgis-utility-network/) and [Contents-pane screenshot](https://learn.arcgis.com/en/projects/configure-a-map-for-arcgis-utility-network/GUID-220BC37C-EA51-402B-8C19-D908B38BE67E-web.png).
+- [x] Replace the incorrect nested-group test assumption with a test-only exact map-name/root-order oracle at importer head `558948d617923a668b8d6934952ef0006254c552`; production graph and ordering code unchanged.
+- [x] Verify all eight expected tutorial labels exactly once in each of two matching maps, resolved at map root/depth 1, with serialized order matching the documented sequence in both maps.
+- [x] Inspect sanitized Linux output: 2 exact map-name matches; 65 map-layer references per map; all eight expected labels twice total; 2/2 matching maps complete, root-resolved, and in expected order.
+- [x] Reconcile exact-head push run [51164809426](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51164809426) and PR run [51164821016](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51164821016): Linux, Windows, and macOS passed in both workflows; Linux ran 187 tests successfully.
+- [x] Preserve separate Temporal Resolution ordinary `CIMGroupLayer` and Structure Line subtype ordering evidence; do not generalize the map-root result to other CIM collections.
+- [x] Keep PR #5 open/draft/unmerged, host execution disabled, manifest permissions files-only, and RustGIS minimum target v0.11.0.
+- [ ] Continue with the next independent ordering/fidelity acceptance criterion; no production order change is justified by this investigation.
+- [ ] Do not claim desktop installation, real-world project reconstruction, or visual-fidelity acceptance until separately tested.
