@@ -222,7 +222,9 @@ For each review:
 | PR #5 minimum-version compatibility target | 0.11.0 |
 | Latest compatibility review | 2026-12-22 |
 | Compatibility status | Published latest is v0.12.0; ArcGIS Import PR #5 intentionally remains minimum RustGIS 0.11.0. Plugin ABI v1 and the inspected reconstruction command subset are unchanged across tags; v0.12.0 native package Add Data drops project documents. Source-level review only; no v0.12 desktop/runtime test |
-| Latest release source reviewed | `opengeos/RustGIS` v0.12.0 tag `143e916b667f8c49f614f86204360d83e338fac5` |\n| Native ArcGIS package capability | Published in v0.12.0; adds contained datasets but drops APRX/MAPX/LYRX/PAGX/MXD/LYR project documents; see `NATIVE_CAPABILITY_AUDIT.md` |\n| Review cadence | Weekly |
+| Latest release source reviewed | `opengeos/RustGIS` v0.12.0 tag `143e916b667f8c49f614f86204360d83e338fac5` |
+| Native ArcGIS package capability | Published in v0.12.0; adds contained datasets but drops APRX/MAPX/LYRX/PAGX/MXD/LYR project documents; see `NATIVE_CAPABILITY_AUDIT.md` |
+| Review cadence | Weekly |
 | Deadline policy | No fixed deadlines; quality and phase gates govern progress |
 
 
