@@ -736,3 +736,18 @@ This review is a release-note and merged-source capability finding only. No v0.1
 The separate push workflow [50922304586](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/50922304586) for importer head `07a968198745f5644c4872a2a5fbdb51762096fb` is now completed successfully. Its previously cancelled macOS job was rerun individually and passed (job `157203519592`); Windows `157203521684` and Linux `157203602409` also passed. This corrects the earlier pending/cancelled status recorded in the historical entries above. The exact-head PR workflow `50922309140` was independently green on all three platforms and its artifacts were structurally inspected.
 
 This CI result validates the tested source/test suite on those runners only. It does not establish RustGIS desktop runtime behavior, native package-add interoperability, APRX reconstruction, or visual fidelity. PR #5 remains open, draft, and unmerged; no host execution or permission escalation is authorized.
+
+
+## RustGIS v0.12.0 plugin/API compatibility review completed — 2026-12-22
+
+Compared the published v0.11.0 tag (`277d8b3f0a659a79931e0eb1a58276c92b3691a7`) with v0.12.0 (`143e916b667f8c49f614f86204360d83e338fac5`) in `docs/plugins.md`, `crates/plugins/src/manifest.rs`, `crates/engine/command-surface.txt`, and the group, layer, and project command implementations.
+
+- Plugin ABI remains version 1; the permission enum remains `edit`, `files`, and `network`. The importer can retain its current minimum-version declaration and files-only permission on the evidence reviewed.
+- The native reconstruction command subset remains available in both versions: `map.import`, `layer.addData`, `group.add`, `group.move`, `group.set`, `group.scaleRange`, `group.setParent`, `layer.group`, `layer.move`, and `info.project`. The inspected group move/parent and layer move implementations are unchanged in the two tags.
+- v0.12.0 expands native `layer.addData` package handling, with a package-aware preparation path; v0.11.0's Add Data implementation refuses Esri packages. The new behavior must not be assumed by PR #5's v0.11.0 target.
+- v0.12.0 native package Add Data adds contained datasets but drops ArcGIS project-document resources (APRX, MAPX, LYRX, PAGX, MXD, LYR). It is not project-document import or reconstruction and does not replace the APRX reader/graph/planner.
+- `project.openText` accepts RustGIS project JSON, not ArcGIS APRX documents.
+
+Decision: retain the v0.11.0 minimum version and design reconstruction against that version's existing native APIs. Treat v0.12.0 package Add Data as an optional future data-ingestion capability only, subject to explicit version approval and runtime testing. This is a source-level contract review, not desktop/runtime compatibility evidence.
+
+The exact importer head `7f79fde826438594d7be380ee50b6bea36b64ebe` now has successful exact-head push [51077145160](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51077145160) and PR [51077161432](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51077161432) workflows. The PR workflow's latest attempt 5 passed on macOS (`157822480392`), Windows (`157822483740`), and Linux (`157822579718`). This closes the latest cross-platform CI gate only; it does not prove desktop runtime, package import, project reconstruction, or visual fidelity. PR #5 remains open/draft/unmerged, host execution disabled, and manifest permission files-only.
