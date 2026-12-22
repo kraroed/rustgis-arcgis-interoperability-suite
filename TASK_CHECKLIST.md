@@ -1463,3 +1463,10 @@ PR run [50839313619](https://github.com/kraroed/rustgis-arcgis-import/actions/ru
 - [x] Confirm the planning-only schema version 1, schedule builder, and fake-host transaction runner already exist; tests cover empty reachable maps, one-map staging/save/import, stable IDs, nested groups, mixed outline order, injected failures, rollback, and budget preflight. These are test-only and do not enable real host execution.
 - [ ] User explicitly approves the proposed `edit` + `files` permission, install-prompt explanation, and disposable-project desktop test plan. Until then, keep the packaged manifest files-only and execution disabled.
 - [ ] Desktop install/runtime acceptance, live native FileGDB catalog verification, real-world project conversion, and visual/fidelity review remain unperformed. PR #5 remains open/draft/unmerged; host execution disabled; manifest permission files-only.
+
+
+### Native reconstruction permission classification — 2026-12-22
+
+- [x] Audit RustGIS v0.11.0 source for `map.new`, `map.activate`, `map.remove`, `layer.addData`, `group.add`, `group.setParent`, `map.save`, `map.import`, and `info.project` effect/permission behavior.
+- [x] Confirm `map.activate`/`info.project` are view-only; `map.save` is files-only; mutation commands and their required files effects require the proposed `edit` + `files` manifest.
+- [ ] User explicitly approves `edit` + `files`, acknowledges the process plugin is not sandboxed, and approves the disposable-project test plan. Until then, do not change the files-only manifest or enable execution.
