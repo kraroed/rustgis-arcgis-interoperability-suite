@@ -1204,3 +1204,15 @@ Importer head `07358025a4043e395a1b4013ea6fa27d24cb7678` includes the preview di
 - No test result or artifact from this head is accepted yet. The preceding `596e8b5` reversal attempt and `5dfd110` intermediate head are superseded; only exact-head runs for `07358025` can validate the current source and docs.
 - The next gate is exact-head push and PR CI on all three platforms, including execution of the fixture-specific map-root oracle and the new preview-contract regression. The arbitrary-project map-array visual direction remains `unverified`.
 
+
+
+### Exact-head APRX map-root oracle and package verification — 2026-12-23
+
+Importer head `07358025a4043e395a1b4013ea6fa27d24cb7678` passed push CI on Linux, Windows, and macOS in [run 51197754407](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51197754407). The sanitized map-root oracle was identical across platforms: two exact map-name matches; 65 references per map; each of the eight tutorial labels occurs exactly once in each matching map; all eight are resolved map-root/depth-1 references; and both maps match the ascending serialized sequence observed in this fixture.
+
+PR run [51197764551](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51197764551) passed Linux and Windows. The original macOS job was cancelled before completing; retry job `159219187094` is queued. Do not call PR CI complete until that retry finishes successfully.
+
+All three push artifacts were downloaded and inspected. Each platform package has 20 entries, including 15 Python files that compile; each manifest retains ABI 1, RustGIS 0.11.0 minimum, process runtime, and files-only permissions. The 18 common non-binary entries match across packages after line-ending normalization, and no fixture-specific strings were found in package contents.
+
+**Oracle scope correction:** the earlier candidate test that treated `Water Distribution Editor` as a nested group is superseded. The later exact map-root oracle establishes it as the map heading, with the eight tutorial entries at map root. Do not continue the nested-parent candidate matcher or cite it as an acceptance gate. Retain the separate Temporal Resolution ordinary-group and Structure Line subtype-group evidence. Generic map-array direction and generic ordinary nested-group direction remain unverified.
+

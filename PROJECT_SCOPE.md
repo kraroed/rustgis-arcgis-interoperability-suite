@@ -1017,3 +1017,11 @@ The replacement is the tutorial's initial-state Contents-pane screenshot at step
 ### Nested parent candidate matching refinement — 2026-12-22
 
 The first parent-label matcher found no matching CIM layer name in CI. The independent Structure Line subtype oracle passed, and sanitized fixture summaries confirmed group references, so this was a candidate-identification failure rather than an ordering result. Importer commit `ef459d6dd997f0db10ac1ad475b2e7685e5cf207` now anchors the parent through the parent-reference fields of the verified Structure Line child, then checks the eight-child screenshot signature and order. This remains pending exact-head three-platform CI; no production ordering change is included.
+
+
+### APRX ordering scope clarification — 2026-12-23
+
+The Utility Network Display screenshot heading `Water Distribution Editor` is a map heading, not a nested `CIMGroupLayer`. The exact map-root oracle at importer head `07358025a4043e395a1b4013ea6fa27d24cb7678` passed all three push platforms and found two matching map instances, each with the eight screenshot labels exactly once as resolved map-root references in the fixture's expected serialized sequence. The earlier nested-parent test candidate (`ef459d6dd997f0db10ac1ad475b2e7685e5cf207`) is superseded and is not part of the current importer head.
+
+This result does not resolve generic `CIMMap.Layers` direction or generic `CIMGroupLayer.Layers` direction. Preserve serialized order, disclose the visual-direction uncertainty, and keep production ordering unchanged. The ordinary `Time series` group and `Structure Line` subtype-group tests remain separate, type-specific evidence.
+

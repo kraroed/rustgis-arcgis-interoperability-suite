@@ -1660,3 +1660,20 @@ Importer head `07358025a4043e395a1b4013ea6fa27d24cb7678` includes the preview di
 - No test result or artifact from this head is accepted yet. The preceding `596e8b5` reversal attempt and `5dfd110` intermediate head are superseded; only exact-head runs for `07358025` can validate the current source and docs.
 - The next gate is exact-head push and PR CI on all three platforms, including execution of the fixture-specific map-root oracle and the new preview-contract regression. The arbitrary-project map-array visual direction remains `unverified`.
 
+
+
+### Map-root ordering acceptance and nested-parent oracle retirement — 2026-12-23
+
+Importer branch `feature/license-free-aprx-inspection` remains at exact head `07358025a4043e395a1b4013ea6fa27d24cb7678`; PR #5 remains open, draft, and unmerged against base `c8051710226c304f7da41c01767eb552f5ffcbd6`.
+
+- [x] Exact-head push run [51197754407](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51197754407) passed Linux, Windows, and macOS.
+- [x] Sanitized map-root oracle output matched on all three push jobs: 2 exact map-name matches; 65 map-layer references per map; all eight expected labels exactly once per map; all expected references resolved at map root/depth 1; both maps matched the fixture's expected ascending serialized sequence.
+- [x] Exact-head PR run [51197764551](https://github.com/kraroed/rustgis-arcgis-import/actions/runs/51197764551) passed Linux and Windows. Its initial macOS job was cancelled before completing; the single-job retry `159219187094` is queued. This is an incomplete PR gate, not a macOS test failure.
+- [x] Inspect all three push artifacts: each contains one platform `.rgplugin`; each inner package has 20 entries and 15 Python files that compile; manifests have ABI 1, minimum RustGIS 0.11.0, process runtime, and `files`-only permissions; all 18 common non-binary files match across platform packages after line-ending normalization. No fixture-specific strings were found in the package contents.
+- [x] Retire the earlier nested-parent oracle candidate at importer commit `ef459d6dd997f0db10ac1ad475b2e7685e5cf207` as an acceptance path. The later map-root oracle established that `Water Distribution Editor` is the map heading (`CIMMap`), not a `CIMGroupLayer`; all eight screenshot entries are map-root references. The nested-parent test is not present in the current importer head and must not remain a pending gate.
+- [x] Preserve the two independent nested collection oracles: ordinary Temporal Resolution `Time series` (`CIMGroupLayer`) and Utility Network Display `Structure Line` (`CIMSubtypeGroupLayer`). Neither establishes universal direction for other group collections.
+- [ ] Complete the PR macOS retry for run `51197764551`; only mark PR acceptance complete after the retry succeeds.
+- [ ] Keep generic `CIMMap.Layers` visual direction and generic `CIMGroupLayer.Layers` direction explicitly unverified unless a new same-map source screenshot/package comparison establishes them. Do not change production ordering from this fixture-specific result.
+- [ ] Continue with a separate, independently grounded nested-group visual oracle only if its screenshot can be inspected and its exact package can be tied to the same map/group. Do not accept a candidate based only on tutorial prose or an inaccessible screenshot.
+- [x] Keep PR #5 open/draft/unmerged, host execution disabled, manifest permissions files-only, and RustGIS minimum target v0.11.0.
+
